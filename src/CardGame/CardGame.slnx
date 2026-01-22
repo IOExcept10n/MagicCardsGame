@@ -1,6 +1,7 @@
 ﻿<Solution>
   <Project Path="UniTask.csproj" />
   <Project Path="UniTask.Linq.csproj" />
+  <Project Path="MIDIFrogs.CardGame.Characters.csproj" />
   <Project Path="UniTask.Addressables.csproj" />
   <Project Path="UniTask.TextMeshPro.csproj" />
   <Project Path="UniTask.Editor.csproj" />

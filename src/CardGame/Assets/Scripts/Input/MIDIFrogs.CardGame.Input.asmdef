@@ -1,0 +1,14 @@
+{
+    "name": "MIDIFrogs.CardGame.Input",
+    "rootNamespace": "MIDIFrogs.CardGame.Input",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

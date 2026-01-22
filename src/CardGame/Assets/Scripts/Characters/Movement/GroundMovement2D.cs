@@ -1,0 +1,253 @@
+using MIDIFrogs.CardGame.Characters.Movement.Methods;
+using MIDIFrogs.CardGame.Characters.Movement.Parameters;
+using UnityEngine;
+
+namespace MIDIFrogs.CardGame.Characters.Movement
+{
+    [RequireComponent(typeof(Rigidbody2D))]
+    [RequireComponent(typeof(Collider2D))]
+    [RequireComponent(typeof(GroundChecker2D))]
+    internal class GroundMovement2D :
+        MovementBase,
+        IMovement,
+        IJump,
+        IDash,
+        ITeleport
+    {
+        private Rigidbody2D body;
+        private Collider2D characterCollider;
+        private GroundChecker2D groundChecker;
+
+        [SerializeField] private DashParameters dashParameters;
+        [SerializeField] private JumpParameters jumpParameters;
+        [SerializeField] private LayerMask obstacleMask;
+
+        // state
+        private float desiredX;
+        private bool jumpRequested;
+        private float lastJumpInputTime;
+        private float lastGroundedTime;
+
+        private bool isDashing;
+        private float dashEndTime;
+        private float lastDashTime;
+
+        #region Properties
+
+        public DashParameters DashParameters => dashParameters;
+        public JumpParameters JumpParameters => jumpParameters;
+
+        public bool CanJump
+        {
+            get
+            {
+                var jump = GetStats<JumpStats>();
+                return Time.time <= lastGroundedTime + jump.coyoteTime;
+            }
+        }
+
+        public bool CanDash
+        {
+            get
+            {
+                var dash = GetStats<DashStats>();
+                return Time.time >= lastDashTime + dash.cooldown && !isDashing;
+            }
+        }
+
+        #endregion
+
+        protected override void Awake()
+        {
+            base.Awake();
+            body = GetComponent<Rigidbody2D>();
+            characterCollider = GetComponent<Collider2D>();
+            groundChecker = GetComponent<GroundChecker2D>();
+        }
+
+        protected override void ConfigureParams(IMovementParamsBuilder builder)
+        {
+            base.ConfigureParams(builder);
+            builder.Use(dashParameters)
+                   .Use(jumpParameters);
+        }
+
+        #region Intent
+
+        public override void Move(Vector2 direction)
+        {
+            desiredX = Mathf.Clamp(direction.x, -1f, 1f);
+
+            if (direction.y > 0f)
+                RequestJump();
+        }
+
+        public void RequestJump()
+        {
+            jumpRequested = true;
+            lastJumpInputTime = Time.time;
+        }
+
+        #endregion
+
+        #region Physics
+
+        private void FixedUpdate()
+        {
+            UpdateGrounded();
+            HandleHorizontalMovement();
+            HandleJump();
+            HandleDash();
+            ApplyBetterJumpGravity();
+        }
+
+        private void UpdateGrounded()
+        {
+            if (groundChecker != null && groundChecker.IsGrounded)
+                lastGroundedTime = Time.time;
+        }
+
+        private void HandleHorizontalMovement()
+        {
+            if (isDashing)
+                return;
+
+            var move = GetStats<MovementStats>();
+
+            float targetSpeed = desiredX * move.maxSpeed;
+            float speedDiff = targetSpeed - body.linearVelocity.x;
+
+            float accel = Mathf.Abs(targetSpeed) > 0.01f
+                ? move.acceleration
+                : move.deceleration;
+
+            float force = speedDiff * accel;
+            body.AddForce(Vector2.right * force);
+        }
+
+        private void HandleJump()
+        {
+            if (!jumpRequested)
+                return;
+
+            var jump = GetStats<JumpStats>();
+
+            bool buffered = Time.time <= lastJumpInputTime + jump.jumpBufferTime;
+            bool coyote = Time.time <= lastGroundedTime + jump.coyoteTime;
+
+            if (buffered && coyote)
+            {
+                float gravity = Physics2D.gravity.y * body.gravityScale;
+                float jumpVelocity = Mathf.Sqrt(-2f * gravity * jump.jumpHeight);
+
+                body.linearVelocity = new Vector2(body.linearVelocity.x, jumpVelocity);
+
+                jumpRequested = false;
+                lastJumpInputTime = -1f;
+            }
+        }
+
+        private void ApplyBetterJumpGravity()
+        {
+            var jump = GetStats<JumpStats>();
+
+            if (body.linearVelocity.y < 0)
+                body.linearVelocity += (jump.fallMultiplier - 1) * Physics2D.gravity.y * Time.fixedDeltaTime * Vector2.up;
+            else if (body.linearVelocity.y > 0 && !jumpRequested)
+                body.linearVelocity += (jump.lowJumpMultiplier - 1) * Physics2D.gravity.y * Time.fixedDeltaTime * Vector2.up;
+        }
+
+        #endregion
+
+        #region Dash
+
+        public void Dash(Vector2 direction)
+        {
+            if (!CanDash)
+                return;
+
+            var dash = GetStats<DashStats>();
+
+            isDashing = true;
+            dashEndTime = Time.time + dash.duration;
+            lastDashTime = Time.time;
+
+            if (dash.disableGravity)
+                body.gravityScale = 0f;
+
+            body.linearVelocity = direction.normalized * dash.speed;
+        }
+
+        private void HandleDash()
+        {
+            if (!isDashing)
+                return;
+
+            if (Time.time >= dashEndTime)
+            {
+                isDashing = false;
+                body.gravityScale = 1f;
+            }
+        }
+
+        #endregion
+
+        #region Teleport
+
+        public bool CanTeleport(Vector2 worldPosition)
+        {
+            if (characterCollider == null)
+                return false;
+
+            return !IsOverlappingAt(worldPosition);
+        }
+
+        private bool IsOverlappingAt(Vector2 position)
+        {
+            if (characterCollider is CapsuleCollider2D capsule)
+            {
+                return Physics2D.OverlapCapsule(
+                    position + capsule.offset,
+                    capsule.size,
+                    capsule.direction,
+                    0f,
+                    obstacleMask
+                );
+            }
+
+            if (characterCollider is BoxCollider2D box)
+            {
+                return Physics2D.OverlapBox(
+                    position + box.offset,
+                    box.size,
+                    0f,
+                    obstacleMask
+                );
+            }
+
+            if (characterCollider is CircleCollider2D circle)
+            {
+                return Physics2D.OverlapCircle(
+                    position + circle.offset,
+                    circle.radius,
+                    obstacleMask
+                );
+            }
+
+            Debug.LogWarning($"Teleport check not implemented for {characterCollider.GetType()}");
+            return true;
+        }
+
+        public void Teleport(Vector2 worldPosition)
+        {
+            if (!CanTeleport(worldPosition))
+                return;
+
+            body.position = worldPosition;
+            body.linearVelocity = Vector2.zero;
+        }
+
+
+        #endregion
+    }
+}
