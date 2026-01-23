@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 namespace MIDIFrogs.CardGame.Characters
 {
-    [RequireComponent(typeof(MovementBase))]
+    [RequireComponent(typeof(MovementComponent))]
     public class Character : MonoBehaviour
     {
         private GroundMovement2D movement;
@@ -34,13 +34,18 @@ namespace MIDIFrogs.CardGame.Characters
             if (Keyboard.current.spaceKey.isPressed && movement.CanJump)
                 movement.RequestJump();
 
-            if (Mouse.current.rightButton.isPressed && movement.CanDash)
-                movement.Dash(direction.normalized);
-
             var mousePosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
 
+            var mouseDirection = (mousePosition - transform.position).normalized;
+
+            if (Mouse.current.rightButton.isPressed && movement.CanDash)
+                movement.Dash(mouseDirection);
+
             if (Mouse.current.leftButton.isPressed && movement.CanTeleport(mousePosition))
+            {
+                Debug.Log("Teleporting to " + mousePosition);
                 movement.Teleport(mousePosition);
+            }
         }
     }
 }

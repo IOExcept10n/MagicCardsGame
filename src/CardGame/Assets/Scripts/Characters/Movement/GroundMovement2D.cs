@@ -8,7 +8,7 @@ namespace MIDIFrogs.CardGame.Characters.Movement
     [RequireComponent(typeof(Collider2D))]
     [RequireComponent(typeof(GroundChecker2D))]
     internal class GroundMovement2D :
-        MovementBase,
+        MovementComponent,
         IMovement,
         IJump,
         IDash,
@@ -127,7 +127,7 @@ namespace MIDIFrogs.CardGame.Characters.Movement
 
         private void HandleJump()
         {
-            if (!jumpRequested)
+            if (!jumpRequested || isDashing)
                 return;
 
             var jump = GetStats<JumpStats>();
@@ -149,6 +149,9 @@ namespace MIDIFrogs.CardGame.Characters.Movement
 
         private void ApplyBetterJumpGravity()
         {
+            if (isDashing)
+                return;
+
             var jump = GetStats<JumpStats>();
 
             if (body.linearVelocity.y < 0)
@@ -187,6 +190,7 @@ namespace MIDIFrogs.CardGame.Characters.Movement
             {
                 isDashing = false;
                 body.gravityScale = 1f;
+                body.linearVelocity = Vector2.zero;
             }
         }
 

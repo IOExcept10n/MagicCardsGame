@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Characters.Movement
 {
-    abstract class MovementBase : MonoBehaviour, IMovement, IMovementModifierResolver
+    abstract class MovementComponent : MonoBehaviour, IMovement, IMovementModifierResolver
     {
         [SerializeField] private MovementParameters speedParameters;
         private List<ModifierStack> modifiers = new();
@@ -42,8 +42,8 @@ namespace MIDIFrogs.CardGame.Characters.Movement
 
         private class MovementParamsBuilder : IMovementParamsBuilder
         {
-            private readonly MovementBase movement;
-            public MovementParamsBuilder(MovementBase movement)
+            private readonly MovementComponent movement;
+            public MovementParamsBuilder(MovementComponent movement)
             {
                 this.movement = movement;
             }
