@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55e9bd91f23502943b342d54bc245566, type: 3}
   m_Name: Test Dash
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Characters.Movement.Parameters.DashParameters
-  speed: 20
+  speed: 30.2
   duration: 0.15
   cooldown: 0.501
   disableGravity: 1

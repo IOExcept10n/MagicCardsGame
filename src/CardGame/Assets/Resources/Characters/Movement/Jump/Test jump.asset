@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Test jump
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Characters.Movement.Parameters.JumpParameters
   jumpHeight: 3.04
-  timeToApex: 0.1
-  coyoteTime: 0.1
-  jumpBufferTime: 0.1
+  timeToApex: 0.3
+  coyoteTime: 0.102
+  jumpBufferTime: 1
   fallMultiplier: 2.5
   lowJumpMultiplier: 2
-  maxFallSpeed: 0
+  maxFallSpeed: 500
