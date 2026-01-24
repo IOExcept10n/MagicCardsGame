@@ -1,5 +1,6 @@
 using MIDIFrogs.CardGame.Characters.Movement.Methods;
 using MIDIFrogs.CardGame.Characters.Movement.Parameters;
+using PlasticPipe.PlasticProtocol.Messages;
 using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Characters.Movement
@@ -32,6 +33,9 @@ namespace MIDIFrogs.CardGame.Characters.Movement
         private float dashEndTime;
         private float lastDashTime;
 
+        private float jumpGravity;
+        private float jumpVelocity;
+
         #region Properties
 
         public DashParameters DashParameters => dashParameters;
@@ -63,6 +67,8 @@ namespace MIDIFrogs.CardGame.Characters.Movement
             body = GetComponent<Rigidbody2D>();
             characterCollider = GetComponent<Collider2D>();
             groundChecker = GetComponent<GroundChecker2D>();
+
+            body.gravityScale = 0f;
         }
 
         protected override void ConfigureParams(IMovementParamsBuilder builder)
@@ -98,7 +104,7 @@ namespace MIDIFrogs.CardGame.Characters.Movement
             HandleHorizontalMovement();
             HandleJump();
             HandleDash();
-            ApplyBetterJumpGravity();
+            ApplyJumpGravity();
         }
 
         private void UpdateGrounded()
@@ -135,29 +141,57 @@ namespace MIDIFrogs.CardGame.Characters.Movement
             bool buffered = Time.time <= lastJumpInputTime + jump.jumpBufferTime;
             bool coyote = Time.time <= lastGroundedTime + jump.coyoteTime;
 
-            if (buffered && coyote)
-            {
-                float gravity = Physics2D.gravity.y * body.gravityScale;
-                float jumpVelocity = Mathf.Sqrt(-2f * gravity * jump.jumpHeight);
+            if (!buffered || !coyote)
+                return;
 
-                body.linearVelocity = new Vector2(body.linearVelocity.x, jumpVelocity);
+            float jumpVelocity = CalculateJumpVelocity(jump);
 
-                jumpRequested = false;
-                lastJumpInputTime = -1f;
-            }
+            body.linearVelocity = new Vector2(
+                body.linearVelocity.x,
+                jumpVelocity
+            );
+
+            jumpRequested = false;
+            lastJumpInputTime = -1f;
         }
 
-        private void ApplyBetterJumpGravity()
+        private void ApplyJumpGravity()
         {
             if (isDashing)
-                return;
+            {
+                var dashStats = GetStats<DashStats>();
+                if (dashStats.disableGravity)
+                    return;
+            }
 
             var jump = GetStats<JumpStats>();
 
+            float gravity = CalculateJumpGravity(jump);
+
             if (body.linearVelocity.y < 0)
-                body.linearVelocity += (jump.fallMultiplier - 1) * Physics2D.gravity.y * Time.fixedDeltaTime * Vector2.up;
+                gravity *= jump.fallMultiplier;
             else if (body.linearVelocity.y > 0 && !jumpRequested)
-                body.linearVelocity += (jump.lowJumpMultiplier - 1) * Physics2D.gravity.y * Time.fixedDeltaTime * Vector2.up;
+                gravity *= jump.lowJumpMultiplier;
+
+            body.linearVelocity += gravity * Time.fixedDeltaTime * Vector2.up;
+
+            if (body.linearVelocity.y < -jump.maxFallSpeed)
+                body.linearVelocity = new Vector2(
+                    body.linearVelocity.x,
+                    -jump.maxFallSpeed
+                );
+        }
+
+        private float CalculateJumpVelocity(JumpStats jump)
+        {
+            float time = Mathf.Max(0.15f, jump.timeToApex);
+            return (2f * jump.jumpHeight) / time;
+        }
+
+        private float CalculateJumpGravity(JumpStats jump)
+        {
+            float time = Mathf.Max(0.15f, jump.timeToApex);
+            return (-2f * jump.jumpHeight) / (time * time);
         }
 
         #endregion

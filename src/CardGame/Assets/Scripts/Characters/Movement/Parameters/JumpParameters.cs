@@ -6,24 +6,26 @@ namespace MIDIFrogs.CardGame.Characters.Movement.Parameters
     [CreateAssetMenu(menuName = "Movement/Jump Settings")]
     class JumpParameters : ParametersBase, IMovementParameters<JumpStats>
     {
-        [Range(0.5f, 10f)]
-        [SerializeField] private float jumpHeight;
+        [Header("Jump Shape")]
+        [Min(0.1f)] [SerializeField] private float jumpHeight;
 
-        [Range(0.1f, 1f)]
-        [SerializeField] private float timeToApex;
+        [Tooltip("Time to reach apex (seconds)")]
+        [Range(0.15f, 1.0f)]
+        [SerializeField]
+        private float timeToApex;
 
-        [Range(1f, 5f)]
-        [SerializeField] private float fallMultiplier;
+        [Header("Assist")]
+        [Range(0f, 1f)][SerializeField] private float coyoteTime;
+        [Range(0f, 1f)][SerializeField] private float jumpBufferTime;
 
-        [Range(1f, 5f)]
-        [SerializeField] private float lowJumpMultiplier;
+        [Header("Gravity Multipliers")]
+        [Range(1f, 5f)][SerializeField] private float fallMultiplier;
+        [Range(0.5f, 2f)][SerializeField] private float lowJumpMultiplier;
 
-        [Header("Coyote / Buffer")]
-        [Range(0f, 0.3f)]
-        [SerializeField] private float coyoteTime;
-
-        [Range(0f, 0.3f)]
-        [SerializeField] private float jumpBufferTime;
+        [Header("Safety")]
+        [Tooltip("Max downward speed")]
+        [SerializeField]
+        private float maxFallSpeed;
 
         public float JumpHeight { get => jumpHeight; set => jumpHeight = value; }
         public float TimeToApex { get => timeToApex; set => timeToApex = value; }
@@ -31,6 +33,7 @@ namespace MIDIFrogs.CardGame.Characters.Movement.Parameters
         public float LowJumpMultiplier { get => lowJumpMultiplier; set => lowJumpMultiplier = value; }
         public float CoyoteTime { get => coyoteTime; set => coyoteTime = value; }
         public float JumpBufferTime { get => jumpBufferTime; set => jumpBufferTime = value; }
+        public float MaxFallSpeed { get => maxFallSpeed; set => maxFallSpeed = value; }
 
         public JumpStats Stats => new()
         {
@@ -39,29 +42,31 @@ namespace MIDIFrogs.CardGame.Characters.Movement.Parameters
             fallMultiplier = FallMultiplier,
             lowJumpMultiplier = LowJumpMultiplier,
             coyoteTime = CoyoteTime,
-            jumpBufferTime = JumpBufferTime
+            jumpBufferTime = JumpBufferTime,
+            maxFallSpeed = maxFallSpeed,
         };
     }
 
     [Serializable]
     public struct JumpStats : IMovementStats<JumpStats>
     {
-        [Range(0.5f, 10f)]
-        public float jumpHeight;
+        [Header("Jump Shape")]
+        [Min(0.1f)] public float jumpHeight;
 
-        [Range(0.1f, 1f)]
+        [Tooltip("Time to reach apex (seconds)")]
+        [Range(0.15f, 1.0f)]
         public float timeToApex;
 
-        [Range(1f, 5f)]
-        public float fallMultiplier;
+        [Header("Assist")]
+        [Range(0f, 0.3f)] public float coyoteTime;
+        [Range(0f, 0.3f)] public float jumpBufferTime;
 
-        [Range(1f, 5f)]
-        public float lowJumpMultiplier;
+        [Header("Gravity Multipliers")]
+        [Range(1f, 5f)] public float fallMultiplier;
+        [Range(0.5f, 2f)] public float lowJumpMultiplier;
 
-        [Range(0f, 0.3f)]
-        public float coyoteTime;
-
-        [Range(0f, 0.3f)]
-        public float jumpBufferTime;
+        [Header("Safety")]
+        [Tooltip("Max downward speed")]
+        public float maxFallSpeed;
     }
 }

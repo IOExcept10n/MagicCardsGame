@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f88f53b9b7fc98243a7fb7a3ee4105b2, type: 3}
   m_Name: Test jump
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Characters.Movement.Parameters.JumpParameters
-  jumpHeight: 4.02
-  timeToApex: 0.4
-  fallMultiplier: 2.5
-  lowJumpMultiplier: 2
+  jumpHeight: 3.04
+  timeToApex: 0.1
   coyoteTime: 0.1
   jumpBufferTime: 0.1
+  fallMultiplier: 2.5
+  lowJumpMultiplier: 2
+  maxFallSpeed: 0
