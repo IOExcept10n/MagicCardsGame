@@ -2,8 +2,8 @@
 {
     interface IMovementModifierResolver
     {
-        bool SupportsModifiers<T>() where T : struct, IMovementStats<T>;
+        bool SupportsModifiers<T>() where T : struct, IMovementStats;
 
-        ModifierStack<T> GetModifierStack<T>() where T : struct, IMovementStats<T>;
+        ModifierStack<T> GetModifierStack<T>() where T : struct, IMovementStats;
     }
 }

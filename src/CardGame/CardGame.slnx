@@ -1,8 +1,16 @@
 ﻿<Solution>
+  <Project Path="Unity.Cinemachine.Editor.csproj" />
   <Project Path="UniTask.csproj" />
   <Project Path="UniTask.Linq.csproj" />
+  <Project Path="MackySoft.SerializeReferenceExtensions.Tests.Editor.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Unity.Cinemachine.csproj" />
+  <Project Path="MIDIFrogs.CardGame.Core.csproj" />
   <Project Path="MIDIFrogs.CardGame.Characters.csproj" />
+  <Project Path="MackySoft.SerializeReferenceExtensions.Editor.csproj" />
   <Project Path="UniTask.Addressables.csproj" />
+  <Project Path="MackySoft.SerializeReferenceExtensions.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
   <Project Path="UniTask.TextMeshPro.csproj" />
   <Project Path="UniTask.Editor.csproj" />
   <Project Path="UniTask.DOTween.csproj" />

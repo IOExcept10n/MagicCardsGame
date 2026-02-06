@@ -10,9 +10,9 @@ namespace MIDIFrogs.CardGame.Characters.Movement.Parameters
         [Range(1f, 200f)][SerializeField] private float acceleration;
         [Range(1f, 200f)][SerializeField] private float deceleration;
 
-        public float MaxSpeed { get => maxSpeed; set => maxSpeed = value; }
-        public float Acceleration { get => acceleration; set => acceleration = value; }
-        public float Deceleration { get => deceleration; set => deceleration = value; }
+        public float MaxSpeed => maxSpeed;
+        public float Acceleration => acceleration;
+        public float Deceleration => deceleration;
 
         public MovementStats Stats => new()
         {
@@ -23,7 +23,7 @@ namespace MIDIFrogs.CardGame.Characters.Movement.Parameters
     }
 
     [Serializable]
-    public struct MovementStats : IMovementStats<MovementStats>
+    public struct MovementStats : IMovementStats
     {
         [Range(0f, 20f)] public float maxSpeed;
         [Range(1f, 200f)] public float acceleration;

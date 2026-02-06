@@ -1,6 +1,6 @@
 ﻿namespace MIDIFrogs.CardGame.Characters.Movement.Parameters
 {
-    interface IMovementModifier<T> where T : struct, IMovementStats<T>
+    interface IMovementModifier<T> where T : struct, IMovementStats
     {
         void Apply(ref T parameters);
     }
@@ -9,7 +9,7 @@
     {
     }
 
-    interface IMovementStats<TSelf> where TSelf : struct, IMovementStats<TSelf>
+    interface IMovementStats
     {
     }
 }

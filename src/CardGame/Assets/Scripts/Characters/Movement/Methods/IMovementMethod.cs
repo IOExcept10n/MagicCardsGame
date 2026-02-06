@@ -3,11 +3,11 @@ using MIDIFrogs.CardGame.Characters.Movement.Parameters;
 
 namespace MIDIFrogs.CardGame.Characters.Movement.Methods
 {
-    internal interface IMovementMethod<T> where T : struct, IMovementStats<T>
+    internal interface IMovementMethod<T> where T : struct, IMovementStats
     {
         IMovementParameters<T> Parameters { get; }
     }
 
     [Serializable]
-    public struct Unit : IMovementStats<Unit> { }
+    public struct Unit : IMovementStats { }
 }

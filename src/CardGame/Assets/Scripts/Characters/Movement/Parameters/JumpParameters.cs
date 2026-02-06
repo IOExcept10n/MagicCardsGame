@@ -17,6 +17,7 @@ namespace MIDIFrogs.CardGame.Characters.Movement.Parameters
         [Header("Assist")]
         [Range(0f, 1f)][SerializeField] private float coyoteTime;
         [Range(0f, 1f)][SerializeField] private float jumpBufferTime;
+        [Range(0f, 3f)][SerializeField] private float delayBetweenJumps;
 
         [Header("Gravity Multipliers")]
         [Range(1f, 5f)][SerializeField] private float fallMultiplier;
@@ -27,13 +28,14 @@ namespace MIDIFrogs.CardGame.Characters.Movement.Parameters
         [SerializeField]
         private float maxFallSpeed;
 
-        public float JumpHeight { get => jumpHeight; set => jumpHeight = value; }
-        public float TimeToApex { get => timeToApex; set => timeToApex = value; }
-        public float FallMultiplier { get => fallMultiplier; set => fallMultiplier = value; }
-        public float LowJumpMultiplier { get => lowJumpMultiplier; set => lowJumpMultiplier = value; }
-        public float CoyoteTime { get => coyoteTime; set => coyoteTime = value; }
-        public float JumpBufferTime { get => jumpBufferTime; set => jumpBufferTime = value; }
-        public float MaxFallSpeed { get => maxFallSpeed; set => maxFallSpeed = value; }
+        public float JumpHeight => jumpHeight;
+        public float TimeToApex => timeToApex;
+        public float FallMultiplier => fallMultiplier;
+        public float LowJumpMultiplier => lowJumpMultiplier;
+        public float CoyoteTime => coyoteTime;
+        public float JumpBufferTime => jumpBufferTime;
+        public float DelayBetweenJumps => delayBetweenJumps;
+        public float MaxFallSpeed => maxFallSpeed;
 
         public JumpStats Stats => new()
         {
@@ -43,12 +45,13 @@ namespace MIDIFrogs.CardGame.Characters.Movement.Parameters
             lowJumpMultiplier = LowJumpMultiplier,
             coyoteTime = CoyoteTime,
             jumpBufferTime = JumpBufferTime,
+            delayBetweenJumps = DelayBetweenJumps,
             maxFallSpeed = maxFallSpeed,
         };
     }
 
     [Serializable]
-    public struct JumpStats : IMovementStats<JumpStats>
+    public struct JumpStats : IMovementStats
     {
         [Header("Jump Shape")]
         [Min(0.1f)] public float jumpHeight;
@@ -60,6 +63,7 @@ namespace MIDIFrogs.CardGame.Characters.Movement.Parameters
         [Header("Assist")]
         [Range(0f, 0.3f)] public float coyoteTime;
         [Range(0f, 0.3f)] public float jumpBufferTime;
+        [Range(0f, 3f)] public float delayBetweenJumps;
 
         [Header("Gravity Multipliers")]
         [Range(1f, 5f)] public float fallMultiplier;

@@ -1,23 +1,44 @@
 using MIDIFrogs.CardGame.Characters.Movement;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using MIDIFrogs.CardGame.Core;
+using MIDIFrogs.CardGame.Characters.Feedback;
+using MIDIFrogs.CardGame.Characters.Combat.Skills;
 
 namespace MIDIFrogs.CardGame.Characters
 {
     [RequireComponent(typeof(MovementComponent))]
+    [RequireComponent(typeof(FeedbackController))]
     public class Character : MonoBehaviour
     {
-        private GroundMovement2D movement;
+        private FeedbackController feedback;
+        private readonly GameplayEventBus events = new();
 
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
-        void Start()
+        // HACK
+        private GroundMovement2D movement;
+        private SkillComponent skills;
+        [SerializeField] private SkillDefinition debugSkillToUse;
+        [SerializeField] private bool isPlayer = true;
+
+        public GameplayEventBus Events => events;
+        public FeedbackController Feedback => feedback;
+
+        void Awake()
         {
-            movement = GetComponent<GroundMovement2D>();
+            feedback = GetComponent<FeedbackController>();
+            // HACK
+            if (isPlayer)
+            {
+                movement = GetComponent<GroundMovement2D>();
+                skills = GetComponent<SkillComponent>();
+                skills.AddSkill(debugSkillToUse);
+            }
         }
 
-        // Update is called once per frame
         void Update()
         {
+            if (!isPlayer)
+                return;
             Vector3 direction = default;
 
             if (Keyboard.current.leftArrowKey.isPressed)
@@ -41,10 +62,23 @@ namespace MIDIFrogs.CardGame.Characters
             if (Mouse.current.rightButton.isPressed && movement.CanDash)
                 movement.Dash(mouseDirection);
 
-            if (Mouse.current.leftButton.isPressed && movement.CanTeleport(mousePosition))
+            if (Mouse.current.leftButton.wasPressedThisFrame && movement.CanTeleport(mousePosition))
             {
                 Debug.Log("Teleporting to " + mousePosition);
                 movement.Teleport(mousePosition);
+            }
+
+            var ctx = new SkillContext()
+            {
+                Direction = direction,
+                Source = gameObject,
+                Target = null,
+                WorldPoint = mousePosition,
+            };
+
+            if (Keyboard.current.fKey.wasPressedThisFrame && skills.CanUseSkill(debugSkillToUse, ctx))
+            {
+                skills.UseSkill(debugSkillToUse, ctx);
             }
         }
     }

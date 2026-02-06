@@ -2,7 +2,7 @@
 
 namespace MIDIFrogs.CardGame.Characters.Movement.Parameters
 {
-    class ModifierStack<T> : ModifierStack where T : struct, IMovementStats<T>
+    class ModifierStack<T> : ModifierStack where T : struct, IMovementStats
     {
         private readonly List<IMovementModifier<T>> modifiers = new();
 
@@ -28,6 +28,6 @@ namespace MIDIFrogs.CardGame.Characters.Movement.Parameters
 
     class ModifierStack
     {
-        public static ModifierStack<T> Create<T>() where T : struct, IMovementStats<T> => new();
+        public static ModifierStack<T> Create<T>() where T : struct, IMovementStats => new();
     }
 }

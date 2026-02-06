@@ -2,7 +2,7 @@
 
 namespace MIDIFrogs.CardGame.Characters.Movement.Parameters
 {
-    interface IMovementParameters<out T> where T : struct, IMovementStats<T>
+    interface IMovementParameters<out T> where T : struct, IMovementStats
     {
         T Stats { get; }
     }

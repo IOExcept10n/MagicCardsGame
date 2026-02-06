@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Characters.Movement
 {
-    abstract class MovementComponent : MonoBehaviour, IMovement, IMovementModifierResolver
+    abstract class MovementComponent : CharacterComponent, IMovement, IMovementModifierResolver
     {
         [SerializeField] private MovementParameters speedParameters;
         private List<ModifierStack> modifiers = new();
@@ -14,8 +14,13 @@ namespace MIDIFrogs.CardGame.Characters.Movement
 
         public MovementParameters SpeedParameters { get => speedParameters; set => speedParameters = value; }
 
-        protected virtual void Awake()
+        public abstract bool IsMoving { get; }
+        
+        public abstract int HorizontalDirection { get; }
+
+        protected override void Awake()
         {
+            base.Awake();
             var builder = new MovementParamsBuilder(this);
             ConfigureParams(builder);
         }
@@ -24,16 +29,16 @@ namespace MIDIFrogs.CardGame.Characters.Movement
 
         protected virtual void ConfigureParams(IMovementParamsBuilder builder) => builder.Use(SpeedParameters);
 
-        public bool SupportsModifiers<T>() where T : struct, IMovementStats<T> => modifiers.OfType<ModifierStack<T>>().Any();
+        public bool SupportsModifiers<T>() where T : struct, IMovementStats => modifiers.OfType<ModifierStack<T>>().Any();
 
-        public ModifierStack<T> GetModifierStack<T>() where T : struct, IMovementStats<T> => modifiers.OfType<ModifierStack<T>>().First();
+        public ModifierStack<T> GetModifierStack<T>() where T : struct, IMovementStats => modifiers.OfType<ModifierStack<T>>().First();
 
         protected interface IMovementParamsBuilder
         {
-            public IMovementParamsBuilder Use<TStats>(IMovementParameters<TStats> parameters) where TStats : struct, IMovementStats<TStats>;
+            public IMovementParamsBuilder Use<TStats>(IMovementParameters<TStats> parameters) where TStats : struct, IMovementStats;
         }
 
-        protected TStats GetStats<TStats>() where TStats : struct, IMovementStats<TStats>
+        protected TStats GetStats<TStats>() where TStats : struct, IMovementStats
         {
             var stats = parameters.OfType<IMovementParameters<TStats>>().First().Stats;
             var modified = modifiers.OfType<ModifierStack<TStats>>().First().ApplyAll(stats);
@@ -47,7 +52,7 @@ namespace MIDIFrogs.CardGame.Characters.Movement
             {
                 this.movement = movement;
             }
-            public IMovementParamsBuilder Use<TStats>(IMovementParameters<TStats> parameters) where TStats : struct, IMovementStats<TStats>
+            public IMovementParamsBuilder Use<TStats>(IMovementParameters<TStats> parameters) where TStats : struct, IMovementStats
             {
                 if (parameters is not ParametersBase p)
                     return this;

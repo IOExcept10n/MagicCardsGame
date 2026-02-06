@@ -2,7 +2,10 @@
     "name": "MIDIFrogs.CardGame.Characters",
     "rootNamespace": "MIDIFrogs.CardGame.Characters",
     "references": [
-        "GUID:75469ad4d38634e559750d17036d5f7c"
+        "GUID:75469ad4d38634e559750d17036d5f7c",
+        "GUID:49b49c76ee64f6b41bf28ef951cb0e50",
+        "GUID:32bb021b701c89744baa9fe1bb595b04",
+        "GUID:4307f53044263cf4b835bd812fc161a4"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

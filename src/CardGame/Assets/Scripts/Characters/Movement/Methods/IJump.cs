@@ -8,5 +8,6 @@ namespace MIDIFrogs.CardGame.Characters.Movement.Methods
         IMovementParameters<JumpStats> IMovementMethod<JumpStats>.Parameters => JumpParameters;
         bool CanJump { get; }
         void RequestJump();
+        void RestoreJump();
     }
 }

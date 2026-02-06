@@ -11,10 +11,10 @@ namespace MIDIFrogs.CardGame.Characters.Movement.Parameters
         [Range(0f, 2f)] [SerializeField] private float cooldown;
         [SerializeField] private bool disableGravity;
 
-        public float Speed { get => speed; set => speed = value; }
-        public float Duration { get => duration; set => duration = value; }
-        public float Cooldown { get => cooldown; set => cooldown = value; }
-        public bool DisableGravity { get => disableGravity; set => disableGravity = value; }
+        public float Speed => speed;
+        public float Duration => duration;
+        public float Cooldown => cooldown;
+        public bool DisableGravity => disableGravity;
 
         public DashStats Stats => new()
         {
@@ -26,7 +26,7 @@ namespace MIDIFrogs.CardGame.Characters.Movement.Parameters
     }
 
     [Serializable]
-    public struct DashStats : IMovementStats<DashStats>
+    public struct DashStats : IMovementStats
     {
         [Range(1f, 50f)] public float speed;
         [Range(0.05f, 1f)] public float duration;

@@ -1,6 +1,6 @@
+using MIDIFrogs.CardGame.Characters.Events;
 using MIDIFrogs.CardGame.Characters.Movement.Methods;
 using MIDIFrogs.CardGame.Characters.Movement.Parameters;
-using PlasticPipe.PlasticProtocol.Messages;
 using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Characters.Movement
@@ -28,13 +28,12 @@ namespace MIDIFrogs.CardGame.Characters.Movement
         private bool jumpRequested;
         private float lastJumpInputTime;
         private float lastGroundedTime;
+        private float lastJumpTime;
 
         private bool isDashing;
         private float dashEndTime;
         private float lastDashTime;
-
-        private float jumpGravity;
-        private float jumpVelocity;
+        private bool groundLanded;
 
         #region Properties
 
@@ -58,6 +57,10 @@ namespace MIDIFrogs.CardGame.Characters.Movement
                 return Time.time >= lastDashTime + dash.cooldown && !isDashing;
             }
         }
+
+        public override bool IsMoving => Mathf.Abs(desiredX) > 0;
+
+        public override int HorizontalDirection => (int)Mathf.Sign(desiredX); // Add epsilon so no zero sign
 
         #endregion
 
@@ -94,6 +97,11 @@ namespace MIDIFrogs.CardGame.Characters.Movement
             lastJumpInputTime = Time.time;
         }
 
+        public void RestoreJump()
+        {
+            lastGroundedTime = Time.time;
+            lastJumpTime = -1;
+        }
         #endregion
 
         #region Physics
@@ -109,8 +117,22 @@ namespace MIDIFrogs.CardGame.Characters.Movement
 
         private void UpdateGrounded()
         {
-            if (groundChecker != null && groundChecker.IsGrounded)
-                lastGroundedTime = Time.time;
+            if (groundChecker != null)
+            {
+                if (groundChecker.IsGrounded)
+                {
+                    lastGroundedTime = Time.time;
+                    if (!groundLanded)
+                    {
+                        groundLanded = true;
+                        BroadcastEvent(new LandedEvent(gameObject, Mathf.Abs(body.linearVelocityY)));
+                    }
+                }
+                else
+                {
+                    groundLanded = false;
+                }
+            }
         }
 
         private void HandleHorizontalMovement()
@@ -119,6 +141,9 @@ namespace MIDIFrogs.CardGame.Characters.Movement
                 return;
 
             var move = GetStats<MovementStats>();
+
+            if (move.maxSpeed <= 0f)
+                return;
 
             float targetSpeed = desiredX * move.maxSpeed;
             float speedDiff = targetSpeed - body.linearVelocity.x;
@@ -140,9 +165,12 @@ namespace MIDIFrogs.CardGame.Characters.Movement
 
             bool buffered = Time.time <= lastJumpInputTime + jump.jumpBufferTime;
             bool coyote = Time.time <= lastGroundedTime + jump.coyoteTime;
+            bool inJumpWindow = Time.time <= lastJumpTime + jump.delayBetweenJumps;
 
-            if (!buffered || !coyote)
+            if (!buffered || !coyote || inJumpWindow)
+            {
                 return;
+            }
 
             float jumpVelocity = CalculateJumpVelocity(jump);
 
@@ -153,6 +181,8 @@ namespace MIDIFrogs.CardGame.Characters.Movement
 
             jumpRequested = false;
             lastJumpInputTime = -1f;
+            lastJumpTime = Time.time;
+            BroadcastEvent(new JumpStartedEvent(gameObject));
         }
 
         private void ApplyJumpGravity()
@@ -173,7 +203,7 @@ namespace MIDIFrogs.CardGame.Characters.Movement
             else if (body.linearVelocity.y > 0 && !jumpRequested)
                 gravity *= jump.lowJumpMultiplier;
 
-            body.linearVelocity += gravity * Time.fixedDeltaTime * Vector2.up;
+                body.linearVelocity += gravity * Time.fixedDeltaTime * Vector2.up;
 
             if (body.linearVelocity.y < -jump.maxFallSpeed)
                 body.linearVelocity = new Vector2(
@@ -213,6 +243,7 @@ namespace MIDIFrogs.CardGame.Characters.Movement
                 body.gravityScale = 0f;
 
             body.linearVelocity = direction.normalized * dash.speed;
+            BroadcastEvent(new DashStartedEvent(gameObject, direction.normalized));
         }
 
         private void HandleDash()
@@ -281,8 +312,10 @@ namespace MIDIFrogs.CardGame.Characters.Movement
             if (!CanTeleport(worldPosition))
                 return;
 
+            BroadcastEvent(new TeleportStartedEvent(gameObject, transform.position, worldPosition));
             body.position = worldPosition;
             body.linearVelocity = Vector2.zero;
+            BroadcastEvent(new TeleportEndedEvent(gameObject, worldPosition));
         }
 
 
