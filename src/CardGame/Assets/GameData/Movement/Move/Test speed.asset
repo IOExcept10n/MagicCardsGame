@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6395369ef016eb40b6972f13cf2b85a, type: 3}
   m_Name: Test speed
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Characters.Movement.Parameters.MovementParameters
-  maxSpeed: 8.03
+  maxSpeed: 10
   acceleration: 60.5
-  deceleration: 80.9
+  deceleration: 25

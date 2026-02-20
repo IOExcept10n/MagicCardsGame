@@ -210,6 +210,8 @@ namespace MIDIFrogs.CardGame.Characters.Movement
                     body.linearVelocity.x,
                     -jump.maxFallSpeed
                 );
+
+            jumpRequested = false;
         }
 
         private float CalculateJumpVelocity(JumpStats jump)
@@ -318,6 +320,40 @@ namespace MIDIFrogs.CardGame.Characters.Movement
             BroadcastEvent(new TeleportEndedEvent(gameObject, worldPosition));
         }
 
+
+        #endregion
+
+        #region Gizmos
+
+        private void OnDrawGizmos()
+        {
+            if (jumpRequested)
+            {
+                // Set the color for Gizmos
+                Gizmos.color = Color.red;
+
+                // Draw an arrow upwards
+                Vector3 arrowStart = transform.position + new Vector3(0, 1, 0); // Start position for the arrow
+                Vector3 arrowEnd = transform.position + new Vector3(0, 2, 0); // End position for the arrow
+
+                // Draw arrow line
+                Gizmos.DrawLine(arrowStart, arrowEnd);
+
+                // Draw arrowhead
+                DrawArrowHead(arrowEnd, new Vector3(0.1f, 0.2f, 0)); // Small size for arrowhead
+            }
+        }
+
+        private void DrawArrowHead(Vector3 position, Vector3 size)
+        {
+            // Calculate points for the arrowhead
+            Vector3 right = Quaternion.Euler(0, 0, 45) * (position - (position + Vector3.up));
+            Vector3 left = Quaternion.Euler(0, 0, -45) * (position - (position + Vector3.up));
+
+            // Draw the arrowhead lines
+            Gizmos.DrawLine(position, position + right * size.x);
+            Gizmos.DrawLine(position, position + left * size.x);
+        }
 
         #endregion
     }

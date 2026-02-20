@@ -14,7 +14,6 @@ namespace MIDIFrogs.CardGame.Characters.Combat.Skills
 
         [Header("Balance")]
         [SerializeField] private float cooldown;
-        [SerializeField] private float cost;
 
         [Header("Behavior")]
         [SerializeField] private SkillTargetType targetType;
@@ -29,7 +28,6 @@ namespace MIDIFrogs.CardGame.Characters.Combat.Skills
         public string DisplayName => displayName;
         public Sprite Icon => icon;
         public float Cooldown => cooldown;
-        public float Cost => cost;
         public SkillTargetType TargetType => targetType;
         public SkillBase SkillExecutor => skillExecutor;
         public FeedbackDefinition DefaultFeedback => defaultFeedback;
