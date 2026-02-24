@@ -1,7 +1,7 @@
-﻿using MIDIFrogs.CardGame.Characters.Movement.Parameters;
+﻿using MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Parameters;
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Characters.Movement.Methods
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Methods
 {
     internal interface IMovement : IMovementMethod<MovementStats>
     {

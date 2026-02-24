@@ -1,9 +1,9 @@
-using MIDIFrogs.CardGame.Characters.Events;
-using MIDIFrogs.CardGame.Characters.Movement.Methods;
-using MIDIFrogs.CardGame.Characters.Movement.Parameters;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Events;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Methods;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Parameters;
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Characters.Movement
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement
 {
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(Collider2D))]
@@ -25,6 +25,7 @@ namespace MIDIFrogs.CardGame.Characters.Movement
 
         // state
         private float desiredX;
+
         private bool jumpRequested;
         private float lastJumpInputTime;
         private float lastGroundedTime;
@@ -62,7 +63,7 @@ namespace MIDIFrogs.CardGame.Characters.Movement
 
         public override int HorizontalDirection => (int)Mathf.Sign(desiredX); // Add epsilon so no zero sign
 
-        #endregion
+        #endregion Properties
 
         protected override void Awake()
         {
@@ -102,7 +103,8 @@ namespace MIDIFrogs.CardGame.Characters.Movement
             lastGroundedTime = Time.time;
             lastJumpTime = -1;
         }
-        #endregion
+
+        #endregion Intent
 
         #region Physics
 
@@ -203,7 +205,7 @@ namespace MIDIFrogs.CardGame.Characters.Movement
             else if (body.linearVelocity.y > 0 && !jumpRequested)
                 gravity *= jump.lowJumpMultiplier;
 
-                body.linearVelocity += gravity * Time.fixedDeltaTime * Vector2.up;
+            body.linearVelocity += gravity * Time.fixedDeltaTime * Vector2.up;
 
             if (body.linearVelocity.y < -jump.maxFallSpeed)
                 body.linearVelocity = new Vector2(
@@ -226,7 +228,7 @@ namespace MIDIFrogs.CardGame.Characters.Movement
             return (-2f * jump.jumpHeight) / (time * time);
         }
 
-        #endregion
+        #endregion Physics
 
         #region Dash
 
@@ -261,7 +263,7 @@ namespace MIDIFrogs.CardGame.Characters.Movement
             }
         }
 
-        #endregion
+        #endregion Dash
 
         #region Teleport
 
@@ -320,8 +322,7 @@ namespace MIDIFrogs.CardGame.Characters.Movement
             BroadcastEvent(new TeleportEndedEvent(gameObject, worldPosition));
         }
 
-
-        #endregion
+        #endregion Teleport
 
         #region Gizmos
 
@@ -355,6 +356,6 @@ namespace MIDIFrogs.CardGame.Characters.Movement
             Gizmos.DrawLine(position, position + left * size.x);
         }
 
-        #endregion
+        #endregion Gizmos
     }
 }

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Characters.Movement
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement
 {
     public class GroundChecker2D : MonoBehaviour
     {

@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 using System.Text.RegularExpressions;
-using MIDIFrogs.CardGame.Characters.Feedback.Actions;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions;
 
 namespace MIDIFrogs.CardGame.Characters.Feedback.Editor
 {

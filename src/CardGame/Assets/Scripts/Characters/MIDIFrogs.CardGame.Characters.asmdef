@@ -1,6 +1,6 @@
 {
     "name": "MIDIFrogs.CardGame.Characters",
-    "rootNamespace": "MIDIFrogs.CardGame.Characters",
+    "rootNamespace": "MIDIFrogs.CardGame",
     "references": [
         "GUID:75469ad4d38634e559750d17036d5f7c",
         "GUID:49b49c76ee64f6b41bf28ef951cb0e50",

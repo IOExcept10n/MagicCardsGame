@@ -1,11 +1,13 @@
-using MIDIFrogs.CardGame.Characters.Movement;
+using System;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement;
+using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using MIDIFrogs.CardGame.Core;
-using MIDIFrogs.CardGame.Characters.Feedback;
-using MIDIFrogs.CardGame.Characters.Combat.Skills;
 
-namespace MIDIFrogs.CardGame.Characters
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
 {
     [RequireComponent(typeof(MovementComponent))]
     [RequireComponent(typeof(FeedbackController))]
@@ -13,6 +15,7 @@ namespace MIDIFrogs.CardGame.Characters
     {
         private FeedbackController feedback;
         private readonly GameplayEventBus events = new();
+        private readonly CombatContext combat = new();
 
         // HACK
         private GroundMovement2D movement;
@@ -22,8 +25,10 @@ namespace MIDIFrogs.CardGame.Characters
 
         public GameplayEventBus Events => events;
         public FeedbackController Feedback => feedback;
+        public CombatContext CombatContext => combat;
+        public MovementComponent Movement => movement;
 
-        void Awake()
+        private void Awake()
         {
             feedback = GetComponent<FeedbackController>();
             // HACK
@@ -35,7 +40,7 @@ namespace MIDIFrogs.CardGame.Characters
             }
         }
 
-        void Update()
+        private void Update()
         {
             if (!isPlayer)
                 return;
@@ -54,32 +59,42 @@ namespace MIDIFrogs.CardGame.Characters
 
             if (Keyboard.current.spaceKey.isPressed && movement.CanJump)
                 movement.RequestJump();
-
+/*
             var mousePosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
 
-            var mouseDirection = (mousePosition - transform.position).normalized;
+            var mouseDirection = (mousePosition - transform.position).normalized;*/
 
-            if (Mouse.current.rightButton.isPressed && movement.CanDash)
-                movement.Dash(mouseDirection);
+            //if (Mouse.current.rightButton.isPressed && movement.CanDash)
+            //    movement.Dash(mouseDirection);
 
-            if (Mouse.current.leftButton.wasPressedThisFrame && movement.CanTeleport(mousePosition))
-            {
-                Debug.Log("Teleporting to " + mousePosition);
-                movement.Teleport(mousePosition);
-            }
+            //if (Mouse.current.leftButton.wasPressedThisFrame && movement.CanTeleport(mousePosition))
+            //{
+            //    Debug.Log("Teleporting to " + mousePosition);
+            //    movement.Teleport(mousePosition);
+            //}
 
-            var ctx = new SkillContext()
+            /*var ctx = new SkillContext()
             {
                 Direction = direction,
-                Source = gameObject,
+                Source = this,
                 Target = null,
                 WorldPoint = mousePosition,
-            };
+            };*/
 
-            if (Keyboard.current.fKey.wasPressedThisFrame && skills.CanUseSkill(debugSkillToUse, ctx))
+            //if (Keyboard.current.fKey.wasPressedThisFrame && skills.CanUseSkill(debugSkillToUse, ctx))
+            //{
+            //    skills.UseSkill(debugSkillToUse, ctx);
+            //}
+        }
+
+        public T Get<T>()
+        {
+            // HACK:
+            if (typeof(T) == typeof(SkillComponent))
             {
-                skills.UseSkill(debugSkillToUse, ctx);
+                return (T)(object)skills;
             }
+            return default;
         }
     }
 }

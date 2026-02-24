@@ -1,12 +1,12 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using MIDIFrogs.CardGame.Characters.Movement.Methods;
-using MIDIFrogs.CardGame.Characters.Movement.Parameters;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Methods;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Parameters;
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Characters.Movement
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement
 {
-    abstract class MovementComponent : CharacterComponent, IMovement, IMovementModifierResolver
+    public abstract class MovementComponent : CharacterComponent, IMovement, IMovementModifierResolver
     {
         [SerializeField] private MovementParameters speedParameters;
         private List<ModifierStack> modifiers = new();

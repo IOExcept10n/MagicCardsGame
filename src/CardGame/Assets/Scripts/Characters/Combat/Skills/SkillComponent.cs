@@ -1,15 +1,17 @@
 ﻿using System.Collections.Generic;
-using MIDIFrogs.CardGame.Characters.Events;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Events;
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Characters.Combat.Skills
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills
 {
-    class SkillComponent : CharacterComponent, ISkillStorage, ISkillController, ISkillRuntime
+    public class SkillComponent : CharacterComponent, ISkillStorage, ISkillController, ISkillRuntime
     {
         private readonly Dictionary<SkillDefinition, SkillSlot> _slots = new();
         private readonly List<ISkillProcess> _activeProcesses = new();
 
         private bool _paused = false;
+
+        public bool IsBlocked { get; }
 
         public void AddSkill(SkillDefinition definition) => _slots[definition] = new SkillSlot(definition);
 

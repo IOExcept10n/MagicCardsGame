@@ -1,10 +1,10 @@
 ﻿using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Characters.Combat.Skills
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills
 {
     public struct SkillContext
     {
-        public GameObject Source;
+        public Character Source;
         public Vector2? WorldPoint;
         public  Vector2? Direction;
         public GameObject Target;

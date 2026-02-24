@@ -1,7 +1,7 @@
-﻿using MIDIFrogs.CardGame.Core;
+﻿using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Characters
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
 {
     public abstract class CharacterComponent : MonoBehaviour
     {

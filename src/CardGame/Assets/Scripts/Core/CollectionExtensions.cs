@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-namespace MIDIFrogs.CardGame.Core
+namespace MIDIFrogs.CardGame.Assets.Scripts.Core
 {
     public static class CollectionExtensions
     {
@@ -25,6 +25,17 @@ namespace MIDIFrogs.CardGame.Core
                 todo(item);
             }
             return items;
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static T Pop<T>(this IList<T> list) => list.Pop(list.Count - 1);
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static T Pop<T>(this IList<T> list, int i)
+        {
+            var item = list[i];
+            list.RemoveAt(i);
+            return item;
         }
     }
 }

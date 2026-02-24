@@ -1,8 +1,6 @@
-﻿using System.Collections.Generic;
-using MIDIFrogs.CardGame.Core;
-using UnityEngine;
+﻿using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Characters.Feedback.Profiles
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Profiles
 {
     [CreateAssetMenu(menuName = "Feedback/Profile")]
     public class FeedbackProfile : ScriptableObject

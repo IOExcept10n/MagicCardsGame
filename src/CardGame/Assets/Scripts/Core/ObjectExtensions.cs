@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace MIDIFrogs.CardGame.Core
+namespace MIDIFrogs.CardGame.Assets.Scripts.Core
 {
     public static class ObjectExtensions
     {

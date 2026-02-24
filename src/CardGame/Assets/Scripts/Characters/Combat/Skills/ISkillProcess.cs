@@ -1,4 +1,4 @@
-﻿namespace MIDIFrogs.CardGame.Characters.Combat.Skills
+﻿namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills
 {
     public interface ISkillProcess
     {

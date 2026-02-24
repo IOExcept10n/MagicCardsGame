@@ -1,9 +1,9 @@
-﻿using MIDIFrogs.CardGame.Characters.Movement.Parameters;
+﻿using MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Parameters;
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Characters.Movement.Methods
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Methods
 {
-    interface IDash : IMovementMethod<DashStats>
+    public interface IDash : IMovementMethod<DashStats>
     {
         DashParameters DashParameters { get; }
         IMovementParameters<DashStats> IMovementMethod<DashStats>.Parameters => DashParameters;

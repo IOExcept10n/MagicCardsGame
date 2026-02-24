@@ -1,6 +1,7 @@
-﻿using UnityEngine;
+﻿using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat;
+using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Characters.Combat.Health
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Health
 {
     internal class BaseHealthLayer : IHealthLayer
     {

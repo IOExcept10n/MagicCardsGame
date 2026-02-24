@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Characters.Movement.Parameters
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Parameters
 {
     [CreateAssetMenu(menuName = "Movement/Jump Settings")]
-    class JumpParameters : ParametersBase, IMovementParameters<JumpStats>
+    public class JumpParameters : ParametersBase, IMovementParameters<JumpStats>
     {
         [Header("Jump Shape")]
         [Min(0.1f)] [SerializeField] private float jumpHeight;

@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Characters.Movement.Parameters
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Parameters
 {
     [CreateAssetMenu(menuName = "Movement/Dash Movement Settings")]
-    class DashParameters : ParametersBase, IMovementParameters<DashStats>
+    public class DashParameters : ParametersBase, IMovementParameters<DashStats>
     {
         [Range(1f, 50f)] [SerializeField] private float speed;
         [Range(0.05f, 1f)] [SerializeField] private float duration;

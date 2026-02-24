@@ -1,0 +1,533 @@
+fileFormatVersion: 2
+guid: 7a988e67b460f6f40aff87648b289f0c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6675179520490056060
+    second: CardExecutionDefinition_0
+  - first:
+      213: 6576629906875659660
+    second: CardExecutionDefinition_1
+  - first:
+      213: -6969469874140944478
+    second: CardExecutionDefinition_2
+  - first:
+      213: 3101790446886190657
+    second: CardExecutionDefinition_3
+  - first:
+      213: 4672820272913380191
+    second: CardExecutionDefinition_4
+  - first:
+      213: 8949959029026027303
+    second: CardExecutionDefinition_5
+  - first:
+      213: 3848946201427319347
+    second: CardExecutionDefinition_6
+  - first:
+      213: -7435037211811681663
+    second: CardExecutionDefinition_7
+  - first:
+      213: -7091339054525443451
+    second: CardExecutionDefinition_8
+  - first:
+      213: -5181893311852694547
+    second: CardExecutionDefinition_9
+  - first:
+      213: -8770813503847242155
+    second: CardExecutionDefinition_10
+  - first:
+      213: -1790358342129300104
+    second: CardExecutionDefinition_11
+  - first:
+      213: -7199317488928502273
+    second: CardExecutionDefinition_12
+  - first:
+      213: -3901139171422500166
+    second: CardExecutionDefinition_13
+  - first:
+      213: 4438758358513156144
+    second: CardExecutionDefinition_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CardExecutionDefinition_0
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 0
+        width: 347
+        height: 453
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c79a5c2486003ac50800000000000000
+      internalID: 6675179520490056060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CardExecutionDefinition_1
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 319
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c85b88a4e02e44b50800000000000000
+      internalID: 6576629906875659660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CardExecutionDefinition_2
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 306
+        width: 16
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a7ea074318774f90800000000000000
+      internalID: -6969469874140944478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CardExecutionDefinition_3
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 324
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14ef95a3af5cb0b20800000000000000
+      internalID: 3101790446886190657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CardExecutionDefinition_4
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 278
+        width: 55
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f53fe32d74139d040800000000000000
+      internalID: 4672820272913380191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CardExecutionDefinition_5
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 243
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72775676154a43c70800000000000000
+      internalID: 8949959029026027303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CardExecutionDefinition_6
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 230
+        width: 26
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33a1aa77d243a6530800000000000000
+      internalID: 3848946201427319347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CardExecutionDefinition_7
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 247
+        width: 20
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18a67226c0171d890800000000000000
+      internalID: -7435037211811681663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CardExecutionDefinition_8
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 190
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 582182193b0869d90800000000000000
+      internalID: -7091339054525443451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CardExecutionDefinition_9
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 209
+        width: 6
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de33c0bdc773618b0800000000000000
+      internalID: -5181893311852694547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CardExecutionDefinition_10
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 206
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5566cf7869fc74680800000000000000
+      internalID: -8770813503847242155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CardExecutionDefinition_11
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 198
+        width: 20
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87dc9b4d29e5727e0800000000000000
+      internalID: -1790358342129300104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CardExecutionDefinition_12
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 71
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffdc82f23e2e61c90800000000000000
+      internalID: -7199317488928502273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CardExecutionDefinition_13
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 42
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aba000cb79e5cd9c0800000000000000
+      internalID: -3901139171422500166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CardExecutionDefinition_14
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 31
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03009f2a533a99d30800000000000000
+      internalID: 4438758358513156144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CardExecutionDefinition_0: 6675179520490056060
+      CardExecutionDefinition_1: 6576629906875659660
+      CardExecutionDefinition_10: -8770813503847242155
+      CardExecutionDefinition_11: -1790358342129300104
+      CardExecutionDefinition_12: -7199317488928502273
+      CardExecutionDefinition_13: -3901139171422500166
+      CardExecutionDefinition_14: 4438758358513156144
+      CardExecutionDefinition_2: -6969469874140944478
+      CardExecutionDefinition_3: 3101790446886190657
+      CardExecutionDefinition_4: 4672820272913380191
+      CardExecutionDefinition_5: 8949959029026027303
+      CardExecutionDefinition_6: 3848946201427319347
+      CardExecutionDefinition_7: -7435037211811681663
+      CardExecutionDefinition_8: -7091339054525443451
+      CardExecutionDefinition_9: -5181893311852694547
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

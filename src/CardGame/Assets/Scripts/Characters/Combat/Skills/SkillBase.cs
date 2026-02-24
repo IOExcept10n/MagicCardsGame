@@ -3,7 +3,7 @@ using System.Linq;
 using System.Reflection;
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Characters.Combat.Skills
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills
 {
     [Serializable]
     public abstract class SkillBase

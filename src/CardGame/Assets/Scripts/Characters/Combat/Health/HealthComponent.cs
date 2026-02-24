@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using MIDIFrogs.CardGame.Characters.Events;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Events;
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Characters.Combat.Health
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Health
 {
-    class HealthComponent :
+    internal class HealthComponent :
         CharacterComponent,
         IReadOnlyHealth,
         IDestructible,
@@ -19,8 +19,11 @@ namespace MIDIFrogs.CardGame.Characters.Combat.Health
         private readonly List<IHealthLayer> layers = new();
 
         public event Action<DamageContext> OnDamage;
+
         public event Action OnZeroHealth;
+
         public event Action OnDeath;
+
         public event Action<float> OnHeal;
 
         public float Current => layers.Sum(l => l.Current);

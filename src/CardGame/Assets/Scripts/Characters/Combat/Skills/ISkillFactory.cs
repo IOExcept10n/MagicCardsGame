@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace MIDIFrogs.CardGame.Characters.Combat.Skills
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills
 {
     public interface ISkillFactory
     {

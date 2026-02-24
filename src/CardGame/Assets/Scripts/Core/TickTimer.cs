@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Core
+namespace MIDIFrogs.CardGame.Assets.Scripts.Core
 {
     public class TickTimer
     {

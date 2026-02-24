@@ -1,4 +1,4 @@
-﻿namespace MIDIFrogs.CardGame.Characters.Movement.Parameters
+﻿namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Parameters
 {
     interface IMovementModifierResolver
     {

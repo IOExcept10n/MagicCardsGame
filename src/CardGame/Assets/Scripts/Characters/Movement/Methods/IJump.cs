@@ -1,8 +1,8 @@
-﻿using MIDIFrogs.CardGame.Characters.Movement.Parameters;
+﻿using MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Parameters;
 
-namespace MIDIFrogs.CardGame.Characters.Movement.Methods
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Methods
 {
-    interface IJump : IMovementMethod<JumpStats>
+    public interface IJump : IMovementMethod<JumpStats>
     {
         JumpParameters JumpParameters { get; }
         IMovementParameters<JumpStats> IMovementMethod<JumpStats>.Parameters => JumpParameters;

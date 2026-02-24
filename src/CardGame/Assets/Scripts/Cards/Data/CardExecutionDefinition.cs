@@ -1,6 +1,7 @@
+using MIDIFrogs.CardGame.Assets.Scripts.Cards;
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Cards.Data
+namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Data
 {
     public abstract class CardExecutionDefinition : ScriptableObject
     {

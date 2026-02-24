@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace MIDIFrogs.CardGame.Characters.Combat
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat
 {
     interface IDestructible
     {

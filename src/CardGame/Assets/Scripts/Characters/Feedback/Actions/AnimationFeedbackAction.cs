@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Characters.Feedback.Actions
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions
 {
     [Serializable]
     public class AnimationFeedbackAction : FeedbackAction

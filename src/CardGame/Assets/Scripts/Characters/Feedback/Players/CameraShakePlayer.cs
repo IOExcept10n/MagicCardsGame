@@ -1,8 +1,8 @@
 ﻿using Unity.Cinemachine;
-using MIDIFrogs.CardGame.Characters.Feedback.Actions;
 using UnityEngine;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions;
 
-namespace MIDIFrogs.CardGame.Characters.Feedback.Players
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Players
 {
     [RequireComponent(typeof(CinemachineCollisionImpulseSource))]
     public class CameraShakePlayer : FeedbackPlayer<CameraShakeFeedbackAction>

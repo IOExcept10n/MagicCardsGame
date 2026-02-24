@@ -1,12 +1,15 @@
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Cards.Data.Executors
+namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Data.Executors
 {
+    [CreateAssetMenu(menuName = "Cards/Executors/Draw Cards")]
     public class DrawCardsDefinition : CardExecutionDefinition
     {
+        [SerializeField] private int amount;
+
         public override void Execute(CardExecutionContext ctx)
         {
-            throw new System.NotImplementedException();
+            ctx.CardSystem.Draw(amount);
         }
     }
 }

@@ -1,12 +1,22 @@
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills;
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Cards.Data.Executors
+namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Data.Executors
 {
+    [CreateAssetMenu(menuName = "Cards/Executors/Execute Skill")]
     public class ExecuteSkillDefinition : CardExecutionDefinition
     {
+        [SerializeField] private SkillDefinition skill;
+
         public override void Execute(CardExecutionContext ctx)
         {
-            throw new System.NotImplementedException();
+            ctx.SkillSystem.UseSkill(skill, new SkillContext
+            {
+                Source = ctx.Source,
+                Target = ctx.Target,
+                WorldPoint = ctx.Destination,
+                Direction = ctx.Destination - ctx.Source.gameObject.transform.position,
+            });
         }
     }
 }

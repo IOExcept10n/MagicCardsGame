@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d28466560807f254899acff61ac0cefd, type: 3}
+  m_Name: Basic Attack
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Characters.Combat.Skills.SkillDefinition
+  id: BasicAttack
+  displayName: Basic Attack
+  icon: {fileID: -2076784600, guid: 5e6f6f559289eab46a9e4c6148cfe51e, type: 3}
+  cooldown: 1
+  targetType: 1
+  skillExecutor:
+    rid: 5778884110536147020
+  defaultFeedback:
+    actions: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5778884110536147020
+      type: {class: BasicAttack, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        attackRadius: 2
+        damageAmount: 20
+        enemyLayer:
+          serializedVersion: 2
+          m_Bits: 0
+        forwardDotThreshold: 0

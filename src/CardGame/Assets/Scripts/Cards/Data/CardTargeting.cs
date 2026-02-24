@@ -1,10 +1,11 @@
-﻿namespace MIDIFrogs.CardGame.Cards.Data
+﻿namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Data
 {
     public enum CardTargeting
     {
         None,
-        Self,
+        Instant,
         Directional,
-        Targeted,
+        Point,
+        Entity,
     }
 }

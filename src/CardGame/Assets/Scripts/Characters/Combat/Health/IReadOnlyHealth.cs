@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace MIDIFrogs.CardGame.Characters.Combat.Health
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Health
 {
     interface IReadOnlyHealth
     {

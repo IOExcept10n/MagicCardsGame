@@ -1,6 +1,6 @@
 {
     "name": "MIDIFrogs.CardGame.Narrative",
-    "rootNamespace": "MIDIFrogs.CardGame.Narrative",
+    "rootNamespace": "MIDIFrogs.CardGame",
     "references": [],
     "includePlatforms": [],
     "excludePlatforms": [],

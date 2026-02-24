@@ -1,7 +1,8 @@
 ﻿using System;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback;
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Characters.Feedback.Profiles
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Profiles
 {
     [Serializable]
     public class CombatFeedbackProfile

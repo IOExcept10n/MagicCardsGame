@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Core
+namespace MIDIFrogs.CardGame.Assets.Scripts.Core
 {
     public abstract class SerializableDictionary : ICollection
     {

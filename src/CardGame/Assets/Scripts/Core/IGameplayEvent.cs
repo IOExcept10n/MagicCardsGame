@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Core
+namespace MIDIFrogs.CardGame.Assets.Scripts.Core
 {
     public interface IGameplayEvent
     {
@@ -22,5 +22,11 @@ namespace MIDIFrogs.CardGame.Core
         EffectApplied,
         SkillStarted,
         Death,
+        CardPlayed,
+        CardDiscarded,
+        CardCreated,
+        CardDestroyed,
+        DeckShuffled,
+        DeckRefilledFromDiscard,
     }
 }

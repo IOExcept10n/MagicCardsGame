@@ -1,13 +1,13 @@
 ﻿using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Characters.Movement.Parameters
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Parameters
 {
-    interface IMovementParameters<out T> where T : struct, IMovementStats
+    public interface IMovementParameters<out T> where T : struct, IMovementStats
     {
         T Stats { get; }
     }
 
-    class ParametersBase : ScriptableObject
+    public class ParametersBase : ScriptableObject
     {
     }
 }

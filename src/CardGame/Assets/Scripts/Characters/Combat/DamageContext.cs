@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Characters.Combat
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat
 {
     public struct DamageContext
     {

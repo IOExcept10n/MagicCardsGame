@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using MIDIFrogs.CardGame.Characters.Feedback.Actions;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions;
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Characters.Feedback
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback
 {
     [Serializable]
     public class FeedbackDefinition

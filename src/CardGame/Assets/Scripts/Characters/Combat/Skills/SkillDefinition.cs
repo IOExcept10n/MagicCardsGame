@@ -1,8 +1,8 @@
 ﻿using System;
-using MIDIFrogs.CardGame.Characters.Feedback;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback;
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Characters.Combat.Skills
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills
 {
     [CreateAssetMenu(menuName = "Combat/Skill")]
     public class SkillDefinition : ScriptableObject

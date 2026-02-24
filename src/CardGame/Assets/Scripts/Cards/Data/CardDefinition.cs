@@ -1,14 +1,15 @@
-using System.Collections.Generic;
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Cards.Data
+namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Data
 {
+    [CreateAssetMenu(menuName = "Cards/Card Definition")]
     public class CardDefinition : ScriptableObject
     {
         [Header("General Info")]
         [SerializeField] private string id;
         [SerializeField] private string title;
         [SerializeField] private Sprite icon;
+        [SerializeField] private CardType type;
 
         [Header("Balance")]
         [SerializeField] private int cost;
@@ -23,6 +24,8 @@ namespace MIDIFrogs.CardGame.Cards.Data
         public string Title => title;
 
         public Sprite Icon => icon;
+
+        public CardType Type => type;
 
         public int Cost => cost;
 

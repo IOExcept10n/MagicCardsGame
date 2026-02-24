@@ -1,15 +1,15 @@
-﻿namespace MIDIFrogs.CardGame.Characters.Movement.Parameters
+﻿namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Parameters
 {
-    interface IMovementModifier<T> where T : struct, IMovementStats
+    public interface IMovementModifier<T> where T : struct, IMovementStats
     {
         void Apply(ref T parameters);
     }
 
-    interface IMovementModifier
+    public interface IMovementModifier
     {
     }
 
-    interface IMovementStats
+    public interface IMovementStats
     {
     }
 }

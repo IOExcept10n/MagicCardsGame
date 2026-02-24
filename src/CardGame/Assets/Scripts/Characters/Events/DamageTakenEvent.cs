@@ -1,7 +1,7 @@
-﻿using MIDIFrogs.CardGame.Core;
+﻿using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Characters.Events
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Events
 {
     public readonly struct DamageTakenEvent : IGameplayEvent
     {

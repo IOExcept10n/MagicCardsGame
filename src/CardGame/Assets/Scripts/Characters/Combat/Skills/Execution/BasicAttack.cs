@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Characters.Combat.Skills.Execution
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
 {
     [Serializable]
-    public class BasicAttack : SkillBase<BasicAttack>
+    public class BasicAttack : InstantSkillBase<BasicAttack>
     {
         public float attackRadius = 2f;
         public int damageAmount = 20;
@@ -14,7 +14,7 @@ namespace MIDIFrogs.CardGame.Characters.Combat.Skills.Execution
         [Range(0f, 1f)]
         public float forwardDotThreshold = 0f;
 
-        public override void Run(SkillContext context)
+        protected override void Perform(SkillContext context)
         {
             Vector2 origin = context.Source.transform.position;
             Vector2 forward = context.Direction?.normalized ?? Vector2.right;
@@ -39,7 +39,7 @@ namespace MIDIFrogs.CardGame.Characters.Combat.Skills.Execution
                 {
                     attackable.ApplyDamage(new DamageContext
                     {
-                        Source = context.Source,
+                        Source = context.Source.gameObject,
                         Amount = damageAmount,
                         Type = DamageType.Physical,
                     });
@@ -51,22 +51,6 @@ namespace MIDIFrogs.CardGame.Characters.Combat.Skills.Execution
 
             if (!anyHit)
                 Debug.Log("No targets hit.");
-
-            Interrupt();
         }
-
-        public override void Tick(float deltaTime) { }
-
-#if UNITY_EDITOR
-        // Визуализация в сцене
-        public void DrawGizmos(Transform source, Vector2 direction)
-        {
-            Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(source.position, attackRadius);
-
-            Gizmos.color = Color.yellow;
-            Gizmos.DrawLine(source.position, source.position + (Vector3)(direction.normalized * attackRadius));
-        }
-#endif
     }
 }

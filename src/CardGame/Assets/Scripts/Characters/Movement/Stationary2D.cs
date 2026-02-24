@@ -1,7 +1,6 @@
-﻿using MIDIFrogs.CardGame.Characters.Movement;
-using UnityEngine;
+﻿using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Characters.Assets.Scripts.Characters.Movement
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement
 {
     class Stationary2D : MovementComponent
     {

@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Characters.Movement
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement
 {
     public class CharacterAnimationController : MonoBehaviour
     {

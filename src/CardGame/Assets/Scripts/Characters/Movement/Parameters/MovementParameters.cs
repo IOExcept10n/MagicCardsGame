@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Characters.Movement.Parameters
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Parameters
 {
     [CreateAssetMenu(menuName = "Movement/Movement Speed Settings")]
-    class MovementParameters : ParametersBase, IMovementParameters<MovementStats>
+    public class MovementParameters : ParametersBase, IMovementParameters<MovementStats>
     {
         [Range(0f, 20f)][SerializeField] private float maxSpeed;
         [Range(1f, 200f)][SerializeField] private float acceleration;

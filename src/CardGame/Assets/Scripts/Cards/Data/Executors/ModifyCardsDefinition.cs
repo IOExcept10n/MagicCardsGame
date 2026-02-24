@@ -1,7 +1,8 @@
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Cards.Data.Executors
+namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Data.Executors
 {
+    [CreateAssetMenu(menuName = "Cards/Executors/Modify Cards")]
     public class ModifyCardsDefinition : CardExecutionDefinition
     {
         public override void Execute(CardExecutionContext ctx)

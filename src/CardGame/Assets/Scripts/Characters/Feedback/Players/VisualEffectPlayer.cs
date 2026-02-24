@@ -1,8 +1,8 @@
 ﻿using System.Collections.Generic;
-using MIDIFrogs.CardGame.Characters.Feedback.Actions;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions;
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Characters.Feedback.Players
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Players
 {
     public class VisualEffectPlayer : FeedbackPlayer<VisualEffectFeedbackAction>
     {

@@ -1,13 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
-using MIDIFrogs.CardGame.Characters.Events;
-using MIDIFrogs.CardGame.Characters.Feedback.Actions;
-using MIDIFrogs.CardGame.Characters.Feedback.Players;
-using MIDIFrogs.CardGame.Characters.Feedback.Profiles;
-using MIDIFrogs.CardGame.Core;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Events;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Players;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Profiles;
+using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Characters.Feedback
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback
 {
     public class FeedbackController : MonoBehaviour
     {

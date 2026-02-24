@@ -17,20 +17,13 @@ MonoBehaviour:
       list: []
   movement:
     jumpFeedback:
-      actions:
-      - rid: 5778883725412270164
-      - rid: 5778883725412270165
+      actions: []
     landFeedback:
-      actions:
-      - rid: 5778883725412270182
+      actions: []
     dashFeedback:
-      actions:
-      - rid: 5778883725412270167
-      - rid: 5778883725412270168
+      actions: []
     teleportStartFeedback:
-      actions:
-      - rid: 5778883725412270169
-      - rid: 5778883725412270170
+      actions: []
     teleportEndFeedback:
       actions: []
   combat:
@@ -46,49 +39,4 @@ MonoBehaviour:
       actions: []
   references:
     version: 2
-    RefIds:
-    - rid: 5778883725412270164
-      type: {class: AnimationFeedbackAction, ns: MIDIFrogs.CardGame.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
-      data:
-        priority: 0
-        interrupt: 0
-        trigger: Jump
-        duration: 0
-    - rid: 5778883725412270165
-      type: {class: SoundEffectFeedbackAction, ns: MIDIFrogs.CardGame.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
-      data:
-        priority: 0
-        interrupt: 0
-        clip: {fileID: 8300000, guid: 4e0dfec3ca01a9140a99d430b50ffdf2, type: 3}
-    - rid: 5778883725412270167
-      type: {class: AnimationFeedbackAction, ns: MIDIFrogs.CardGame.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
-      data:
-        priority: 0
-        interrupt: 0
-        trigger: Dash
-        duration: 1
-    - rid: 5778883725412270168
-      type: {class: SoundEffectFeedbackAction, ns: MIDIFrogs.CardGame.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
-      data:
-        priority: 0
-        interrupt: 0
-        clip: {fileID: 8300000, guid: 34b0f9ac31072404aa9cc8b8e8ad4321, type: 3}
-    - rid: 5778883725412270169
-      type: {class: CameraShakeFeedbackAction, ns: MIDIFrogs.CardGame.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
-      data:
-        priority: 0
-        interrupt: 1
-        shake: 1
-    - rid: 5778883725412270170
-      type: {class: SoundEffectFeedbackAction, ns: MIDIFrogs.CardGame.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
-      data:
-        priority: 0
-        interrupt: 1
-        clip: {fileID: 8300000, guid: be1eec10538c72344aebf78aec004b5e, type: 3}
-    - rid: 5778883725412270182
-      type: {class: AnimationFeedbackAction, ns: MIDIFrogs.CardGame.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
-      data:
-        priority: 0
-        interrupt: 0
-        trigger: Landed
-        duration: 0
+    RefIds: []

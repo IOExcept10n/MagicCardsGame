@@ -1,4 +1,4 @@
-﻿namespace MIDIFrogs.CardGame.Characters.Combat.Health
+﻿namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Health
 {
     interface IHealable
     {

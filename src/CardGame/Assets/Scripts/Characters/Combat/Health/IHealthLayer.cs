@@ -1,4 +1,6 @@
-﻿namespace MIDIFrogs.CardGame.Characters.Combat.Health
+﻿using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat;
+
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Health
 {
     interface IHealthLayer
     {

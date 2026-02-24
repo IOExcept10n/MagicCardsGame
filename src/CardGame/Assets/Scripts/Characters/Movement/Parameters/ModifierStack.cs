@@ -1,8 +1,8 @@
 ﻿using System.Collections.Generic;
 
-namespace MIDIFrogs.CardGame.Characters.Movement.Parameters
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Parameters
 {
-    class ModifierStack<T> : ModifierStack where T : struct, IMovementStats
+    public class ModifierStack<T> : ModifierStack where T : struct, IMovementStats
     {
         private readonly List<IMovementModifier<T>> modifiers = new();
 
@@ -26,7 +26,7 @@ namespace MIDIFrogs.CardGame.Characters.Movement.Parameters
         }
     }
 
-    class ModifierStack
+    public class ModifierStack
     {
         public static ModifierStack<T> Create<T>() where T : struct, IMovementStats => new();
     }

@@ -1,10 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
-using MIDIFrogs.CardGame.Characters.Combat.Skills;
-using MIDIFrogs.CardGame.Core;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback;
+using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Characters.Feedback.Profiles
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Profiles
 {
     [Serializable]
     public class SkillFeedbackProfile
