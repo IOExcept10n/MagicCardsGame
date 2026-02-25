@@ -11,7 +11,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
 {
     [RequireComponent(typeof(MovementComponent))]
     [RequireComponent(typeof(FeedbackController))]
-    public class Character : MonoBehaviour
+    public class Character : MonoBehaviour, ITargetable
     {
         private FeedbackController feedback;
         private readonly GameplayEventBus events = new();
@@ -27,6 +27,10 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
         public FeedbackController Feedback => feedback;
         public CombatContext CombatContext => combat;
         public MovementComponent Movement => movement;
+
+        public Transform Transform => transform;
+
+        public bool IsAlive => true;
 
         private void Awake()
         {

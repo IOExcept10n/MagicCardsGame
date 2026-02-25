@@ -16,6 +16,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
 
         protected override void Perform(SkillContext context)
         {
+            Debug.Log($"{context.Source} is attacking towards {context.Direction}");
             Vector2 origin = context.Source.transform.position;
             Vector2 forward = context.Direction?.normalized ?? Vector2.right;
 

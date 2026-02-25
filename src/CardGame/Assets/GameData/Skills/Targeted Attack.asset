@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d28466560807f254899acff61ac0cefd, type: 3}
+  m_Name: Targeted Attack
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.SkillDefinition
+  id: Sample.TargetedAttack
+  displayName: TargetedAttack
+  icon: {fileID: 485619121, guid: 5e6f6f559289eab46a9e4c6148cfe51e, type: 3}
+  cooldown: 3
+  targetType: 3
+  skillExecutor:
+    rid: 5778884157133029454
+  defaultFeedback:
+    actions: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5778884157133029454
+      type: {class: TargetedAttack, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution, asm: MIDIFrogs.CardGame.Characters}
+      data: 

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66d2a0ff5f394a54ea2183c56c53071d, type: 3}
+  m_Name: TargetAttack
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.Cards::MIDIFrogs.CardGame.Assets.Scripts.Cards.Data.CardDefinition
+  id: Sample.TargetAttack
+  title: Targeted Attack
+  icon: {fileID: -5155119053568205102, guid: 84b3c3c997271794cbca0163f3625df1, type: 3}
+  type: 1
+  cost: 0
+  execution: {fileID: 11400000, guid: 157019b7d2219c541a9ebd78e8e94b97, type: 2}
+  tags: 0
+  targetingType: 4

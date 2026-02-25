@@ -1,4 +1,5 @@
 ﻿using MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -8,6 +9,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
     public class CardView : MonoBehaviour, IPointerClickHandler
     {
         [SerializeField] private Image icon;
+        [SerializeField] private Image background;
+        [SerializeField] private TMP_Text costIndicator;
 
         public CardInstance Card { get; private set; }
         public RectTransform Rect => (RectTransform)transform;
@@ -53,8 +56,19 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
 
         private void UpdateVisual()
         {
-            icon.sprite = Card.Definition.Icon;
             // тут обновление overlay, цвета, etc
+            icon.sprite = Card.Definition.Icon;
+            background.color = Card.Definition.Type switch
+            {
+                Data.CardType.None => Color.white,
+                Data.CardType.Attack => Color.lightPink,
+                Data.CardType.Defense => Color.lightGreen,
+                Data.CardType.Technique => Color.lightSkyBlue,
+                Data.CardType.Special => Color.paleVioletRed,
+                _ => Color.red,
+            };
+            // HACK: переделать сборку контекста, чтобы можно было получать текущий формируемый контекст для получения актуальной цены карты.
+            costIndicator.text = controller.CardSystem.CostSystem.GetCost(controller.CardSystem.BuildContext(Card, default)).ToString();
         }
     }
 

@@ -9,7 +9,7 @@
         public int Modifier { get; set; }
         public int SoftLimit => BaseSoft + Modifier;
 
-        public bool CanDraw(int currentHandSize) => currentHandSize <= SoftLimit;
+        public bool CanDraw(int currentHandSize) => currentHandSize < SoftLimit;
 
         public bool ExceedsHardLimit(int currentHandSize) => currentHandSize > HardLimit;
     }

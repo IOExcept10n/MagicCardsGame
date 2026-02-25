@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d28466560807f254899acff61ac0cefd, type: 3}
   m_Name: Basic Attack
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Characters.Combat.Skills.SkillDefinition
-  id: BasicAttack
+  id: Sample.BasicAttack
   displayName: Basic Attack
   icon: {fileID: -2076784600, guid: 5e6f6f559289eab46a9e4c6148cfe51e, type: 3}
   cooldown: 1
@@ -31,5 +31,5 @@ MonoBehaviour:
         damageAmount: 20
         enemyLayer:
           serializedVersion: 2
-          m_Bits: 0
+          m_Bits: 128
         forwardDotThreshold: 0

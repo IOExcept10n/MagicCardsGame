@@ -16,7 +16,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation.Targeting
 
         public override void Enter()
         {
-            player = GameObject.FindWithTag("Player").transform;
+            player = panel.Character.transform;
             input = panel.Input;
 
             var go = new GameObject("DirectionalLine");

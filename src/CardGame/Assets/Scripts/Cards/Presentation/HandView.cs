@@ -28,8 +28,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
             foreach (var card in hand)
             {
                 var view = Instantiate(cardPrefab, container);
-                view.Bind(card);
                 view.Inject(controller);
+                view.Bind(card);
                 activeViews.Add(view);
             }
 

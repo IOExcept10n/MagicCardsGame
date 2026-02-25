@@ -29,6 +29,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime
             deck = new();
             discard = new();
             globalReshuffleTimer.OnElapsed += UnlockAfterReshuffle;
+            globalReshuffleTimer.Stop();
         }
 
         public CardBlocker Blocker { get; } = new();
@@ -60,8 +61,19 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime
 
         public bool CanDraw() => hand.Limit.CanDraw(hand.Count);
 
+        public bool TryDrawOne()
+        {
+            if (CanDraw())
+            {
+                Draw(1);
+                return true;
+            }
+            return false;
+        }
+
         public void Draw(int amount)
         {
+            Debug.Log($"Drawing {amount} card(-s).");
             for (int i = 0; i < amount; i++)
             {
                 var card = deck.Draw(discard, Character.CombatContext.Rng, Character);
@@ -128,7 +140,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime
             globalReshuffleTimer.Tick(Time.deltaTime);
         }
 
-        private CardExecutionContext BuildContext(
+        public CardExecutionContext BuildContext(
             CardInstance card,
             CardInputData input)
         {

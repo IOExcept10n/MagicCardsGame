@@ -1,10 +1,14 @@
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Users;
+using UnityEngine.UIElements;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Input
 {
     public class CardInputController : MonoBehaviour
     {
+        [SerializeField] private PlayerInput playerInput;
         [SerializeField] private InputActionAsset inputAsset;
 
         private InputActionMap map;
@@ -25,9 +29,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Input
         public int? NumberPressed { get; private set; }
         public bool DiscardHeld { get; private set; }
 
-        public bool IsGamepadAim =>
-            Gamepad.current != null &&
-            Gamepad.current.rightStick.ReadValue().sqrMagnitude > 0.01f;
+        public bool IsGamepadAim { get; private set; }
 
         private void Awake()
         {
@@ -45,11 +47,26 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Input
         private void OnEnable()
         {
             map.Enable();
+            playerInput.onControlsChanged += OnControlsChanged;
         }
 
         private void OnDisable()
         {
             map.Disable();
+            playerInput.onControlsChanged -= OnControlsChanged;
+        }
+
+        private void OnControlsChanged(PlayerInput input)
+        {
+            UpdateControlScheme();
+        }
+
+        private void UpdateControlScheme()
+        {
+            string scheme = playerInput.currentControlScheme;
+            Debug.Log($"Scheme updated to {scheme}.");
+
+            IsGamepadAim = scheme != null && scheme.Contains("Gamepad");
         }
 
         private void Update()
@@ -74,5 +91,4 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Input
             }
         }
     }
-
 }

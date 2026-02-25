@@ -12,16 +12,11 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime.Subsystems
         public CardDrawController(CardSystem cards)
         {
             this.cards = cards;
-            drawTimer.OnElapsed += TryDrawOne;
+            drawTimer.OnElapsed += OnTimerElapsed;
         }
 
         public void Tick(float deltaTime) => drawTimer.Tick(deltaTime);
 
-        private void TryDrawOne()
-        {
-            if (!cards.CanDraw())
-                return;
-            cards.Draw(1);
-        }
+        private void OnTimerElapsed() => cards.TryDrawOne();
     }
 }

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d28466560807f254899acff61ac0cefd, type: 3}
   m_Name: Dash
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.SkillDefinition
-  id: Dash
+  id: Common.Dash
   displayName: Dash
   icon: {fileID: 5434487472335201720, guid: 65488d0f16740a34a8bcd03225fc8046, type: 3}
   cooldown: 0

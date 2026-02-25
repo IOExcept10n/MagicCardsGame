@@ -14,12 +14,12 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation.Targeting
 
         private Vector3 currentWorldPos;
 
-        private const float gamepadSpeed = 5f;
+        private const float gamepadSpeed = 10f;
         private const float maxDistance = 10f;
 
         public override void Enter()
         {
-            player = GameObject.FindWithTag("Player").transform;
+            player = panel.Character.transform;
             input = panel.Input;
             cam = Camera.main;
 
@@ -51,10 +51,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation.Targeting
             if (input.IsGamepadAim)
             {
                 Vector2 stick = input.Aim;
-
-                Vector3 delta = new Vector3(stick.x, stick.y, 0f)
-                                * gamepadSpeed
-                                * Time.deltaTime;
+                Debug.Log($"Stick value: {stick}");
+                Vector3 delta = gamepadSpeed * Time.deltaTime * stick;
 
                 currentWorldPos += delta;
 
@@ -70,8 +68,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation.Targeting
             {
                 Vector2 screenPos = input.Aim;
 
-                Vector3 world = cam.ScreenToWorldPoint(
-                    new Vector3(screenPos.x, screenPos.y, cam.nearClipPlane));
+                Vector3 world = cam.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, cam.nearClipPlane));
 
                 world.z = player.position.z;
                 currentWorldPos = world;

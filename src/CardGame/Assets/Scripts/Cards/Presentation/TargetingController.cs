@@ -34,10 +34,10 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
         {
             return type switch
             {
-                //CardTargeting.Instant => new InstantTargeting(),
+                CardTargeting.Instant => new InstantTargeting(),
                 CardTargeting.Directional => new DirectionalTargeting(),
                 CardTargeting.Point => new PointTargeting(),
-                //CardTargeting.Entity => new EntityTargeting(),
+                CardTargeting.Entity => new EntityTargeting(),
                 _ => null
             };
         }
