@@ -20,10 +20,18 @@ MonoBehaviour:
   skillExecutor:
     rid: 5778884132145725515
   defaultFeedback:
-    actions: []
+    actions:
+    - rid: 5778884157133029456
   references:
     version: 2
     RefIds:
     - rid: 5778884132145725515
       type: {class: Dash, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution, asm: MIDIFrogs.CardGame.Characters}
       data: 
+    - rid: 5778884157133029456
+      type: {class: AnimationFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        priority: 0
+        interrupt: 0
+        trigger: Dash
+        duration: 1

@@ -59,6 +59,11 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
             if (Keyboard.current.downArrowKey.isPressed)
                 direction += Vector3.down;
 
+            if (direction == default && Gamepad.current != null)
+            {
+                direction = Gamepad.current.leftStick.value;
+            }
+
             movement.Move(direction.normalized);
 
             if (Keyboard.current.spaceKey.isPressed && movement.CanJump)

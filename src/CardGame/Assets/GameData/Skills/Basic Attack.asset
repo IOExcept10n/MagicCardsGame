@@ -20,7 +20,9 @@ MonoBehaviour:
   skillExecutor:
     rid: 5778884110536147020
   defaultFeedback:
-    actions: []
+    actions:
+    - rid: 5778884157133029455
+    - rid: 5778884157133029460
   references:
     version: 2
     RefIds:
@@ -33,3 +35,16 @@ MonoBehaviour:
           serializedVersion: 2
           m_Bits: 128
         forwardDotThreshold: 0
+    - rid: 5778884157133029455
+      type: {class: AnimationFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        priority: 0
+        interrupt: 0
+        trigger: Attack1
+        duration: 1
+    - rid: 5778884157133029460
+      type: {class: SoundEffectFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        priority: 0
+        interrupt: 0
+        clip: {fileID: 8300000, guid: ff0f391457b555a48b79a388b84d9a88, type: 3}

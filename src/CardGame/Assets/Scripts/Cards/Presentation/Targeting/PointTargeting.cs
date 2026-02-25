@@ -51,7 +51,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation.Targeting
             if (input.IsGamepadAim)
             {
                 Vector2 stick = input.Aim;
-                Debug.Log($"Stick value: {stick}");
+
                 Vector3 delta = gamepadSpeed * Time.deltaTime * stick;
 
                 currentWorldPos += delta;

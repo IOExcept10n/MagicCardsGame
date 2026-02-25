@@ -1,7 +1,6 @@
 ﻿using MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime;
 using MIDIFrogs.CardGame.Assets.Scripts.Input;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation.Targeting
 {
@@ -29,7 +28,10 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation.Targeting
             Vector3 direction = ResolveDirection();
 
             if (direction.sqrMagnitude < minLength * minLength)
+            {
+                line.SetPositions(System.Array.Empty<Vector3>());
                 return;
+            }
 
             direction.Normalize();
 

@@ -20,10 +20,32 @@ MonoBehaviour:
   skillExecutor:
     rid: 5778884157133029454
   defaultFeedback:
-    actions: []
+    actions:
+    - rid: 5778884157133029457
+    - rid: 5778884157133029458
+    - rid: 5778884157133029459
   references:
     version: 2
     RefIds:
     - rid: 5778884157133029454
       type: {class: TargetedAttack, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution, asm: MIDIFrogs.CardGame.Characters}
       data: 
+    - rid: 5778884157133029457
+      type: {class: AnimationFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        priority: 0
+        interrupt: 0
+        trigger: Attack2
+        duration: 1
+    - rid: 5778884157133029458
+      type: {class: CameraShakeFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        priority: 0
+        interrupt: 0
+        shake: 2
+    - rid: 5778884157133029459
+      type: {class: SoundEffectFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        priority: 0
+        interrupt: 0
+        clip: {fileID: 8300000, guid: ff0f391457b555a48b79a388b84d9a88, type: 3}
