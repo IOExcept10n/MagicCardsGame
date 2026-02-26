@@ -17,5 +17,7 @@
                 panel.PlaySelected(new(null, null));
             }
         }
+
+        public override void TryReleaseCast() => panel.PlaySelected(new(null, null));
     }
 }

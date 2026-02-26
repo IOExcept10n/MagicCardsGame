@@ -29,9 +29,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime.Subsystems
             if (Items.Count == 0)
                 return null;
 
-            var last = Items[^1];
-            Items.RemoveAt(Items.Count - 1);
-            return last;
+            return this.Pop();
         }
 
         public void Shuffle(DeterministicRng random, Character character)

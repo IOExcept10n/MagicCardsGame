@@ -112,6 +112,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5386daac882053c4990aaa65264cd818, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Input::MIDIFrogs.CardGame.Assets.Scripts.Input.CardInputController
+  playerInput: {fileID: 0}
   inputAsset: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!1 &2351944785535197071
 GameObject:
@@ -251,6 +252,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 657f84d7a8cdbbd4d854d16e65c462c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Cards::MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation.DeckView
+  indicator: {fileID: 2064278360802352417}
 --- !u!1 &3725795753773516270
 GameObject:
   m_ObjectHideFlags: 0
@@ -477,6 +479,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: caac3cbab967c5d47a2c13186b5f3e11, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Cards::MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation.DiscardView
+  dropZone: {fileID: 3625574403271568523}
+  indicator: {fileID: 8841371463360585123}
 --- !u!1 &6528424583237957391
 GameObject:
   m_ObjectHideFlags: 0
@@ -567,6 +571,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Cards::MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation.HandView
   cardPrefab: {fileID: 447298106552667110, guid: dce17b4e3ba798145b09ba3c0da27637, type: 3}
   container: {fileID: 8048694738224079260}
+  controller: {fileID: 0}
   radius: 400
   totalArc: 60
   rotationFactor: 0.5

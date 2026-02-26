@@ -15,7 +15,7 @@ MonoBehaviour:
   id: Sample.TargetedAttack
   displayName: TargetedAttack
   icon: {fileID: 485619121, guid: 5e6f6f559289eab46a9e4c6148cfe51e, type: 3}
-  cooldown: 3
+  cooldown: 0.5
   targetType: 3
   skillExecutor:
     rid: 5778884157133029454
@@ -35,7 +35,7 @@ MonoBehaviour:
       data:
         priority: 0
         interrupt: 0
-        trigger: Attack2
+        trigger: Attack 2
         duration: 1
     - rid: 5778884157133029458
       type: {class: CameraShakeFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}

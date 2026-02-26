@@ -15,7 +15,7 @@ MonoBehaviour:
   id: Common.Teleport
   displayName: Teleport
   icon: {fileID: 0}
-  cooldown: 2
+  cooldown: 1
   targetType: 2
   skillExecutor:
     rid: 5778884157133029451

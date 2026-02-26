@@ -13,12 +13,12 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
 
         public GameObject WorldCursorPrefab => worldCursorPrefab;
 
-        public void StartTargeting(CardInstance card, CardPanelController panel)
+        public void StartTargeting(CardInstance card, CardPanelController panel, bool castOnRelease = false)
         {
             StopTargeting();
 
             currentMode = CreateMode(card.Definition.TargetingType);
-            currentMode.Initialize(card, panel);
+            currentMode.Initialize(card, panel, castOnRelease);
             currentMode.Enter();
         }
 
@@ -28,6 +28,11 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
 
             currentMode.Exit();
             currentMode = null;
+        }
+
+        public void ReleaseCast()
+        {
+            currentMode.TryReleaseCast();
         }
 
         private TargetingMode CreateMode(CardTargeting type)

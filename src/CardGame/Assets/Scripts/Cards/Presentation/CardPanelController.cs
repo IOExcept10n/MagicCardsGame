@@ -28,8 +28,15 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
         private Deck Deck => (Deck)CardSystem.Deck;
         private DiscardPile Discard => (DiscardPile)CardSystem.DiscardPile;
 
+        public DiscardView DiscardView => discardView;
+
+        private CardHandNavigator navigator;
         private CardInstance selectedCard;
-        private int selectedIndex = -1;
+
+        private void Awake()
+        {
+            navigator = new CardHandNavigator(Hand, this, input);
+        }
 
         private void OnEnable()
         {
@@ -45,22 +52,9 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
             Discard.CollectionChanged -= OnDiscardChanged;
         }
 
-        private void Update()
-        {
-            HandleNavigation();
-            HandleCancel();
-            HandleDiscard();
-        }
+        private void Update() => navigator?.Update();
 
-        public void SelectCardByIndex(int index)
-        {
-            var handList = Hand.ToList();
-            if (index < 0 || index >= handList.Count)
-                return;
-
-            SelectCard(handList[index]);
-            selectedIndex = index;
-        }
+        public void SelectCardByIndex(int index) => navigator.Select(index);
 
         private void OnHandChanged(object sender, NotifyCollectionChangedEventArgs e)
         {
@@ -74,10 +68,10 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
 
         private void OnDiscardChanged(object sender, NotifyCollectionChangedEventArgs e)
         {
-            discardView.UpdateCount(Discard.Count);
+            DiscardView.UpdateCount(Discard.Count);
         }
 
-        public void SelectCard(CardInstance card)
+        public void SelectCard(CardInstance card, bool resetIndex = true)
         {
             if (card == null || card.IsBlocked)
                 return;
@@ -85,10 +79,11 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
             if (selectedCard == card)
                 return;
 
-            ClearSelection();
+            if (resetIndex) ClearSelection();
 
             selectedCard = card;
-            selectedIndex = Hand.IndexOf(card);
+            if (resetIndex)
+                navigator.UpdateSelectedIndex(Hand.IndexOf(card));
             handView.SetSelected(card);
 
             targetingController.StartTargeting(card, this);
@@ -96,13 +91,9 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
 
         public void ClearSelection()
         {
-            if (selectedCard == null)
-                return;
-
-            targetingController.StopTargeting();
-            handView.ClearSelection();
             selectedCard = null;
-            selectedIndex = -1;
+            targetingController.StopTargeting();
+            navigator?.Reset();
         }
 
         public void PlaySelected(CardInputData data)
@@ -126,50 +117,6 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
             ClearSelection();
 
             Hand.Discard(card, Discard, Character);
-        }
-
-        private void HandleNavigation()
-        {
-            var handList = Hand.ToList();
-
-            if (handList.Count == 0)
-                return;
-
-            if (input.NextCardPressed)
-            {
-                int next = selectedIndex < 0 ? 0 : (selectedIndex + 1) % handList.Count;
-                SelectCardByIndex(next);
-            }
-
-            if (input.PrevCardPressed)
-            {
-                int prev = selectedIndex < 0
-                    ? handList.Count - 1
-                    : (selectedIndex - 1 + handList.Count) % handList.Count;
-
-                SelectCardByIndex(prev);
-            }
-
-            if (input.NumberPressed.HasValue)
-            {
-                int index = input.NumberPressed.Value - 1;
-                SelectCardByIndex(index);
-            }
-        }
-
-        private void HandleCancel()
-        {
-            if (input.CancelPressed)
-                ClearSelection();
-        }
-
-        private void HandleDiscard()
-        {
-            if (selectedCard == null)
-                return;
-
-            if (input.DiscardHeld)
-                DiscardSelected();
         }
     }
 }

@@ -50,13 +50,13 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
                 return;
             Vector3 direction = default;
 
-            if (Keyboard.current.leftArrowKey.isPressed)
+            if (Keyboard.current.leftArrowKey.isPressed || Keyboard.current.aKey.isPressed)
                 direction += Vector3.left;
-            if (Keyboard.current.rightArrowKey.isPressed)
+            if (Keyboard.current.rightArrowKey.isPressed || Keyboard.current.dKey.isPressed)
                 direction += Vector3.right;
-            if (Keyboard.current.upArrowKey.isPressed)
+            if (Keyboard.current.upArrowKey.isPressed || Keyboard.current.wKey.isPressed)
                 direction += Vector3.up;
-            if (Keyboard.current.downArrowKey.isPressed)
+            if (Keyboard.current.downArrowKey.isPressed || Keyboard.current.sKey.isPressed)
                 direction += Vector3.down;
 
             if (direction == default && Gamepad.current != null)

@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime;
 using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using MIDIFrogs.CardGame.Assets.Scripts.Input;
 using UnityEngine;
@@ -16,7 +17,6 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation.Targeting
 
         private const float stickDeadZone = 0.25f;
         private const float minDotToConsider = 0.4f;     // ~66°
-        private const float switchDotBonus = 0.05f;
         private const float maxDistance = 15f;
 
         private Vector3 lastStickDir;
@@ -47,6 +47,14 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation.Targeting
         public override void Exit()
         {
             ClearHighlight();
+        }
+
+        public override void TryReleaseCast()
+        {
+            if (castOnRelease && currentTarget != null)
+            {
+                panel.PlaySelected(new CardInputData(currentTarget.Transform.gameObject, null));
+            }
         }
 
         private void CollectTargets()

@@ -15,7 +15,7 @@ MonoBehaviour:
   id: Sample.BasicAttack
   displayName: Basic Attack
   icon: {fileID: -2076784600, guid: 5e6f6f559289eab46a9e4c6148cfe51e, type: 3}
-  cooldown: 1
+  cooldown: 0.25
   targetType: 1
   skillExecutor:
     rid: 5778884110536147020
@@ -40,7 +40,7 @@ MonoBehaviour:
       data:
         priority: 0
         interrupt: 0
-        trigger: Attack1
+        trigger: Attack 1
         duration: 1
     - rid: 5778884157133029460
       type: {class: SoundEffectFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}

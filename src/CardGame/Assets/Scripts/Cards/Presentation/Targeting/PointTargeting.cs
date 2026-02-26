@@ -14,7 +14,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation.Targeting
 
         private Vector3 currentWorldPos;
 
-        private const float gamepadSpeed = 10f;
+        private const float gamepadSpeed = 20f;
         private const float maxDistance = 10f;
 
         public override void Enter()
@@ -44,6 +44,12 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation.Targeting
         {
             if (cursor != null)
                 Object.Destroy(cursor);
+        }
+
+        public override void TryReleaseCast()
+        {
+            if (castOnRelease)
+                panel.PlaySelected(new CardInputData(null, currentWorldPos));
         }
 
         private void UpdateCursorPosition()

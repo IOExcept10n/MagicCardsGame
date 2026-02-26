@@ -29,7 +29,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation.Targeting
 
             if (direction.sqrMagnitude < minLength * minLength)
             {
-                line.SetPositions(System.Array.Empty<Vector3>());
+                line.enabled = false;
                 return;
             }
 
@@ -38,6 +38,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation.Targeting
             Vector3 start = player.position;
             Vector3 end = start + direction * visualLength;
 
+            line.enabled = true;
             line.SetPosition(0, start);
             line.SetPosition(1, end);
 
@@ -51,6 +52,21 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation.Targeting
         {
             if (line != null)
                 Object.Destroy(line.gameObject);
+        }
+
+        public override void TryReleaseCast()
+        {
+            if (castOnRelease)
+            {
+                Vector3 direction = ResolveDirection();
+
+                if (direction.sqrMagnitude < minLength * minLength)
+                {
+                    return;
+                }
+
+                panel.PlaySelected(new CardInputData(null, player.position + direction));
+            }
         }
 
         private Vector3 ResolveDirection()
