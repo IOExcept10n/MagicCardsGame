@@ -17,19 +17,22 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills
 
         public bool RemoveSkill(SkillDefinition definition) => _slots.Remove(definition);
 
-        public bool CanUseSkill(SkillDefinition definition, SkillContext context) => _slots.TryGetValue(definition, out var slot) && slot.CanUse(context);
+        public bool CanUseSkill(SkillDefinition definition, SkillContext context) => !IsBlocked && _slots.TryGetValue(definition, out var slot) && slot.CanUse(context);
 
-        public void UseSkill(SkillDefinition definition, SkillContext context)
+        public ISkillProcess UseSkill(SkillDefinition definition, SkillContext context)
         {
-            if (!_slots.TryGetValue(definition, out var slot) || !slot.CanUse(context))
-                return;
+            if (IsBlocked || !_slots.TryGetValue(definition, out var slot) || !slot.CanUse(context))
+                return null;
 
             var process = slot.Use(context);
             if (process != null)
             {
                 _activeProcesses.Add(process);
                 BroadcastEvent(new SkillStartedEvent(gameObject, definition));
+                return process;
             }
+
+            return null;
         }
 
         public void Pause() => _paused = true;

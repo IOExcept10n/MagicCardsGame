@@ -4,6 +4,6 @@
     {
         bool CanUseSkill(SkillDefinition definition, SkillContext context);
 
-        void UseSkill(SkillDefinition definition, SkillContext context);
+        ISkillProcess UseSkill(SkillDefinition definition, SkillContext context);
     }
 }

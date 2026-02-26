@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TileGround16
   m_EditorClassIdentifier: 
   m_Sprite: {fileID: -1795069885, guid: 5fe5454ec8605de43809133b020d1b69, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.62144, g: 0.814245, b: 0.990566, a: 1}
   m_Transform:
     e00: 1
     e01: 0
