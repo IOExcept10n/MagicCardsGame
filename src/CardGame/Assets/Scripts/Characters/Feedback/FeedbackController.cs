@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using MIDIFrogs.CardGame.Assets.Scripts.Characters;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Events;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Players;
@@ -10,7 +9,10 @@ using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback
 {
-    public class FeedbackController : MonoBehaviour
+    /// <summary>
+    /// Controls all feedback actions for a character using a base profile and optional overlay profiles.
+    /// </summary>
+    public class FeedbackController : CharacterComponent
     {
         private readonly List<FeedbackProfile> overlayProfiles = new();
 
@@ -24,10 +26,10 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback
         [SerializeField] private SoundEffectPlayer soundEffectPlayer;
         [SerializeField] private VisualEffectPlayer visualEffectPlayer;
 
-        private void Awake()
+        public override void Initialize(Character character)
         {
-            if (TryGetComponent<Character>(out var character))
-                Subscribe(character.Events);
+            base.Initialize(character);
+            Subscribe(character.Events);
         }
 
         private void OnDestroy()

@@ -19,6 +19,8 @@ GameObject:
   - component: {fileID: 8217351645066892907}
   - component: {fileID: 1932474586473032975}
   - component: {fileID: 3992535040211139661}
+  - component: {fileID: 587138760248009658}
+  - component: {fileID: 8891504494397605488}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -190,6 +192,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57788efe7edc72145bf5311b229f37cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Characters.Feedback.FeedbackController
+  character: {fileID: 0}
   baseFeedbackProfile: {fileID: 11400000, guid: 8a59df6805e50b4418514ed229d8fd55, type: 2}
   animationPlayer: {fileID: 5536063233900506714}
   cameraShakePlayer: {fileID: 1714724105672337323}
@@ -208,8 +211,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5d84c2103a6b4740a1064e0c08ccdd5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Characters.Character
-  debugSkillToUse: {fileID: 11400000, guid: bbc10ddbbdc86f0458b1a78b2c3b66f5, type: 2}
-  isPlayer: 1
 --- !u!114 &8217351645066892907
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -251,6 +252,34 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Cards::MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime.CardSystem
   character: {fileID: 0}
+--- !u!114 &587138760248009658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2756704296240521359}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b78881b6ccf0ea54088479db5f1d518f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Health.HealthComponent
+  character: {fileID: 0}
+  parameters: {fileID: 0}
+--- !u!114 &8891504494397605488
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2756704296240521359}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 881b352b23bad3e4eb89c94a64d12bd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Health.LifecycleComponent
+  character: {fileID: 0}
+  destroyOnDie: 0
 --- !u!1 &6233874504927845379
 GameObject:
   m_ObjectHideFlags: 0
@@ -405,7 +434,7 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
     ImpulseDuration: 0.2
-    ImpulseType: 3
+    ImpulseType: 0
     DissipationRate: 0
     RawSignal: {fileID: 0}
     AmplitudeGain: 1

@@ -2,8 +2,32 @@
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime.Subsystems
 {
+    /// <summary>
+    /// Handles the execution and resolution of a card play.
+    /// </summary>
     public class CardResolver
     {
+        /// <summary>
+        /// Attempts to execute a card play.
+        /// <br/><br/>
+        /// Flow:
+        /// <list type="bullet">
+        /// <item><description>Check blocking rules; return <see langword="false"/> if blocked</description></item>
+        /// <item><description>Calculate cost; attempt to spend mana; return <see langword="false"/> if insufficient</description></item>
+        /// <item><description>Remove card from hand; restore mana and return <see langword="false"/> if removal fails</description></item>
+        /// <item><description>Add card to discard pile</description></item>
+        /// <item><description>Execute the card's defined logic; restore mana if an exception occurs</description></item>
+        /// <item><description>Publish <see cref="CardPlayedEvent"/></description></item>
+        /// </list>
+        /// </summary>
+        /// <param name="ctx">Execution context containing all relevant runtime data.</param>
+        /// <returns><see langword="true"/> if the card was successfully played; otherwise <see langword="false"/>.</returns>
+        /// <remarks>
+        /// <list type="bullet">
+        /// <item><description>Any exceptions during execution restore mana and propagate the exception.</description></item>
+        /// <item><description>Card is always added to discard pile if removed from hand, even if execution fails.</description></item>
+        /// </list>
+        /// </remarks>
         public bool Execute(CardExecutionContext ctx)
         {
             if (!ctx.BlockSystem.CanPlay(ctx))

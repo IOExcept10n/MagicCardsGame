@@ -5,14 +5,28 @@ using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
 {
+    /// <summary>
+    /// Manages card targeting modes and interactions.
+    /// </summary>
     public class TargetingController : MonoBehaviour
     {
         private TargetingMode currentMode;
 
         [SerializeField] private GameObject worldCursorPrefab;
 
+        /// <summary>
+        /// Prefab used to display a cursor in the world for targeting.
+        /// </summary>
         public GameObject WorldCursorPrefab => worldCursorPrefab;
 
+        /// <summary>
+        /// Starts targeting for the specified card.
+        /// <br/>
+        /// Stops any previous targeting mode before starting a new one.
+        /// </summary>
+        /// <param name="card">Card instance to target with.</param>
+        /// <param name="panel">Panel controller managing the card UI.</param>
+        /// <param name="castOnRelease">Whether to release the cast on input release.</param>
         public void StartTargeting(CardInstance card, CardPanelController panel, bool castOnRelease = false)
         {
             StopTargeting();
@@ -22,6 +36,9 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
             currentMode.Enter();
         }
 
+        /// <summary>
+        /// Stops the current targeting mode, if any.
+        /// </summary>
         public void StopTargeting()
         {
             if (currentMode == null) return;
@@ -30,11 +47,19 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
             currentMode = null;
         }
 
+        /// <summary>
+        /// Attempts to release the cast of the current card being targeted.
+        /// </summary>
         public void ReleaseCast()
         {
-            currentMode.TryReleaseCast();
+            currentMode?.TryReleaseCast();
         }
 
+        /// <summary>
+        /// Creates a <see cref="TargetingMode"/> instance corresponding to a <see cref="CardTargeting"/> type.
+        /// </summary>
+        /// <param name="type">Targeting type of the card.</param>
+        /// <returns>New targeting mode or null for unsupported types.</returns>
         private TargetingMode CreateMode(CardTargeting type)
         {
             return type switch
@@ -47,6 +72,9 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
             };
         }
 
+        /// <summary>
+        /// Updates the active targeting mode every frame.
+        /// </summary>
         private void Update()
         {
             currentMode?.Update();

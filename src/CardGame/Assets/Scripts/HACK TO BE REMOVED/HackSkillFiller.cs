@@ -7,7 +7,7 @@ public class HackSkillFiller : MonoBehaviour
     public SkillComponent Component;
     public List<SkillDefinition> SkillsToAdd;
 
-    private void Awake()
+    private void Start()
     {
         SkillsToAdd.ForEach(Component.AddSkill);
     }

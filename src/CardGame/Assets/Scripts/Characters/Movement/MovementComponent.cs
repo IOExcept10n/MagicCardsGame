@@ -8,35 +8,33 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement
 {
     public abstract class MovementComponent : CharacterComponent, IMovement, IMovementModifierResolver
     {
-        [SerializeField] private MovementParameters speedParameters;
         private List<ModifierStack> modifiers = new();
         private List<ParametersBase> parameters = new();
+        [SerializeField] private MovementParameters speedParameters;
 
+        protected interface IMovementParamsBuilder
+        {
+            public IMovementParamsBuilder Use<TStats>(IMovementParameters<TStats> parameters) where TStats : struct, IMovementStats;
+        }
+
+        public abstract int HorizontalDirection { get; }
+        public abstract bool IsMoving { get; }
         public MovementParameters SpeedParameters { get => speedParameters; set => speedParameters = value; }
 
-        public abstract bool IsMoving { get; }
-        
-        public abstract int HorizontalDirection { get; }
+        public ModifierStack<T> GetModifierStack<T>() where T : struct, IMovementStats => modifiers.OfType<ModifierStack<T>>().First();
 
-        protected override void Awake()
+        public override void Initialize(Character character)
         {
-            base.Awake();
+            base.Initialize(character);
             var builder = new MovementParamsBuilder(this);
             ConfigureParams(builder);
         }
 
         public abstract void Move(Vector2 direction);
 
-        protected virtual void ConfigureParams(IMovementParamsBuilder builder) => builder.Use(SpeedParameters);
-
         public bool SupportsModifiers<T>() where T : struct, IMovementStats => modifiers.OfType<ModifierStack<T>>().Any();
 
-        public ModifierStack<T> GetModifierStack<T>() where T : struct, IMovementStats => modifiers.OfType<ModifierStack<T>>().First();
-
-        protected interface IMovementParamsBuilder
-        {
-            public IMovementParamsBuilder Use<TStats>(IMovementParameters<TStats> parameters) where TStats : struct, IMovementStats;
-        }
+        protected virtual void ConfigureParams(IMovementParamsBuilder builder) => builder.Use(SpeedParameters);
 
         protected TStats GetStats<TStats>() where TStats : struct, IMovementStats
         {
@@ -48,10 +46,12 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement
         private class MovementParamsBuilder : IMovementParamsBuilder
         {
             private readonly MovementComponent movement;
+
             public MovementParamsBuilder(MovementComponent movement)
             {
                 this.movement = movement;
             }
+
             public IMovementParamsBuilder Use<TStats>(IMovementParameters<TStats> parameters) where TStats : struct, IMovementStats
             {
                 if (parameters is not ParametersBase p)

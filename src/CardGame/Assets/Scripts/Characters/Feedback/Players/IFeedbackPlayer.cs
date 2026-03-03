@@ -1,5 +1,4 @@
-﻿using System;
-using MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions;
+﻿using MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Players
 {

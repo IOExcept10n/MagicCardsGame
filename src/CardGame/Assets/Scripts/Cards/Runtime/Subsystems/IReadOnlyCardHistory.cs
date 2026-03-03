@@ -1,8 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime.Subsystems
 {
+    /// <summary>
+    /// Interface for read-only representation of the card play history.
+    /// </summary>
     public interface IReadOnlyCardHistory : IEnumerable<CardHistoryEntry>
     {
         /// <summary>

@@ -3,18 +3,35 @@ using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
 {
+    /// <summary>
+    /// Base class for components that belong to a <see cref="Character"/>.
+    /// <br/>
+    /// Provides easy access to the character instance and a helper method to broadcast gameplay events.
+    /// </summary>
     public abstract class CharacterComponent : MonoBehaviour
     {
         [SerializeField] private Character character;
 
+        /// <summary>
+        /// Reference to the owning <see cref="Character"/> instance.
+        /// </summary>
         protected Character Character => character;
 
-        protected virtual void Awake()
+        /// <summary>
+        /// Initializes component for specified character instance.
+        /// </summary>
+        /// <param name="character">An instance of the character that is being initialized</param>
+        public virtual void Initialize(Character character)
         {
-            if (character == null && !TryGetComponent(out character))
-                Debug.LogWarning("Component couldn't find Character main component. Ensure it is directly registered or they're on the same GameObject.");
+            this.character = character;
         }
 
-        protected void BroadcastEvent<T>(T eventInfo) where T : IGameplayEvent => Character.Events.Publish(eventInfo);
+        /// <summary>
+        /// Broadcasts a gameplay event through the character's event system.
+        /// </summary>
+        /// <typeparam name="T">Type of the gameplay event.</typeparam>
+        /// <param name="eventInfo">Event data to publish.</param>
+        protected void BroadcastEvent<T>(T eventInfo) where T : IGameplayEvent
+            => Character.Events.Publish(eventInfo);
     }
 }

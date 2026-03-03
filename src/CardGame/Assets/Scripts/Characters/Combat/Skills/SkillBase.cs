@@ -5,26 +5,74 @@ using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills
 {
+    /// <summary>
+    /// Base class for all skill definitions.
+    /// <br/>
+    /// Provides a method to create a skill factory for runtime execution.
+    /// </summary>
     [Serializable]
     public abstract class SkillBase
     {
+        /// <summary>
+        /// Creates a new skill factory for this skill.
+        /// <br/>
+        /// The factory produces runtime instances of the skill as <see cref="ISkillProcess"/>.
+        /// </summary>
+        /// <returns>An <see cref="ISkillFactory"/> for executing the skill.</returns>
         public abstract ISkillFactory CreateFactory();
     }
 
+    /// <summary>
+    /// Generic base class for skills with runtime execution and cloning support.
+    /// <br/>
+    /// Implements <see cref="ISkillProcess"/> for ticking and interrupting.
+    /// </summary>
+    /// <typeparam name="TSelf">The concrete skill type deriving from this class.</typeparam>
     public abstract class SkillBase<TSelf> : SkillBase, ISkillProcess where TSelf : SkillBase<TSelf>, new()
     {
+        /// <summary>
+        /// Indicates whether the skill process has finished execution.
+        /// </summary>
         public virtual bool IsFinished { get; protected set; }
 
+        /// <summary>
+        /// Creates a factory that can produce runtime instances of this skill.
+        /// </summary>
+        /// <returns>An <see cref="ISkillFactory"/> for the skill.</returns>
         public override ISkillFactory CreateFactory() => new SkillFactory<TSelf>((TSelf)this);
 
+        /// <summary>
+        /// Interrupts the skill, marking it as finished.
+        /// </summary>
         public virtual void Interrupt() => IsFinished = true;
 
+        /// <summary>
+        /// Runs the skill immediately with the specified context.
+        /// </summary>
+        /// <param name="context">Skill execution context.</param>
         public abstract void Run(SkillContext context);
 
+        /// <summary>
+        /// Advances the skill's state by the specified delta time.
+        /// </summary>
+        /// <param name="deltaTime">Time in seconds since the last tick.</param>
         public abstract void Tick(float deltaTime);
 
+        /// <summary>
+        /// Determines whether the skill can execute in the given context.
+        /// <br/>
+        /// Can be overridden by derived skills for conditional execution.
+        /// </summary>
+        /// <param name="context">Skill execution context.</param>
+        /// <returns>True if the skill can execute; otherwise, false.</returns>
         protected virtual bool CanExecute(SkillContext context) => true;
 
+        /// <summary>
+        /// Produces a clone of this skill instance for runtime use.
+        /// <br/>
+        /// Warning: if the class contains reference-type fields, override this method to avoid shared state.
+        /// </summary>
+        /// <returns>A cloned <typeparamref name="TSelf"/> instance.</returns>
         protected virtual TSelf Clone()
         {
 #if UNITY_EDITOR
@@ -49,10 +97,13 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills
                 );
             }
 #endif
-
             return (TSelf)MemberwiseClone();
         }
 
+        /// <summary>
+        /// Internal factory for producing cloned skill instances.
+        /// </summary>
+        /// <typeparam name="TPrototype">The concrete skill type.</typeparam>
         private class SkillFactory<TPrototype> : ISkillFactory where TPrototype : SkillBase<TPrototype>, new()
         {
             private readonly TPrototype prototype;

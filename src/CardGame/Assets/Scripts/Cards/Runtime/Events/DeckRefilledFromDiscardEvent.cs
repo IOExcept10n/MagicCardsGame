@@ -3,13 +3,16 @@ using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime.Events
 {
-    public readonly struct DeckRefillecFromDiscardEvent : IGameplayEvent
+    /// <summary>
+    /// Event fired when the deck is refilled from the discard pile.
+    /// </summary>
+    public readonly struct DeckRefilledFromDiscardEvent : IGameplayEvent
     {
         public GameObject Source { get; }
 
         public GameplayEventType Type => GameplayEventType.DeckShuffled;
 
-        public DeckRefillecFromDiscardEvent(GameObject source)
+        public DeckRefilledFromDiscardEvent(GameObject source)
         {
             Source = source;
         }

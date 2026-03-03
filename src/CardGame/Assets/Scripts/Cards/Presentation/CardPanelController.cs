@@ -1,5 +1,4 @@
 ﻿using System.Collections.Specialized;
-using System.Linq;
 using MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime;
 using MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime.Subsystems;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters;
@@ -8,6 +7,9 @@ using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
 {
+    /// <summary>
+    /// Manages the card panel UI, including hand, deck, discard views and user interactions.
+    /// </summary>
     public class CardPanelController : MonoBehaviour
     {
         [Header("References")]
@@ -18,16 +20,33 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
         [SerializeField] private CardInputController input;
 
         [Header("Systems")]
+        /// <summary>
+        /// Runtime card system managing deck, hand, discard, and card resolution.
+        /// </summary>
         public CardSystem CardSystem;
+
+        /// <summary>
+        /// Character owning the cards.
+        /// </summary>
         public Character Character;
 
+        /// <summary>
+        /// Input controller for card navigation and actions.
+        /// </summary>
         public CardInputController Input => input;
+
+        /// <summary>
+        /// Targeting controller used to visualize and execute card targeting.
+        /// </summary>
         public TargetingController Targeting => targetingController;
 
         private Hand Hand => (Hand)CardSystem.Hand;
         private Deck Deck => (Deck)CardSystem.Deck;
         private DiscardPile Discard => (DiscardPile)CardSystem.DiscardPile;
 
+        /// <summary>
+        /// Reference to the discard view component.
+        /// </summary>
         public DiscardView DiscardView => discardView;
 
         private CardHandNavigator navigator;
@@ -54,6 +73,10 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
 
         private void Update() => navigator?.Update();
 
+        /// <summary>
+        /// Selects a card by its index in hand.
+        /// </summary>
+        /// <param name="index">Index of the card to select.</param>
         public void SelectCardByIndex(int index) => navigator.Select(index);
 
         private void OnHandChanged(object sender, NotifyCollectionChangedEventArgs e)
@@ -71,6 +94,11 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
             DiscardView.UpdateCount(Discard.Count);
         }
 
+        /// <summary>
+        /// Selects the specified card and optionally updates the navigator index.
+        /// </summary>
+        /// <param name="card">Card instance to select.</param>
+        /// <param name="resetIndex">Whether to reset the navigator index.</param>
         public void SelectCard(CardInstance card, bool resetIndex = true)
         {
             if (card == null || card.IsBlocked)
@@ -89,6 +117,9 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
             targetingController.StartTargeting(card, this);
         }
 
+        /// <summary>
+        /// Clears the currently selected card and stops targeting.
+        /// </summary>
         public void ClearSelection()
         {
             selectedCard = null;
@@ -96,6 +127,10 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
             navigator?.Reset();
         }
 
+        /// <summary>
+        /// Plays the currently selected card using the provided input data.
+        /// </summary>
+        /// <param name="data">Input data specifying target and destination.</param>
         public void PlaySelected(CardInputData data)
         {
             if (selectedCard == null)
@@ -104,10 +139,12 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
             var card = selectedCard;
             ClearSelection();
 
-            // Вызов логики системы карт
             CardSystem.TryPlay(card, data);
         }
 
+        /// <summary>
+        /// Discards the currently selected card.
+        /// </summary>
         public void DiscardSelected()
         {
             if (selectedCard == null)

@@ -10,7 +10,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards
         public CardSystem CardSystem;
         public List<CardDefinition> CardsToAdd;
 
-        private void Awake()
+        private void Start()
         {
             CardSystem.InitializeDeck(CardsToAdd);
         }

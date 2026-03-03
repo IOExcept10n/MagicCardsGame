@@ -65,9 +65,9 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement
 
         #endregion Properties
 
-        protected override void Awake()
+        public override void Initialize(Character character)
         {
-            base.Awake();
+            base.Initialize(character);
             body = GetComponent<Rigidbody2D>();
             characterCollider = GetComponent<Collider2D>();
             groundChecker = GetComponent<GroundChecker2D>();
@@ -111,9 +111,12 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement
         private void FixedUpdate()
         {
             UpdateGrounded();
-            HandleHorizontalMovement();
-            HandleJump();
-            HandleDash();
+            if (Character.ControlLock.IsMovementAllowed)
+            {
+                HandleHorizontalMovement();
+                HandleJump();
+                HandleDash();
+            }
             ApplyJumpGravity();
         }
 

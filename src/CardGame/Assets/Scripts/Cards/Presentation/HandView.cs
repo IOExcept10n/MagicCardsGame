@@ -1,12 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Collections.Generic;
 using MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime;
 using MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime.Subsystems;
 using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
 {
+    /// <summary>
+    /// Handles the visual representation and layout of a player's hand of cards.
+    /// </summary>
     public class HandView : MonoBehaviour
     {
         [SerializeField] private CardView cardPrefab;
@@ -21,6 +22,10 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
 
         private readonly List<CardView> activeViews = new();
 
+        /// <summary>
+        /// Rebuilds the hand view by instantiating a card view for each card in the given hand.
+        /// </summary>
+        /// <param name="hand">Hand collection to render.</param>
         public void Rebuild(Hand hand)
         {
             Clear();
@@ -36,6 +41,10 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
             Layout();
         }
 
+        /// <summary>
+        /// Sets the selected card visually.
+        /// </summary>
+        /// <param name="card">Card instance to select.</param>
         public void SetSelected(CardInstance card)
         {
             foreach (var view in activeViews)
@@ -44,6 +53,9 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
             Layout();
         }
 
+        /// <summary>
+        /// Clears all card selection.
+        /// </summary>
         public void ClearSelection()
         {
             foreach (var view in activeViews)
@@ -52,6 +64,20 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
             Layout();
         }
 
+        /// <summary>
+        /// Arranges cards in an arc layout.
+        /// <br/>
+        /// Selected cards are lifted visually, and rotation is applied based on <see cref="rotationFactor"/>.
+        /// </summary>
+        /// <remarks>
+        /// The arc layout parameters:
+        /// <list type="bullet">
+        /// <item><description><see cref="radius"/> – distance from center</description></item>
+        /// <item><description><see cref="totalArc"/> – total angular spread of the hand</description></item>
+        /// <item><description><see cref="rotationFactor"/> – rotation applied to each card</description></item>
+        /// <item><description><see cref="selectedLift"/> – vertical lift for the selected card</description></item>
+        /// </list>
+        /// </remarks>
         private void Layout()
         {
             int count = activeViews.Count;
@@ -79,6 +105,9 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
             }
         }
 
+        /// <summary>
+        /// Destroys all active card views and clears the list.
+        /// </summary>
         private void Clear()
         {
             foreach (var view in activeViews)
@@ -87,5 +116,4 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
             activeViews.Clear();
         }
     }
-
 }

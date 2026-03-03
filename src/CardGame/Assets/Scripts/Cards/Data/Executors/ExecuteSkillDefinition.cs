@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Data.Executors
 {
+    /// <summary>
+    /// Defines a type of the card execution that performs a skill execution.
+    /// </summary>
     [CreateAssetMenu(menuName = "Cards/Executors/Execute Skill")]
     public class ExecuteSkillDefinition : CardExecutionDefinition
     {

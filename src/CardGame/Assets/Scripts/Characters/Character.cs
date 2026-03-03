@@ -1,32 +1,35 @@
-using System;
+using System.Collections.Generic;
+using System.Linq;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Health;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills;
-using MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Control;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement;
 using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
 {
     [RequireComponent(typeof(MovementComponent))]
-    [RequireComponent(typeof(FeedbackController))]
+    [RequireComponent(typeof(SkillComponent))]
+    [RequireComponent(typeof(LifecycleComponent))]
     public class Character : MonoBehaviour, ITargetable
     {
-        private FeedbackController feedback;
         private readonly GameplayEventBus events = new();
         private readonly CombatContext combat = new();
+        private readonly CharacterControlLock controlLock = new();
+        private readonly List<CharacterComponent> characterComponents = new();
 
-        // HACK
-        private GroundMovement2D movement;
+        private MovementComponent movement;
         private SkillComponent skills;
-        [SerializeField] private SkillDefinition debugSkillToUse;
-        [SerializeField] private bool isPlayer = true;
+        private LifecycleComponent lifecycle;
 
         public GameplayEventBus Events => events;
-        public FeedbackController Feedback => feedback;
         public CombatContext CombatContext => combat;
         public MovementComponent Movement => movement;
+        public CharacterControlLock ControlLock => controlLock;
+        public LifecycleComponent Lifecycle => lifecycle;
+        public SkillComponent Skills => skills;
 
         public Transform Transform => transform;
 
@@ -34,76 +37,24 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
 
         private void Awake()
         {
-            feedback = GetComponent<FeedbackController>();
-            // HACK
-            if (isPlayer)
+            foreach (var component in GetComponentsInChildren<CharacterComponent>())
             {
-                movement = GetComponent<GroundMovement2D>();
-                skills = GetComponent<SkillComponent>();
-                skills.AddSkill(debugSkillToUse);
-            }
-        }
-
-        private void Update()
-        {
-            if (!isPlayer)
-                return;
-            Vector3 direction = default;
-
-            if (Keyboard.current.leftArrowKey.isPressed || Keyboard.current.aKey.isPressed)
-                direction += Vector3.left;
-            if (Keyboard.current.rightArrowKey.isPressed || Keyboard.current.dKey.isPressed)
-                direction += Vector3.right;
-            if (Keyboard.current.upArrowKey.isPressed || Keyboard.current.wKey.isPressed)
-                direction += Vector3.up;
-            if (Keyboard.current.downArrowKey.isPressed || Keyboard.current.sKey.isPressed)
-                direction += Vector3.down;
-
-            if (direction == default && Gamepad.current != null)
-            {
-                direction = Gamepad.current.leftStick.value;
+                characterComponents.Add(component);
+                switch (component)
+                {
+                    case MovementComponent movement:
+                        this.movement = movement; break;
+                    case SkillComponent skills:
+                        this.skills = skills; break;
+                    case LifecycleComponent lifecycle:
+                        this.lifecycle = lifecycle; break;
+                }
             }
 
-            movement.Move(direction.normalized);
-
-            if (Keyboard.current.spaceKey.isPressed && movement.CanJump)
-                movement.RequestJump();
-/*
-            var mousePosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-
-            var mouseDirection = (mousePosition - transform.position).normalized;*/
-
-            //if (Mouse.current.rightButton.isPressed && movement.CanDash)
-            //    movement.Dash(mouseDirection);
-
-            //if (Mouse.current.leftButton.wasPressedThisFrame && movement.CanTeleport(mousePosition))
-            //{
-            //    Debug.Log("Teleporting to " + mousePosition);
-            //    movement.Teleport(mousePosition);
-            //}
-
-            /*var ctx = new SkillContext()
-            {
-                Direction = direction,
-                Source = this,
-                Target = null,
-                WorldPoint = mousePosition,
-            };*/
-
-            //if (Keyboard.current.fKey.wasPressedThisFrame && skills.CanUseSkill(debugSkillToUse, ctx))
-            //{
-            //    skills.UseSkill(debugSkillToUse, ctx);
-            //}
+            foreach (var component in characterComponents)
+                component.Initialize(this);
         }
 
-        public T Get<T>()
-        {
-            // HACK:
-            if (typeof(T) == typeof(SkillComponent))
-            {
-                return (T)(object)skills;
-            }
-            return default;
-        }
+        public T Get<T>() where T : CharacterComponent => characterComponents.OfType<T>().FirstOrDefault();
     }
 }

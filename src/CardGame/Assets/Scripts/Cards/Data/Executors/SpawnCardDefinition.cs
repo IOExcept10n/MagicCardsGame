@@ -4,6 +4,9 @@ using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Data.Executors
 {
+    /// <summary>
+    /// Defines a type of the card execution that spawns a specific new card in specific card zone.
+    /// </summary>
     [CreateAssetMenu(menuName = "Cards/Executors/Spawn Card")]
     public class SpawnCardDefinition : CardExecutionDefinition
     {
