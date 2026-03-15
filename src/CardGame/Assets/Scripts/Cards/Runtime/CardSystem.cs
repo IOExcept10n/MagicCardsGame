@@ -5,6 +5,7 @@ using MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime.Subsystems;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Control;
 using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using UnityEngine;
 
@@ -253,9 +254,11 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime
                 Card = card,
 
                 CardSystem = this,
-                SkillSystem = Character.Get<SkillComponent>(),
+                SkillChecker = Character.Get<SkillComponent>(),
                 EffectSystem = Character.Get<EffectComponent>(),
                 ManaSystem = ManaSystem,
+                SkillInputReceiver = Character.Get<CharacterControlComponent>().GetSkillInputReceiver(),
+                ControlLock = Character.ControlLock,
 
                 BlockSystem = Blocker,
                 CostSystem = CostSystem,

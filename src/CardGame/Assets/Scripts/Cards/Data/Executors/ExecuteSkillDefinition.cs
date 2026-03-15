@@ -13,7 +13,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Data.Executors
 
         public override void Execute(CardExecutionContext ctx)
         {
-            ctx.SkillSystem.UseSkill(skill, new SkillContext
+            ctx.SkillInputReceiver.RequestSkill(skill, new SkillContext
             {
                 Source = ctx.Source,
                 Target = ctx.Target,

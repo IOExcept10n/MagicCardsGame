@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Methods;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Capabilities;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Parameters;
 using UnityEngine;
 

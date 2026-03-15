@@ -71,6 +71,13 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
             Discard.CollectionChanged -= OnDiscardChanged;
         }
 
+        private void Start()
+        {
+            handView.Rebuild(Hand);
+            deckView.UpdateCount(Deck.Count);
+            DiscardView.UpdateCount(Discard.Count);
+        }
+
         private void Update() => navigator?.Update();
 
         /// <summary>

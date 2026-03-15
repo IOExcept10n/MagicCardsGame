@@ -3,6 +3,7 @@ using MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime.Subsystems;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Control;
 using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using UnityEngine;
 
@@ -62,9 +63,14 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards
         public DeterministicRng Rng { get; set; }
 
         /// <summary>
+        /// Gets an instance of the character control lock system to block cards usage.
+        /// </summary>
+        public CharacterControlLock ControlLock { get; set; }
+
+        /// <summary>
         /// Skill system used for contextual checks or effects.
         /// </summary>
-        public SkillComponent SkillSystem { get; set; }
+        public ICheckOnlySkillController SkillChecker { get; set; }
 
         /// <summary>
         /// Character that is executing the card.
@@ -80,6 +86,11 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards
         /// The card instance being executed.
         /// </summary>
         public CardInstance Card { get; set; }
+
+        /// <summary>
+        /// An instance of the input target that should handle skill input.
+        /// </summary>
+        public ISkillInputReceiver SkillInputReceiver { get; set; }
 
         /// <summary>
         /// Read-only reference to the character's card play history.

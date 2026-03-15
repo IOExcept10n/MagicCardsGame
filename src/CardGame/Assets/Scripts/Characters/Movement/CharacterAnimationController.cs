@@ -5,18 +5,11 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement
     public class CharacterAnimationController : MonoBehaviour
     {
         [Tooltip("Needed for physical-based animation, like rotating player towards movement direction.")]
-        [SerializeField] private Rigidbody2D rb;
         [SerializeField] private Animator animator;
         [SerializeField] private MovementComponent movement;
 
         private void FixedUpdate()
         {
-            if (rb == null)
-            {
-                Debug.LogWarning("RigidBody is not set. Skipping rotation.");
-                return;
-            }
-
             Vector2 direction = new(Mathf.Sign(animator.transform.localScale.x), 0);
 
             if (!movement.IsMoving)

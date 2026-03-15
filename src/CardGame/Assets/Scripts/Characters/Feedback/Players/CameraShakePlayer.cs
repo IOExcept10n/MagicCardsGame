@@ -27,6 +27,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Players
         {
             if (cooldown <= 0)
                 impulseSource.GenerateImpulseWithForce(GetForce(action.Shake));
+            Debug.Log("Played camera shake");
         }
 
         protected override void OnStopAll()

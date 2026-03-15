@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f354de08e3cf73a4592d77c2ac549562, type: 3}
+  m_Name: Hog Summon
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Configuration.SummonConfiguration
+  prefab: {fileID: 1506014888289953098, guid: 2f685d1e759739c4cae71f9b0226b74f, type: 3}
+  aiConfiguration: {fileID: 11400000, guid: 22a4b8edc4dde904aa4fa16d4cfc1ffa, type: 2}
+  skillsCollection: {fileID: 11400000, guid: 3420428513af41d4f936bcafe2c6183b, type: 2}

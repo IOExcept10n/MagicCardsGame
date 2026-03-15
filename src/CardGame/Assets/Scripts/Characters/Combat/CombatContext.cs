@@ -8,7 +8,15 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat
     /// </summary>
     public class CombatContext
     {
-        public DeterministicRng Rng { get; } = new(); // HACK: replace the initialization
+        public CombatContext(DeterministicRng rng, IUnitRegistry unitRegistry)
+        {
+            Rng = rng;
+            UnitRegistry = unitRegistry;
+        }
+
+        public DeterministicRng Rng { get; }
         public float CurrentTime => Time.time;
+        public float DeltaTime => Time.deltaTime;
+        public IUnitRegistry UnitRegistry { get; }
     }
 }

@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4ba00ec380009a41924d0dc101e9272, type: 3}
+  m_Name: Hog AI Params
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.World::MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Hog.HogAIParams
+  PrimaryAttackSkillId: Sample.BasicAttack
+  ChargeSkillId: Common.Dash
+  AttackDistance: 1.5
+  ChargeDecisionTime: 2
+  ChargeChance: 0.25
+  PatrolDuration: 3
+  IdleDuration: 2

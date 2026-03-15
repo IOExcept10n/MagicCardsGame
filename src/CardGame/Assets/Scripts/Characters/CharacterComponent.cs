@@ -10,7 +10,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
     /// </summary>
     public abstract class CharacterComponent : MonoBehaviour
     {
-        [SerializeField] private Character character;
+        private Character character;
 
         /// <summary>
         /// Reference to the owning <see cref="Character"/> instance.

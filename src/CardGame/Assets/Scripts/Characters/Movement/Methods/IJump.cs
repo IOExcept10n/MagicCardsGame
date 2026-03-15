@@ -1,11 +1,11 @@
 ﻿using MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Parameters;
 
-namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Methods
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Capabilities
 {
-    public interface IJump : IMovementMethod<JumpStats>
+    public interface IJump : IMovementCapability<JumpStats>
     {
         JumpParameters JumpParameters { get; }
-        IMovementParameters<JumpStats> IMovementMethod<JumpStats>.Parameters => JumpParameters;
+        IMovementParameters<JumpStats> IMovementCapability<JumpStats>.Parameters => JumpParameters;
         bool CanJump { get; }
         void RequestJump();
         void RestoreJump();

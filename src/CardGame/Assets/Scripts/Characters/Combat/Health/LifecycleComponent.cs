@@ -1,5 +1,6 @@
 ﻿using System;
 using Cysharp.Threading.Tasks;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Events;
 using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Health
@@ -9,6 +10,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Health
     {
         [SerializeField] private bool destroyOnDie;
         [SerializeField] private float destructionDelay;
+
+        private GameObject lastDamageSource;
 
         private HealthComponent health;
 
@@ -36,6 +39,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Health
         {
             base.Initialize(character);
             health = character.Get<HealthComponent>();
+            health.OnDamage += ctx => lastDamageSource = ctx.Source;
             health.OnZeroHealth += OnZeroHealth;
         }
 
@@ -57,6 +61,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Health
             Character.Skills.InterruptAll();
             Character.ControlLock.LockAll();
             OnDeath?.Invoke();
+            Character.Events.Publish<DeathEvent>(new(Character.gameObject, lastDamageSource));
 
             if (destroyOnDie)
             {

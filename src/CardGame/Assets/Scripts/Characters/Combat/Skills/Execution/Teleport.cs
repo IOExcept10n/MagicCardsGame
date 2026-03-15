@@ -1,5 +1,5 @@
 ﻿using System;
-using MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Methods;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Capabilities;
 using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution

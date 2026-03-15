@@ -1,5 +1,4 @@
 using System;
-using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Core
 {
@@ -7,6 +6,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Core
     {
         private float _timeElapsed;
         private bool _paused;
+
+        public float ElapsedTime => _timeElapsed;
 
         public TickTimer(float interval)
         {
@@ -33,9 +34,9 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Core
             _timeElapsed += deltaTime;
             if (_timeElapsed > Interval)
             {
-                _timeElapsed -= Interval;
-                OnElapsed();
                 if (!AutoReset) _paused = true;
+                OnElapsed();
+                _timeElapsed -= Interval;
                 return true;
             }
             return false;

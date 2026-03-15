@@ -1,7 +1,10 @@
 {
     "name": "MIDIFrogs.CardGame.World",
     "rootNamespace": "MIDIFrogs.CardGame",
-    "references": [],
+    "references": [
+        "GUID:74381bb4a3fe5f74681e60147968830e",
+        "GUID:32bb021b701c89744baa9fe1bb595b04"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

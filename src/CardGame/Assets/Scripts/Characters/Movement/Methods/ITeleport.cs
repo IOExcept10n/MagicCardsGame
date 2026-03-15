@@ -1,11 +1,11 @@
 ﻿using MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Parameters;
 using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Methods
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Capabilities
 {
-    public interface ITeleport : IMovementMethod<Unit>
+    public interface ITeleport : IMovementCapability<Unit>
     {
-        IMovementParameters<Unit> IMovementMethod<Unit>.Parameters => null;
+        IMovementParameters<Unit> IMovementCapability<Unit>.Parameters => null;
         bool CanTeleport(Vector2 worldPosition);
         void Teleport(Vector2 worldPosition);
     }

@@ -21,6 +21,9 @@ GameObject:
   - component: {fileID: 3992535040211139661}
   - component: {fileID: 587138760248009658}
   - component: {fileID: 8891504494397605488}
+  - component: {fileID: 3527194939964442543}
+  - component: {fileID: 5248750886972285564}
+  - component: {fileID: 2887777479571118121}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -173,7 +176,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef55e8595c69e1a46bf75fcf6c1c8a10, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Characters.Movement.GroundMovement2D
-  character: {fileID: 0}
   speedParameters: {fileID: 11400000, guid: c25358f0f6355e544b5fe6c727ef0439, type: 2}
   dashParameters: {fileID: 11400000, guid: d34810c3c378771498d0936423405c6f, type: 2}
   jumpParameters: {fileID: 11400000, guid: 6180ccea3c0da0f4db278e854a30f17f, type: 2}
@@ -192,10 +194,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57788efe7edc72145bf5311b229f37cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Characters.Feedback.FeedbackController
-  character: {fileID: 0}
   baseFeedbackProfile: {fileID: 11400000, guid: 8a59df6805e50b4418514ed229d8fd55, type: 2}
   animationPlayer: {fileID: 5536063233900506714}
-  cameraShakePlayer: {fileID: 1714724105672337323}
+  cameraShakePlayer: {fileID: 2887777479571118121}
   postprocessingPlayer: {fileID: 0}
   soundEffectPlayer: {fileID: 7698325503368734087}
   visualEffectPlayer: {fileID: 4949950445189780789}
@@ -223,7 +224,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 344a9fd37d64e984185049c773621446, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Characters.Combat.Skills.SkillComponent
-  character: {fileID: 0}
 --- !u!114 &1932474586473032975
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -251,7 +251,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17e455ba8bc5c4845853478c01fcb833, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Cards::MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime.CardSystem
-  character: {fileID: 0}
 --- !u!114 &587138760248009658
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -264,8 +263,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b78881b6ccf0ea54088479db5f1d518f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Health.HealthComponent
-  character: {fileID: 0}
-  parameters: {fileID: 0}
+  parameters: {fileID: 11400000, guid: 0e7e25a929b095949be28f792ce07d7b, type: 2}
 --- !u!114 &8891504494397605488
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -278,8 +276,96 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 881b352b23bad3e4eb89c94a64d12bd6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Health.LifecycleComponent
-  character: {fileID: 0}
   destroyOnDie: 0
+  destructionDelay: 0
+--- !u!114 &3527194939964442543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2756704296240521359}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bc88afd9fc2415439abd494c9da96f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Control.CharacterControlComponent
+--- !u!114 &5248750886972285564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2756704296240521359}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd438dd108a0f284aa931a2da434f1d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCollisionImpulseSource
+  ImpulseDefinition:
+    ImpulseChannel: 1
+    ImpulseShape: 2
+    CustomImpulseShape:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    ImpulseDuration: 0.2
+    ImpulseType: 1
+    DissipationRate: 0.5
+    RawSignal: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    RepeatMode: 0
+    Randomize: 1
+    TimeEnvelope:
+      AttackShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      DecayShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      AttackTime: 0
+      SustainTime: 0.2
+      DecayTime: 0.7
+      ScaleWithImpact: 1
+      HoldForever: 0
+    ImpactRadius: 100
+    DirectionMode: 0
+    DissipationMode: 2
+    DissipationDistance: 10
+    PropagationSpeed: 343
+  DefaultVelocity: {x: 0, y: 0.2, z: 0}
+  LayerMask:
+    serializedVersion: 2
+    m_Bits: 0
+  IgnoreTag: 
+  UseImpactDirection: 0
+  ScaleImpactWithMass: 0
+  ScaleImpactWithSpeed: 0
+--- !u!114 &2887777479571118121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2756704296240521359}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 962bff7bedc6f9a44a5cfb6c149757d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Players.CameraShakePlayer
+  minCooldown: 0.25
+  lowShake: 1
+  mediumShake: 3
+  largeShake: 5
 --- !u!1 &6233874504927845379
 GameObject:
   m_ObjectHideFlags: 0
@@ -292,8 +378,6 @@ GameObject:
   - component: {fileID: 333263169456512770}
   - component: {fileID: 4587242500977316134}
   - component: {fileID: 5536063233900506714}
-  - component: {fileID: 1452199695961478349}
-  - component: {fileID: 1714724105672337323}
   - component: {fileID: 427103873639727197}
   - component: {fileID: 7698325503368734087}
   - component: {fileID: 4949950445189780789}
@@ -412,82 +496,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70d8c13c05b71ce4ca5b1a59be184ce8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Characters.Feedback.Players.AnimationPlayer
---- !u!114 &1452199695961478349
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6233874504927845379}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd438dd108a0f284aa931a2da434f1d3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCollisionImpulseSource
-  ImpulseDefinition:
-    ImpulseChannel: 1
-    ImpulseShape: 0
-    CustomImpulseShape:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    ImpulseDuration: 0.2
-    ImpulseType: 0
-    DissipationRate: 0
-    RawSignal: {fileID: 0}
-    AmplitudeGain: 1
-    FrequencyGain: 1
-    RepeatMode: 0
-    Randomize: 1
-    TimeEnvelope:
-      AttackShape:
-        serializedVersion: 2
-        m_Curve: []
-        m_PreInfinity: 2
-        m_PostInfinity: 2
-        m_RotationOrder: 4
-      DecayShape:
-        serializedVersion: 2
-        m_Curve: []
-        m_PreInfinity: 2
-        m_PostInfinity: 2
-        m_RotationOrder: 4
-      AttackTime: 0
-      SustainTime: 0.2
-      DecayTime: 0.7
-      ScaleWithImpact: 1
-      HoldForever: 0
-    ImpactRadius: 100
-    DirectionMode: 0
-    DissipationMode: 2
-    DissipationDistance: 100
-    PropagationSpeed: 343
-  DefaultVelocity: {x: 0, y: -1, z: 0}
-  LayerMask:
-    serializedVersion: 2
-    m_Bits: 1
-  IgnoreTag: 
-  UseImpactDirection: 0
-  ScaleImpactWithMass: 0
-  ScaleImpactWithSpeed: 0
---- !u!114 &1714724105672337323
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6233874504927845379}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 962bff7bedc6f9a44a5cfb6c149757d5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Characters.Feedback.Players.CameraShakePlayer
-  minCooldown: 0.25
-  lowShake: 1
-  mediumShake: 3
-  largeShake: 5
 --- !u!82 &427103873639727197
 AudioSource:
   m_ObjectHideFlags: 0

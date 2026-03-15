@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Events;
 using UnityEngine;
 
@@ -15,10 +16,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills
         private readonly List<ISkillProcess> _activeProcesses = new();
         private bool _paused = false;
 
-        /// <summary>
-        /// Indicates whether the skill system is globally blocked from using skills.
-        /// </summary>
-        public bool IsBlocked { get; }
+        /// <inheritdoc/>
+        public SkillDefinition GetSkillById(string skillId) => _slots.Keys.FirstOrDefault(x => x.Id == skillId);
 
         /// <summary>
         /// Adds a skill to the component and creates a corresponding skill slot.
@@ -40,7 +39,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills
         /// <param name="context">Execution context for the skill.</param>
         /// <returns>True if the skill can be used; otherwise, false.</returns>
         public bool CanUseSkill(SkillDefinition definition, SkillContext context)
-            => !IsBlocked && _slots.TryGetValue(definition, out var slot) && slot.CanUse(context);
+            => Character.ControlLock.IsSkillAllowed && _slots.TryGetValue(definition, out var slot) && slot.CanUse(context);
 
         /// <summary>
         /// Uses the specified skill and returns the running skill process.
@@ -52,7 +51,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills
         /// <returns>The active <see cref="ISkillProcess"/> if executed; otherwise, null.</returns>
         public ISkillProcess UseSkill(SkillDefinition definition, SkillContext context)
         {
-            if (IsBlocked || !_slots.TryGetValue(definition, out var slot) || !slot.CanUse(context))
+            if (!Character.ControlLock.IsSkillAllowed || !_slots.TryGetValue(definition, out var slot) || !slot.CanUse(context))
                 return null;
 
             var process = slot.Use(context);

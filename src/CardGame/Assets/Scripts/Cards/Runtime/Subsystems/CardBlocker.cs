@@ -53,7 +53,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime.Subsystems
         /// </remarks>
         public bool CanPlay(CardExecutionContext ctx)
         {
-            if (IsGloballyBlocked || ctx.SkillSystem.IsBlocked)
+            if (IsGloballyBlocked || !ctx.ControlLock.IsSkillAllowed)
                 return false;
 
             if (ctx.Card.IsBlocked)

@@ -13,15 +13,18 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
     [RequireComponent(typeof(MovementComponent))]
     [RequireComponent(typeof(SkillComponent))]
     [RequireComponent(typeof(LifecycleComponent))]
+    [RequireComponent(typeof(CharacterControlComponent))]
     public class Character : MonoBehaviour, ITargetable
     {
         private readonly GameplayEventBus events = new();
-        private readonly CombatContext combat = new();
         private readonly CharacterControlLock controlLock = new();
         private readonly List<CharacterComponent> characterComponents = new();
 
+        private CombatContext combat;
+
         private MovementComponent movement;
         private SkillComponent skills;
+        private CharacterControlComponent controller;
         private LifecycleComponent lifecycle;
 
         public GameplayEventBus Events => events;
@@ -30,13 +33,15 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
         public CharacterControlLock ControlLock => controlLock;
         public LifecycleComponent Lifecycle => lifecycle;
         public SkillComponent Skills => skills;
+        public CharacterControlComponent Controller => controller;
 
         public Transform Transform => transform;
 
         public bool IsAlive => true;
 
-        private void Awake()
+        public void Initialize(CombatContext ctx)
         {
+            combat = ctx;
             foreach (var component in GetComponentsInChildren<CharacterComponent>())
             {
                 characterComponents.Add(component);
@@ -48,6 +53,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
                         this.skills = skills; break;
                     case LifecycleComponent lifecycle:
                         this.lifecycle = lifecycle; break;
+                    case CharacterControlComponent controller:
+                        this.controller = controller; break;
                 }
             }
 

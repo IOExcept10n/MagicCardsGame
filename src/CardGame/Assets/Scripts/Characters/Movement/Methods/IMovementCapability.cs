@@ -1,9 +1,9 @@
 ﻿using System;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Parameters;
 
-namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Methods
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Capabilities
 {
-    public interface IMovementMethod<T> where T : struct, IMovementStats
+    public interface IMovementCapability<T> where T : struct, IMovementStats
     {
         IMovementParameters<T> Parameters { get; }
     }
