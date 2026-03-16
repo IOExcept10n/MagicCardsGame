@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4ba00ec380009a41924d0dc101e9272, type: 3}
   m_Name: Hog AI Params
   m_EditorClassIdentifier: MIDIFrogs.CardGame.World::MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Hog.HogAIParams
-  PrimaryAttackSkill: {fileID: 11400000, guid: bbc10ddbbdc86f0458b1a78b2c3b66f5, type: 2}
+  PrimaryAttackSkill: {fileID: 11400000, guid: 40cec1a9de43c04439f2111177dfe1c1, type: 2}
   ChargeSkill: {fileID: 11400000, guid: fe0a5b74493f707498fe87c80121bd75, type: 2}
   AttackDistance: 1.5
   ChargeDecisionTime: 2

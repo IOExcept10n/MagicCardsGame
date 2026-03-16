@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6395369ef016eb40b6972f13cf2b85a, type: 3}
   m_Name: Hog Movement
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Parameters.MovementParameters
-  maxSpeed: 5
+  maxSpeed: 10
   acceleration: 20
   deceleration: 20

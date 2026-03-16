@@ -15,8 +15,7 @@ namespace Assets.Scripts.HACK_TO_BE_REMOVED
     class HackPLAYERSpawner : MonoBehaviour
     {
         [Header("Data")]
-        [SerializeField] private Character playerPrefab;
-        [SerializeField] private SkillsCollection skills;
+        [SerializeField] private SummonConfiguration playerConfig;
         [SerializeField] private List<CardDefinition> cards;
 
         [Header("Bindings")]
@@ -27,12 +26,9 @@ namespace Assets.Scripts.HACK_TO_BE_REMOVED
 
         private void Awake()
         {
-            var player = Instantiate(playerPrefab, transform.position, Quaternion.identity);
-            player.Initialize(CharacterFactory.CombatContext);
-            player.Controller.SetControlSource(new PlayerInputControlSource(inputAdapter));
+            var player = CharacterFactory.SummonPlayer(playerConfig, new PlayerInputControlSource(inputAdapter), transform.position);
             followingCamera.Target.TrackingTarget = player.transform;
             var cardSystem = player.Get<CardSystem>();
-            skills.AvailableSkills.ForEach(player.Skills.AddSkill);
             cardSystem.InitializeDeck(cards);
             cardPanel.Initialize(cardSystem, player);
         }

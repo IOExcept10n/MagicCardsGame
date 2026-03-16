@@ -403,7 +403,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ad9970080ecdab4c9353ac56814da3b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.GroundChecker2D
-  characterCollider: {fileID: 0}
+  characterCollider: {fileID: 8645912964594990717}
   groundMask:
     serializedVersion: 2
     m_Bits: 1

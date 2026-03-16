@@ -1,12 +1,13 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat;
+﻿using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Configuration;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Control;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Control.AI;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Control.AI.States;
 using MIDIFrogs.CardGame.Assets.Scripts.Core;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using UnityEngine.TextCore.Text;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
 {
@@ -14,8 +15,6 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
     {
         private static readonly CharactersRegistry characters = new();
         private static readonly CombatContext combatContext = new(new(), characters);
-
-        public static CombatContext CombatContext => combatContext;
 
         public static Character SummonEnemy(SummonConfiguration config, Vector3 position)
         {
@@ -66,6 +65,22 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
                 config.SkillsCollection.AvailableSkills.ForEach(character.Skills.AddSkill);
             }
             return character;
+        }
+
+        public static Character SummonPlayer(SummonConfiguration config, ICharacterControlSource inputSource, Vector3 position)
+        {
+            Debug.Assert(config != null);
+            if (config == null)
+                return null;
+            var player = Object.Instantiate(config.Prefab, position, Quaternion.identity);
+
+            player.Initialize(combatContext);
+            characters.AddCharacter(player);
+
+            player.Controller.SetControlSource(inputSource);
+            config.SkillsCollection.AvailableSkills.ForEach(player.Skills.AddSkill);
+
+            return player;
         }
 
         private class FallbackIdleState : StoredState
