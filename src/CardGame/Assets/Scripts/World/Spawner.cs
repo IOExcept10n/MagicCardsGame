@@ -23,7 +23,6 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World
 
         private void SummonCharacter()
         {
-            Debug.Log("Spawning a hog...");
             CharacterFactory.SummonEnemy(summonConfig, (Vector2)transform.position + Random.insideUnitCircle * spawnRadius);
             if (++count >= spawnCount)
                 tickTimer.Stop();
