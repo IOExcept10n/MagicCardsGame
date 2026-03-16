@@ -23,6 +23,13 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Control.AI
 
         protected virtual bool IsInVision(AIContext context, ITargetable target)
         {
+            // Checking character is invisible for himself
+            if (context.Character as ITargetable == target)
+                return false;
+
+            if ((target.TargetLayers & context.VisionParams.VisibleLayers) != target.TargetLayers)
+                return false;
+
             Vector3 dirToTarget = target.Transform.position - GetOrigin(context);
             if (dirToTarget.sqrMagnitude > context.VisionParams.VisionRadius * context.VisionParams.VisionRadius)
                 return false;

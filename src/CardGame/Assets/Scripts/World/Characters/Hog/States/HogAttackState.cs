@@ -21,11 +21,9 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Hog.States
         {
             runTime = 0;
 
-            goreSkill ??= Context.Character.Skills.GetSkillById(
-                Context.GetParameters<HogAIParams>().PrimaryAttackSkillId);
+            goreSkill ??= Context.GetParameters<HogAIParams>().PrimaryAttackSkill;
 
-            chargeSkill ??= Context.Character.Skills.GetSkillById(
-                Context.GetParameters<HogAIParams>().ChargeSkillId);
+            chargeSkill ??= Context.GetParameters<HogAIParams>().ChargeSkill;
         }
 
         public override AIState CheckTransitions(float deltaTime)

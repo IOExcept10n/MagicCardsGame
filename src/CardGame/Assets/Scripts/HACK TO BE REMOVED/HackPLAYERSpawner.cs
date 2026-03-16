@@ -31,10 +31,10 @@ namespace Assets.Scripts.HACK_TO_BE_REMOVED
             player.Initialize(CharacterFactory.CombatContext);
             player.Controller.SetControlSource(new PlayerInputControlSource(inputAdapter));
             followingCamera.Target.TrackingTarget = player.transform;
-            cardPanel.Character = player;
-            var cardSystem = cardPanel.CardSystem = player.Get<CardSystem>();
+            var cardSystem = player.Get<CardSystem>();
             skills.AvailableSkills.ForEach(player.Skills.AddSkill);
             cardSystem.InitializeDeck(cards);
+            cardPanel.Initialize(cardSystem, player);
         }
     }
 }

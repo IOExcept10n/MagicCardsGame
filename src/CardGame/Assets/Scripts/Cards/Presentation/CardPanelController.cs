@@ -52,27 +52,53 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
         private CardHandNavigator navigator;
         private CardInstance selectedCard;
 
-        private void Awake()
-        {
-            navigator = new CardHandNavigator(Hand, this, input);
-        }
-
         private void OnEnable()
         {
+            SubscribeToEvents();
+        }
+
+        private void OnDisable()
+        {
+            UnsubscribeFromEvents();
+        }
+
+        private void Start()
+        {
+            InitializeCardPanel();
+        }
+
+        public void Initialize(CardSystem cardSystem, Character character)
+        {
+            CardSystem = cardSystem;
+            Character = character;
+            navigator = new(Hand, this, input);
+
+            SubscribeToEvents();
+            InitializeCardPanel();
+        }
+
+        private void SubscribeToEvents()
+        {
+            if (CardSystem == null) return;
+
             Hand.CollectionChanged += OnHandChanged;
             Deck.CollectionChanged += OnDeckChanged;
             Discard.CollectionChanged += OnDiscardChanged;
         }
 
-        private void OnDisable()
+        private void UnsubscribeFromEvents()
         {
+            if (CardSystem == null) return;
+
             Hand.CollectionChanged -= OnHandChanged;
             Deck.CollectionChanged -= OnDeckChanged;
             Discard.CollectionChanged -= OnDiscardChanged;
         }
 
-        private void Start()
+        private void InitializeCardPanel()
         {
+            if (CardSystem == null) return;
+
             handView.Rebuild(Hand);
             deckView.UpdateCount(Deck.Count);
             DiscardView.UpdateCount(Discard.Count);

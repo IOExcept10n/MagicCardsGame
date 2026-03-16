@@ -16,6 +16,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
     [RequireComponent(typeof(CharacterControlComponent))]
     public class Character : MonoBehaviour, ITargetable
     {
+        [SerializeField] private TargetLayers targetLayers;
+
         private readonly GameplayEventBus events = new();
         private readonly CharacterControlLock controlLock = new();
         private readonly List<CharacterComponent> characterComponents = new();
@@ -38,6 +40,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
         public Transform Transform => transform;
 
         public bool IsAlive => true;
+
+        public TargetLayers TargetLayers => targetLayers;
 
         public void Initialize(CombatContext ctx)
         {

@@ -20,6 +20,7 @@ MonoBehaviour:
     visionRadius: 45
     targetMemoryTime: 2
     visionAngle: 10
+    visibleLayers: 1
   aiParams: {fileID: 11400000, guid: fa691c19a5c4fee4891fdf5da4ade930, type: 2}
   perception:
     rid: 4293733993608118347

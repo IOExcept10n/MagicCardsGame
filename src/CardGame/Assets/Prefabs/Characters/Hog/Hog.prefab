@@ -489,6 +489,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5d84c2103a6b4740a1064e0c08ccdd5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Character
+  targetLayers: 8
 --- !u!114 &5080546685675102515
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -577,6 +578,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c6c51f2fb9fd254e820ce2669e81a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.CharacterAnimationController
-  rb: {fileID: 4746730921134204751}
   animator: {fileID: 7595775706331812741}
   movement: {fileID: 4143493846393812968}
