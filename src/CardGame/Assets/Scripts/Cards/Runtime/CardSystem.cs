@@ -130,7 +130,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime
 
             for (int i = 0; i < amount; i++)
             {
-                var card = deck.Draw(discard, Character.CombatContext.Rng, Character);
+                var card = deck.Draw(discard, CharacterContext.Rng, Character);
                 if (card == null)
                     return;
 
@@ -165,7 +165,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime
             handCards.ForEach(deck.Add);
             discardCards.ForEach(discard.Add);
 
-            deck.Shuffle(Character.CombatContext.Rng, Character);
+            deck.Shuffle(Character.CharacterContext.Rng, Character);
 
             IsLocked = true;
             globalReshuffleTimer.Reset();
@@ -191,7 +191,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime
             foreach (var def in cards)
                 deck.Add(new CardInstance(def));
 
-            deck.Shuffle(Character.CombatContext.Rng, Character);
+            deck.Shuffle(CharacterContext.Rng, Character);
             Draw(CardLimit.BaseSoft);
         }
 
@@ -218,7 +218,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime
 
             if (Resolver.Execute(ctx))
             {
-                history.Add(card, Character.CombatContext.CurrentTime);
+                history.Add(card, CharacterContext.CurrentTime);
                 return true;
             }
 
@@ -268,7 +268,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime
 
                 History = history,
 
-                Rng = Character.CombatContext.Rng
+                Rng = CharacterContext.Rng
             };
         }
 

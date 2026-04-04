@@ -14,7 +14,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
     public static class CharacterFactory
     {
         private static readonly CharactersRegistry characters = new();
-        private static readonly CombatContext combatContext = new(new(), characters);
+        private static readonly CharacterContext characterContext = new(new(), characters);
 
         public static Character SummonEnemy(SummonConfiguration config, Vector3 position)
         {
@@ -24,13 +24,13 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
 
             var character = Object.Instantiate(config.Prefab, position, Quaternion.identity);
 
-            character.Initialize(combatContext);
+            character.Initialize(characterContext);
             characters.AddCharacter(character);
 
             if (config.AIConfiguration != null)
             {
                 var perception = config.AIConfiguration.Perception;
-                var aiContext = new AIContext(character, combatContext, perception, config.AIConfiguration.VisionParams, config.AIConfiguration.Params);
+                var aiContext = new AIContext(character, characterContext, perception, config.AIConfiguration.VisionParams, config.AIConfiguration.Params);
 
                 var stateContainerBuilder = new StateContainerBuilder()
                     .SetContext(aiContext);
@@ -74,7 +74,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
                 return null;
             var player = Object.Instantiate(config.Prefab, position, Quaternion.identity);
 
-            player.Initialize(combatContext);
+            player.Initialize(characterContext);
             characters.AddCharacter(player);
 
             player.Controller.SetControlSource(inputSource);

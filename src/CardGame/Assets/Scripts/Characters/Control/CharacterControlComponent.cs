@@ -11,7 +11,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Control
             if (controlSource == null)
                 return;
 
-            controlSource.Tick(Character.CombatContext.DeltaTime);
+            controlSource.Tick(Character.CharacterContext.DeltaTime);
 
             ApplyMovement();
             ApplyTriggers();

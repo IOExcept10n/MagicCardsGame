@@ -18,7 +18,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Hog.States
         {
             base.Enter();
 
-            var rng = Context.Combat.Rng;
+            var rng = Context.CharacterContext.Rng;
 
             direction = new Vector2(
                 rng.Range(-5f, 5f),

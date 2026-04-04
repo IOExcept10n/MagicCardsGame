@@ -12,7 +12,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Control.AI
         {
             var visibleTargets = context.Vision.VisibleTargets;
             visibleTargets.Clear();
-            foreach (var target in context.Combat.UnitRegistry.WorldTargetsRegistry)
+            foreach (var target in context.CharacterContext.UnitRegistry.WorldTargetsRegistry)
             {
                 if (IsInVision(context, target) && IsLineOfSightClear(context, target))
                     visibleTargets.Add(target);

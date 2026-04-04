@@ -63,7 +63,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Hog.States
 
             if (runTime > Context.GetParameters<HogAIParams>().ChargeDecisionTime)
             {
-                if (Context.Combat.Rng.Range(0f, 1f) < Context.GetParameters<HogAIParams>().ChargeChance)
+                if (Context.Character.CharacterContext.Rng.Range(0f, 1f) < Context.GetParameters<HogAIParams>().ChargeChance)
                 {
                     var ctx = new SkillContext
                     {

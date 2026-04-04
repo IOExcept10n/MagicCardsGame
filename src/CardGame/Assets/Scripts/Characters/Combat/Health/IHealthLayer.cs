@@ -1,11 +1,13 @@
-﻿namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Health
+﻿using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Damage;
+
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Health
 {
     /// <summary>
     /// Represents a single layer of health (e.g., shield, armor, or base health).
     /// <br/>
     /// Interface used by health systems to manage layered damage absorption.
     /// </summary>
-    public interface IHealthLayer
+    public interface IHealthLayer : IModifier
     {
         /// <summary>
         /// Current health of this layer.

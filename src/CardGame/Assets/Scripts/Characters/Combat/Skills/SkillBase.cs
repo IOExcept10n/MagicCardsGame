@@ -28,7 +28,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills
     /// Implements <see cref="ISkillProcess"/> for ticking and interrupting.
     /// </summary>
     /// <typeparam name="TSelf">The concrete skill type deriving from this class.</typeparam>
-    public abstract class SkillBase<TSelf> : SkillBase, ISkillProcess where TSelf : SkillBase<TSelf>, new()
+    public abstract class SkillBase<TSelf> : SkillBase, ICloneable, ISkillProcess where TSelf : SkillBase<TSelf>, new()
     {
         /// <summary>
         /// Indicates whether the skill process has finished execution.
@@ -99,6 +99,9 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills
 #endif
             return (TSelf)MemberwiseClone();
         }
+
+        /// <inheritdoc/>
+        object ICloneable.Clone() => Clone();
 
         /// <summary>
         /// Internal factory for producing cloned skill instances.

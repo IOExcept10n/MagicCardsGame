@@ -20,7 +20,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Control.AI
 
             decisionTimer = new(decisionInterval, true);
             // Needed to make all enemies decide in different time spans, but determinisic
-            decisionTimer.Tick(aiContext.Combat.Rng.Range(0, decisionInterval));
+            decisionTimer.Tick(aiContext.CharacterContext.Rng.Range(0, decisionInterval));
             decisionTimer.OnElapsed += OnDecide;
         }
 

@@ -1,12 +1,17 @@
 ﻿using UnityEngine;
 
-namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Damage
 {
     /// <summary>
     /// Contains information about a damage event.
     /// </summary>
     public struct DamageContext
     {
+        /// <summary>
+        /// An object that is being afflicted by damage.
+        /// </summary>
+        public IDestructible Target;
+
         /// <summary>
         /// Amount of damage to be applied.
         /// </summary>

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Damage;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Events;
 using UnityEngine;
 
@@ -15,7 +16,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Health
         IDestructible,
         IHealable
     {
-        private static DescendingPriorityHealthLayerComparer _healthLayerComparer = new();
+        private static readonly DescendingPriorityHealthLayerComparer _healthLayerComparer = new();
 
         [SerializeField] private HealthParameters parameters;
 

@@ -1,4 +1,6 @@
-﻿namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat
+﻿using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Damage;
+
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat
 {
     /// <summary>
     /// Represents an object that can take damage and be affected by combat interactions.

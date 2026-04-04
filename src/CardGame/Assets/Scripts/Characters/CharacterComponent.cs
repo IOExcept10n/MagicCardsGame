@@ -11,11 +11,17 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
     public abstract class CharacterComponent : MonoBehaviour
     {
         private Character character;
+        private CharacterContext characterContext;
 
         /// <summary>
         /// Reference to the owning <see cref="Character"/> instance.
         /// </summary>
         protected Character Character => character;
+
+        /// <summary>
+        /// Reference to shared character context that provides access to other characters in game world and other global features.
+        /// </summary>
+        protected CharacterContext CharacterContext => characterContext;
 
         /// <summary>
         /// Initializes component for specified character instance.
@@ -24,6 +30,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
         public virtual void Initialize(Character character)
         {
             this.character = character;
+            characterContext = character.CharacterContext;
         }
 
         /// <summary>
