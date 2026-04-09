@@ -1,0 +1,28 @@
+﻿using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+namespace MIDIFrogs.CardGame.Assets.Scripts.Settings.Capabilities
+{
+    public class ResolutionSetting : Setting<int>, IOptionsSetting<int>
+    {
+        private readonly List<Resolution> resolutions;
+
+        public ResolutionSetting(string key, string displayName, ISettingsStorage storage)
+            : base(key, displayName, 0, storage)
+        {
+            resolutions = new(Screen.resolutions.OrderByDescending(x => x.width * x.height / x.refreshRateRatio.denominator * x.refreshRateRatio.numerator));
+        }
+
+        public IReadOnlyList<int> Options => resolutions.Select((x, i) => i).ToList();
+
+        public string GetDisplayName(int value)
+        {
+            return $"{resolutions[value].width}x{resolutions[value].height} @ {resolutions[value].refreshRateRatio}Hz";
+        }
+
+        string IOptionsSetting.GetDisplayName(int index) => GetDisplayName(index);
+
+        public void SetValueFromIndex(int index) => SetValue(index);
+    }
+}
