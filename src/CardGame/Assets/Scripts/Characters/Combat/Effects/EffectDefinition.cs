@@ -1,17 +1,23 @@
 ﻿using System;
+using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects
 {
     [CreateAssetMenu(menuName = "Combat/Effect Definiton")]
-    public class EffectDefinition : ScriptableObject
+    public class EffectDefinition : ScriptableObject, IDefinition
     {
+        [Header("General Info")]
         [SerializeField] private string id;
+        [SerializeField] private Sprite icon;
+
+        [Header("Behavior")]
         [SerializeField] private float duration;
         [SerializeField] private EffectPrototype effectPrefab; // TODO: make fabric
         [SerializeField] private EffectStackingPolicy stackingPolicy;
 
         public string Id => id;
+        public Sprite Icon => icon;
 
         public float Duration => duration;
 

@@ -1,3 +1,4 @@
+using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Data
@@ -14,7 +15,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Data
     /// It is intended to be reused across multiple card instances.
     /// </remarks>
     [CreateAssetMenu(menuName = "Cards/Card Definition")]
-    public class CardDefinition : ScriptableObject
+    public class CardDefinition : ScriptableObject, IDefinition
     {
         #region General Info
 
@@ -35,6 +36,11 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Data
         [SerializeField]
         [Tooltip("High-level classification of the card (e.g., Attack, Defense, Tecnique, Special).")]
         private CardType type;
+
+        [SerializeField]
+        [TextArea(5, 10)]
+        [Tooltip("Detailed card description that tells how card works.")]
+        private string description;
 
         #endregion
 
@@ -98,6 +104,11 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Data
         /// Energy cost required to play the card.
         /// </summary>
         public int Cost => cost;
+
+        /// <summary>
+        /// Detailed description of the card for UI explanation.
+        /// </summary>
+        public string Description => description;
 
         /// <summary>
         /// Defines the execution logic of the card.

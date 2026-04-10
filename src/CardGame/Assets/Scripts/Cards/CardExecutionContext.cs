@@ -1,7 +1,7 @@
 ﻿using MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime;
 using MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime.Subsystems;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters;
-using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Mana;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Control;
 using MIDIFrogs.CardGame.Assets.Scripts.Core;
@@ -41,11 +41,6 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards
         /// Reference to the discard pile.
         /// </summary>
         public DiscardPile DiscardPile { get; set; }
-
-        /// <summary>
-        /// Effect system for the character executing the card.
-        /// </summary>
-        public EffectComponent EffectSystem { get; set; }
 
         /// <summary>
         /// The player's hand collection.

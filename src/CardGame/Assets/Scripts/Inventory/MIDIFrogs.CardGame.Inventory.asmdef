@@ -1,0 +1,18 @@
+{
+    "name": "MIDIFrogs.CardGame.Inventory",
+    "rootNamespace": "MIDIFrogs.CardGame",
+    "references": [
+        "GUID:6ba1ef0339d478d4abe7e7442d163510",
+        "GUID:74381bb4a3fe5f74681e60147968830e",
+        "GUID:32bb021b701c89744baa9fe1bb595b04"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

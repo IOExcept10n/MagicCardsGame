@@ -4,6 +4,7 @@ using MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime.Events;
 using MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime.Subsystems;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Mana;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Control;
 using MIDIFrogs.CardGame.Assets.Scripts.Core;
@@ -92,7 +93,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime
         /// <summary>
         /// Mana subsystem used during card execution.
         /// </summary>
-        public ManaSystem ManaSystem { get; } = new();
+        public ManaSystem ManaSystem { get; private set; }
 
         /// <summary>
         /// Responsible for executing card resolution pipeline.
@@ -169,6 +170,12 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime
 
             IsLocked = true;
             globalReshuffleTimer.Reset();
+        }
+
+        public override void Initialize(Character character)
+        {
+            base.Initialize(character);
+            ManaSystem = character.Get<ManaSystem>();
         }
 
         /// <summary>
@@ -255,7 +262,6 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime
 
                 CardSystem = this,
                 SkillChecker = Character.Get<SkillComponent>(),
-                EffectSystem = Character.Get<EffectComponent>(),
                 ManaSystem = ManaSystem,
                 SkillInputReceiver = Character.Get<CharacterControlComponent>().GetSkillInputReceiver(),
                 ControlLock = Character.ControlLock,

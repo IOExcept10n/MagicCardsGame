@@ -22,11 +22,6 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Settings.Views
             {
                 range.SetValue(v);
             });
-
-            range.OnChanged += v =>
-            {
-                slider.SetValueWithoutNotify(v);
-            };
         }
     }
 }

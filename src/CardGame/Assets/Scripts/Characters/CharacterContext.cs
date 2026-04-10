@@ -9,15 +9,17 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
     /// </summary>
     public class CharacterContext
     {
-        public CharacterContext(DeterministicRng rng, IUnitRegistry unitRegistry)
+        public CharacterContext(DeterministicRng rng, IUnitRegistry unitRegistry, IGameDatabase gameDatabase)
         {
             Rng = rng;
             UnitRegistry = unitRegistry;
+            GameDatabase = gameDatabase;
         }
 
         public DeterministicRng Rng { get; }
         public float CurrentTime => Time.time;
         public float DeltaTime => Time.deltaTime;
         public IUnitRegistry UnitRegistry { get; }
+        public IGameDatabase GameDatabase { get; }
     }
 }

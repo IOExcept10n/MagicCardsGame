@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d1213d603ca9ca4f94111fcd7222418, type: 3}
+  m_Name: Card Database
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.Cards::MIDIFrogs.CardGame.Assets.Scripts.Cards.Data.CardDatabaseAsset
+  cards:
+  - {fileID: 11400000, guid: 2fb4a195a2fc81942801a5fde117519c, type: 2}
+  - {fileID: 11400000, guid: 41bd61f7a87b1534e9761879adce82d2, type: 2}
+  - {fileID: 11400000, guid: 1e545acf1570d3e4fb6dac7ee390d6c0, type: 2}
+  - {fileID: 11400000, guid: 72ad159f260f78741ad08bf0e9f18079, type: 2}

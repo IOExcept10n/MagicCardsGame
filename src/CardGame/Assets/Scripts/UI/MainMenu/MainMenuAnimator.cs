@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
+using DG.Tweening;
 using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.UI.MainMenu
@@ -32,9 +33,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.MainMenu
             _targetPositions = new Vector2[menuButtons.Length];
 
             for (int i = 0; i < menuButtons.Length; i++)
-            {
                 _targetPositions[i] = menuButtons[i].anchoredPosition;
-            }
         }
 
         private void PrepareInitialState()
@@ -62,60 +61,40 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.MainMenu
 
         private async UniTask SlideInButtons()
         {
-            float totalDuration = slideDuration + delayBetweenButtons * (menuButtons.Length - 1);
-            float parallelOffset = slideDuration / parallelSlideCount;
+            var tweens = new List<UniTask>();
 
-            var allTasks = new List<UniTask>();
+            float parallelOffset = slideDuration / parallelSlideCount;
 
             for (int i = 0; i < menuButtons.Length; i++)
             {
-                int taskIndex = i;
-                allTasks.Add(UniTask.Defer(async () =>
-                {
-                    float delay = taskIndex * parallelOffset;
-                    await UniTask.Delay((int)((delay + (taskIndex / parallelSlideCount) * delayBetweenButtons) * 1000));
+                int index = i;
 
-                    await Slide(menuButtons[taskIndex], _targetPositions[taskIndex]);
-                }));
+                float delay =
+                    index * parallelOffset +
+                    (index / parallelSlideCount) * delayBetweenButtons;
+
+                var tween = menuButtons[index]
+                    .DOAnchorPos(_targetPositions[index], slideDuration)
+                    .SetEase(Ease.OutCubic)
+                    .SetDelay(delay)
+                    .SetLink(gameObject);
+
+                tweens.Add(tween.AsyncWaitForCompletion().AsUniTask());
             }
 
-            await UniTask.WhenAll(allTasks);
-        }
-
-        private async UniTask Slide(RectTransform rect, Vector2 target)
-        {
-            Vector2 start = rect.anchoredPosition;
-            float time = 0f;
-
-            while (time < slideDuration)
-            {
-                time += Time.deltaTime;
-                float t = time / slideDuration;
-
-                rect.anchoredPosition = Vector2.Lerp(start, target, t);
-                await UniTask.Yield();
-            }
-
-            rect.anchoredPosition = target;
+            await UniTask.WhenAll(tweens);
         }
 
         private async UniTask Fade(float target)
         {
             fadeOverlay.blocksRaycasts = true;
 
-            float start = fadeOverlay.alpha;
-            float time = 0f;
-
-            while (time < fadeDuration)
-            {
-                time += Time.deltaTime;
-                float t = time / fadeDuration;
-
-                fadeOverlay.alpha = Mathf.Lerp(start, target, t);
-                await UniTask.Yield();
-            }
-
-            fadeOverlay.alpha = target;
+            await fadeOverlay
+                .DOFade(target, fadeDuration)
+                .SetEase(Ease.Linear)
+                .SetLink(gameObject)
+                .AsyncWaitForCompletion()
+                .AsUniTask();
         }
     }
 }

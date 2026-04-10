@@ -7,17 +7,26 @@ using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.TextCore.Text;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
 {
     public static class CharacterFactory
     {
         private static readonly CharactersRegistry characters = new();
-        private static readonly CharacterContext characterContext = new(new(), characters);
+        private static CharacterContext characterContext;
+        private static volatile bool isInitialized;
+
+        public static void Initialize(IGameDatabase gameDatabase)
+        {
+            characterContext = new(new(), characters, gameDatabase);
+            isInitialized = true;
+        }
 
         public static Character SummonEnemy(SummonConfiguration config, Vector3 position)
         {
+            Debug.Assert(isInitialized);
+            if (!isInitialized)
+                return null;
             Debug.Assert(config != null);
             if (config == null)
                 return null;
@@ -69,6 +78,9 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
 
         public static Character SummonPlayer(SummonConfiguration config, ICharacterControlSource inputSource, Vector3 position)
         {
+            Debug.Assert(isInitialized);
+            if (!isInitialized)
+                return null;
             Debug.Assert(config != null);
             if (config == null)
                 return null;

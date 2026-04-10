@@ -7,7 +7,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects
         public EffectDefinition Definition { get; private set; }
 
         public bool IsFinished { get; private set; }
-        protected float Level { get; private set; }
+        public int Level { get; private set; }
         protected Character Target { get; private set; }
         protected Character Source { get; private set; }
         protected float RemainingDuration { get; set; }

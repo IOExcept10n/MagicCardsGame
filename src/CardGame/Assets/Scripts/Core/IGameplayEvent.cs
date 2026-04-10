@@ -34,6 +34,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Core
         DamageTaken,
         Healed,
         EffectApplied,
+        EffectRemoved,
         SkillStarted,
         Death,
         CardPlayed,
@@ -42,5 +43,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Core
         CardDestroyed,
         DeckShuffled,
         DeckRefilledFromDiscard,
+        ManaSpent,
+        ManaRestored,
     }
 }

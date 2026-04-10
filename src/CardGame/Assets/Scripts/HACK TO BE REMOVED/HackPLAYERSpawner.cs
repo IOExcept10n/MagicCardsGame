@@ -5,8 +5,8 @@ using MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Configuration;
 using MIDIFrogs.CardGame.Assets.Scripts.Control;
-using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using MIDIFrogs.CardGame.Assets.Scripts.Input;
+using MIDIFrogs.CardGame.Assets.Scripts.UI.HUD;
 using Unity.Cinemachine;
 using UnityEngine;
 
@@ -22,7 +22,7 @@ namespace Assets.Scripts.HACK_TO_BE_REMOVED
         [SerializeField] private CardPanelController cardPanel;
         [SerializeField] private PlayerInputAdapter inputAdapter;
         [SerializeField] private CinemachineCamera followingCamera;
-
+        [SerializeField] private HudController hudController;
 
         private void Awake()
         {
@@ -31,6 +31,7 @@ namespace Assets.Scripts.HACK_TO_BE_REMOVED
             var cardSystem = player.Get<CardSystem>();
             cardSystem.InitializeDeck(cards);
             cardPanel.Initialize(cardSystem, player);
+            hudController.Bind(player);
         }
     }
 }

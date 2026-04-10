@@ -19,11 +19,6 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Settings.Views
             {
                 s.SetValue(v);
             });
-
-            s.OnChanged += v =>
-            {
-                toggle.SetIsOnWithoutNotify(v);
-            };
         }
     }
 }

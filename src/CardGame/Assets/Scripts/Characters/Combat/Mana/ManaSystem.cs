@@ -1,11 +1,12 @@
 ﻿using System;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Events;
 
-namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime.Subsystems
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Mana
 {
     /// <summary>
     /// Manages a character's mana pool for card costs.
     /// </summary>
-    public class ManaSystem
+    public class ManaSystem : CharacterComponent
     {
         /// <summary>
         /// Current amount of available mana.
@@ -45,6 +46,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime.Subsystems
                 return false;
 
             Current -= amount;
+            BroadcastEvent<ManaSpentEvent>(new(gameObject, amount));
             return true;
         }
 
@@ -56,7 +58,10 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime.Subsystems
         /// <param name="amount">Amount of mana to restore.</param>
         public void Restore(int amount)
         {
-            Current = Math.Min(Current + amount, Max);
+            int restoredAmount = Math.Min(Current + amount, Max);
+            int delta = restoredAmount - Current;
+            Current = restoredAmount;
+            BroadcastEvent<ManaRestoredEvent>(new(gameObject, delta));
         }
 
         /// <summary>

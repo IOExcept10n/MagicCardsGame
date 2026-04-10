@@ -1,5 +1,6 @@
 ﻿using System;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback;
+using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills
@@ -10,7 +11,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills
     /// Stored as a <see cref="ScriptableObject"/> for easy data-driven creation in Unity.
     /// </summary>
     [CreateAssetMenu(menuName = "Combat/Skill")]
-    public class SkillDefinition : ScriptableObject
+    public class SkillDefinition : ScriptableObject, IDefinition
     {
         [Header("General Info")]
         [SerializeField] private string id;
