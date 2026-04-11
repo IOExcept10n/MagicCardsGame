@@ -14754,17 +14754,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.HACK_TO_BE_REMOVED.HackPLAYERSpawner
   playerConfig: {fileID: 11400000, guid: 50cc954147ae86e43b524c0b6f298340, type: 2}
   cards:
-  - {fileID: 11400000, guid: 2fb4a195a2fc81942801a5fde117519c, type: 2}
-  - {fileID: 11400000, guid: 2fb4a195a2fc81942801a5fde117519c, type: 2}
-  - {fileID: 11400000, guid: 2fb4a195a2fc81942801a5fde117519c, type: 2}
-  - {fileID: 11400000, guid: 41bd61f7a87b1534e9761879adce82d2, type: 2}
-  - {fileID: 11400000, guid: 41bd61f7a87b1534e9761879adce82d2, type: 2}
-  - {fileID: 11400000, guid: 41bd61f7a87b1534e9761879adce82d2, type: 2}
-  - {fileID: 11400000, guid: 41bd61f7a87b1534e9761879adce82d2, type: 2}
-  - {fileID: 11400000, guid: 1e545acf1570d3e4fb6dac7ee390d6c0, type: 2}
-  - {fileID: 11400000, guid: 1e545acf1570d3e4fb6dac7ee390d6c0, type: 2}
-  - {fileID: 11400000, guid: 72ad159f260f78741ad08bf0e9f18079, type: 2}
-  - {fileID: 11400000, guid: 72ad159f260f78741ad08bf0e9f18079, type: 2}
+  - {fileID: 11400000, guid: 12229001b98865d458b32ae7f6478ad5, type: 2}
+  - {fileID: 11400000, guid: 12229001b98865d458b32ae7f6478ad5, type: 2}
+  - {fileID: 11400000, guid: 12229001b98865d458b32ae7f6478ad5, type: 2}
+  - {fileID: 11400000, guid: 12229001b98865d458b32ae7f6478ad5, type: 2}
+  - {fileID: 11400000, guid: 12229001b98865d458b32ae7f6478ad5, type: 2}
+  - {fileID: 11400000, guid: 12229001b98865d458b32ae7f6478ad5, type: 2}
+  - {fileID: 11400000, guid: 12229001b98865d458b32ae7f6478ad5, type: 2}
+  - {fileID: 11400000, guid: 12229001b98865d458b32ae7f6478ad5, type: 2}
+  - {fileID: 11400000, guid: 12229001b98865d458b32ae7f6478ad5, type: 2}
+  - {fileID: 11400000, guid: 12229001b98865d458b32ae7f6478ad5, type: 2}
+  - {fileID: 11400000, guid: 12229001b98865d458b32ae7f6478ad5, type: 2}
+  - {fileID: 11400000, guid: 12229001b98865d458b32ae7f6478ad5, type: 2}
+  - {fileID: 11400000, guid: 12229001b98865d458b32ae7f6478ad5, type: 2}
+  - {fileID: 11400000, guid: 12229001b98865d458b32ae7f6478ad5, type: 2}
   cardPanel: {fileID: 696190371}
   inputAdapter: {fileID: 922740428}
   followingCamera: {fileID: 1328222765}
