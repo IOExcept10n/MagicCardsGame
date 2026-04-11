@@ -189,7 +189,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime
         /// <item><description>Draw base soft limit</description></item>
         /// </list>
         /// </summary>
-        public void InitializeDeck(List<CardDefinition> cards)
+        public void InitializeDeck(IEnumerable<CardDefinition> cards)
         {
             deck.Clear();
             discard.Clear();

@@ -16,6 +16,7 @@ MonoBehaviour:
   title: Targeted Attack
   icon: {fileID: -5155119053568205102, guid: 84b3c3c997271794cbca0163f3625df1, type: 3}
   type: 1
+  description: Hits selected character.
   cost: 0
   execution: {fileID: 11400000, guid: 157019b7d2219c541a9ebd78e8e94b97, type: 2}
   tags: 0

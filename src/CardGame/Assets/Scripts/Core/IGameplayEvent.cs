@@ -45,5 +45,6 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Core
         DeckRefilledFromDiscard,
         ManaSpent,
         ManaRestored,
+        DeckRebuilt,
     }
 }

@@ -1,4 +1,5 @@
-﻿using MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime;
+﻿using MIDIFrogs.CardGame.Assets.Scripts.Cards.Data;
+using MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -186,15 +187,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
         private void UpdateVisual()
         {
             icon.sprite = Card.Definition.Icon;
-            background.color = Card.Definition.Type switch
-            {
-                Data.CardType.None => Color.white,
-                Data.CardType.Attack => Color.lightPink,
-                Data.CardType.Defense => Color.lightGreen,
-                Data.CardType.Technique => Color.lightSkyBlue,
-                Data.CardType.Special => Color.paleVioletRed,
-                _ => Color.red,
-            };
+            background.color = Card.Definition.GetCardColor();
 
             // Update cost using current context
             costIndicator.text = controller.CardSystem.CostSystem

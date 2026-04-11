@@ -16,6 +16,7 @@ MonoBehaviour:
   title: Teleport
   icon: {fileID: -5474351944236781758, guid: d10de50c38c725f4c99f3fb879461f15, type: 3}
   type: 3
+  description: Teleports to specified place
   cost: 0
   execution: {fileID: 11400000, guid: 8a9fe158ca4d6f14ba28a705dc294cc3, type: 2}
   tags: 0

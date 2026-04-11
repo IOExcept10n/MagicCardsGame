@@ -4,6 +4,7 @@ using MIDIFrogs.CardGame.Assets.Scripts.Cards.Data;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills;
 using MIDIFrogs.CardGame.Assets.Scripts.Core;
+using MIDIFrogs.CardGame.Assets.Scripts.Inventory.Items;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.World
 {
@@ -14,20 +15,24 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World
         public IDefinitionDatabase<CardDefinition> Cards { get; }
         public IDefinitionDatabase<SkillDefinition> Skills { get; }
         public IDefinitionDatabase<EffectDefinition> Effects { get; }
+        public IDefinitionDatabase<ItemDefinition> Items { get; }
 
         public GameData(
             CardDatabaseAsset cardDb,
             SkillDatabaseAsset skillDb,
-            EffectDatabaseAsset effectDb)
+            EffectDatabaseAsset effectDb,
+            ItemDatabaseAsset itemDb)
         {
             Cards = cardDb.Create();
             Skills = skillDb.Create();
             Effects = effectDb.Create();
+            Items = itemDb.Create();
             databases = new()
             {
                 Cards,
                 Skills,
-                Effects
+                Effects,
+                Items,
             };
         }
 

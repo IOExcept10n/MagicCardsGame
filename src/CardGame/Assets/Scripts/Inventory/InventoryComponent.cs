@@ -1,10 +1,13 @@
-﻿using MIDIFrogs.CardGame.Assets.Scripts.Cards.Data;
+﻿using System.Collections.Generic;
+using MIDIFrogs.CardGame.Assets.Scripts.Cards.Data;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters;
 using MIDIFrogs.CardGame.Assets.Scripts.Core;
+using MIDIFrogs.CardGame.Assets.Scripts.Inventory.Cards;
+using MIDIFrogs.CardGame.Assets.Scripts.Inventory.Items;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Inventory
 {
-    public class InventoryComponent : CharacterComponent
+    public class InventoryComponent : CharacterComponent, IDeckBuilder
     {
         private IDefinitionDatabase<CardDefinition> cardDatabase;
 
@@ -12,12 +15,32 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Inventory
 
         public IDeckValidator DeckValidator { get; private set; }
 
+        public ICardDefinitionProvider CardDefinitionProvider { get; private set; }
+
+        public IItemDefinitionProvider ItemDefinitionProvider { get; private set; }
+
+        public IInventoryUIService UIService { get; private set; }
+
         public override void Initialize(Character character)
         {
             base.Initialize(character);
             cardDatabase = character.CharacterContext.GameDatabase.GetDatabase<CardDefinition>();
             DeckValidator = new DeckValidator(cardDatabase);
             Inventory = new Inventory();
+            CardDefinitionProvider = new InventoryCardDefinitionProvider(Inventory.Cards, cardDatabase);
+            ItemDefinitionProvider = new InventoryItemDefinitionProvider(character.CharacterContext.GameDatabase.GetDatabase<ItemDefinition>());
         }
+
+        public bool TrySetDeck(IReadOnlyCollection<CardInstanceId> cards)
+        {
+            if (Inventory.TrySetDeck(cards, DeckValidator))
+            {
+                BroadcastEvent<DeckRebuiltEvent>(new(gameObject));
+                return true;
+            }
+            return false;
+        }
+
+        public void BindUI(IInventoryUIService service) => UIService = service;
     }
 }
