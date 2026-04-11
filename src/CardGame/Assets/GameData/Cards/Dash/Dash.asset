@@ -16,6 +16,7 @@ MonoBehaviour:
   title: Dash
   icon: {fileID: 5434487472335201720, guid: 65488d0f16740a34a8bcd03225fc8046, type: 3}
   type: 3
+  description: Dashes toward selected direction
   cost: 0
   execution: {fileID: 11400000, guid: 2574384201ca65e4fbf4b71b7886672d, type: 2}
   tags: 0

@@ -41,7 +41,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.HUD
 
         private void OnDestroy()
         {
-            state.Dispose();
+            state?.Dispose();
         }
     }
 }

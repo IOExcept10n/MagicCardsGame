@@ -16,6 +16,7 @@ MonoBehaviour:
   title: Basic Attack
   icon: {fileID: 397016820808885220, guid: 84b3c3c997271794cbca0163f3625df1, type: 3}
   type: 1
+  description: Attacks someone nearby. Can hit multiple targets
   cost: 0
   execution: {fileID: 11400000, guid: 532bd9dee1961cd438ca30082d7a420c, type: 2}
   tags: 0
