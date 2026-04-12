@@ -18,13 +18,20 @@ MonoBehaviour:
   cooldown: 0.5
   targetType: 1
   skillExecutor:
-    rid: 4112036307411402833
+    rid: 4112036331723161683
   defaultFeedback:
-    actions: []
+    actions:
+    - rid: 4112036331723161678
   references:
     version: 2
     RefIds:
-    - rid: 4112036307411402833
+    - rid: 4112036331723161678
+      type: {class: SoundEffectFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        priority: 0
+        interrupt: 0
+        clip: {fileID: 8300000, guid: ff0f391457b555a48b79a388b84d9a88, type: 3}
+    - rid: 4112036331723161683
       type: {class: ProjectileAttack, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution, asm: MIDIFrogs.CardGame.Characters}
       data:
         speed: 30
@@ -33,3 +40,4 @@ MonoBehaviour:
         enemyLayer:
           serializedVersion: 2
           m_Bits: 128
+        projectileMass: 1

@@ -16,7 +16,7 @@ MonoBehaviour:
   title: ProjectileAttack
   icon: {fileID: -4688774168745182618, guid: d10de50c38c725f4c99f3fb879461f15, type: 3}
   type: 1
-  description: 
+  description: Throws a projectile
   cost: 0
   execution: {fileID: 11400000, guid: 3c1725cee316f2c4bb5cb732802c7f32, type: 2}
   tags: 0

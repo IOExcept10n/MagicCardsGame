@@ -11,6 +11,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
         public float damage;
         public GameObject projectilePrefab;
         public LayerMask enemyLayer;
+        public float projectileMass = 1f;
 
         protected override void Perform(SkillContext context)
         {
@@ -24,7 +25,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
 
             if (projectile.TryGetComponent<Projectile>(out var projComponent))
             {
-                projComponent.InitializeAndLaunch(direction, speed, damage, enemyLayer);
+                projComponent.InitializeAndLaunch(direction, speed, damage, enemyLayer, context.Source.gameObject, projectileMass);
             }
             else
             {

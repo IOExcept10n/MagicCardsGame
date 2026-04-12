@@ -15,7 +15,8 @@ MonoBehaviour:
   id: DoubleNextCard
   title: Next Doubler
   icon: {fileID: -9015098888401658424, guid: 7a1abbed43bd74444a4b38496be1ad0f, type: 3}
-  type: 0
+  type: 4
+  description: Doubles the next card in the deck
   cost: 0
   execution: {fileID: 0}
   tags: 0

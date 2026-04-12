@@ -1,5 +1,4 @@
-﻿using System;
-using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Damage;
+﻿using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Damage;
 using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
@@ -12,6 +11,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
         public float Speed { get; set; }
         public float Damage { get; set; }
         public LayerMask EnemyLayer { get; set; }
+        public GameObject Source { get; private set; }
 
         private Rigidbody2D rb;
 
@@ -20,17 +20,24 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
             rb = GetComponent<Rigidbody2D>();
         }
 
-        public void InitializeAndLaunch(Vector2 direction, float speed, float damage, LayerMask enemyLayer)
+        public void InitializeAndLaunch(Vector2 direction, float speed, float damage, LayerMask enemyLayer, GameObject source, float mass)
         {
             Direction = direction;
             Speed = speed;
             Damage = damage;
             EnemyLayer = enemyLayer;
+            Source = source;
 
             if (rb != null)
             {
+                rb.mass = mass;
                 rb.AddForce(Direction.normalized * Speed, ForceMode2D.Impulse);
             }
+            else
+            {
+                Debug.LogError("Projectile is missing Rigidbody2D component!");
+            }
+            Destroy(gameObject, 5f); // Destroy after 5 seconds if it doesn't hit anything
         }
 
 
@@ -38,7 +45,13 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
         private void OnTriggerEnter2D(Collider2D collision)
         {
             Debug.Log($"{gameObject.name} hit {collision.gameObject.name}!");
-            if (((1 << collision.gameObject.layer) & EnemyLayer) != 0)
+
+            if (collision.gameObject == Source)
+            {
+                return;
+            }
+
+            if (IsInLayerMask(collision, EnemyLayer))
             {
                 if (collision.gameObject.TryGetComponent<IDestructible>(out var destructible))
                 {
@@ -49,14 +62,15 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
                         Type = DamageType.Physical,
                     });
                 }
-
-                Destroy(gameObject);
             }
 
-            // Optionally, destroy the projectile on any collision (even with non-enemies) or destroy after a certain time to prevent it from flying indefinitely.
-            Destroy(gameObject, 5f); // Destroy after 5 seconds if it doesn't hit anything
-
-            //пока пролетает сквозь стены, можно добавить проверку на слой стен и уничтожать при столкновении с ними
+            Destroy(gameObject);
         }
+
+        private bool IsInLayerMask(Collider2D collision, LayerMask layer)
+        {
+            return ((1 << collision.gameObject.layer) & layer) != 0;
+        }
+
     }
 }

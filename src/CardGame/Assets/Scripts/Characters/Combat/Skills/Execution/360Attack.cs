@@ -1,0 +1,89 @@
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Damage;
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
+{
+    [Serializable]
+    public class Attack360 : SkillBase<Attack360>
+    {
+        public float horrizontalAttackRange = 2f;
+        public float verticalAttackRange = 1f;
+        public float damagePerSecond = 20f;
+        public LayerMask enemyLayer;
+        public float attackDuration = 0.5f;
+
+
+        private Character source;
+
+        public override void Run(SkillContext context)
+        {
+            source = context.Source;
+        }
+
+        public override void Tick(float deltaTime)
+        {
+            attackDuration -= deltaTime;
+
+            if (attackDuration <= 0)
+            {
+                Debug.Log($"{source} finished 360 attack.");
+                Interrupt();
+            }
+            else
+            {
+                Vector2 origin = source.transform.position;
+
+                // Check for enemies in range
+                var hits = Physics2D.OverlapBoxAll(origin, new Vector2(horrizontalAttackRange * 2, verticalAttackRange * 2), 0f, enemyLayer);
+
+                HashSet<IDestructible> uniqueHits = new HashSet<IDestructible>();
+
+                foreach (Collider2D enemy in hits)
+                {
+                    if (enemy.TryGetComponent<IDestructible>(out var damageable))
+                    {
+                        uniqueHits.Add(damageable);
+                    }
+                }
+
+
+
+                foreach (IDestructible enemy in uniqueHits)
+                {
+                    enemy.ApplyDamage(new DamageContext
+                    {
+                        Source = source.gameObject,
+                        Amount = damagePerSecond * deltaTime,
+                        Type = DamageType.Physical
+                    });
+                }
+
+                DrawDebugBoxRuntime(origin, new Vector2(horrizontalAttackRange * 2f, verticalAttackRange * 2f));
+            }
+        }
+
+
+        private void DrawDebugBoxRuntime(Vector2 origin, Vector2 size)
+        {
+            Vector2 half = size / 2f;
+
+            Vector2 topLeft = origin + new Vector2(-half.x, half.y);
+            Vector2 topRight = origin + new Vector2(half.x, half.y);
+            Vector2 bottomLeft = origin + new Vector2(-half.x, -half.y);
+            Vector2 bottomRight = origin + new Vector2(half.x, -half.y);
+
+            Debug.DrawLine(topLeft, topRight, Color.red);
+            Debug.DrawLine(topRight, bottomRight, Color.red);
+            Debug.DrawLine(bottomRight, bottomLeft, Color.red);
+            Debug.DrawLine(bottomLeft, topLeft, Color.red);
+        }
+    }
+
+
+
+
+
+
+}
