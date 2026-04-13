@@ -12,7 +12,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation.Targeting
         private ITargetable currentTarget;
 
         private Transform player;
-        private CardInputController input;
+        private CardInputAdapter input;
         private Camera cam;
 
         private const float stickDeadZone = 0.25f;

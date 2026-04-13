@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.CompilerServices;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Core
@@ -37,5 +38,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Core
             list.RemoveAt(i);
             return item;
         }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static IEnumerable<T> EmptyIfNull<T>(this IEnumerable<T> items) => items ?? Enumerable.Empty<T>();
     }
 }

@@ -1,7 +1,8 @@
 ﻿using System;
 using System.Collections;
-using System.Collections.Generic;
 using MIDIFrogs.CardGame.Assets.Scripts.Core;
+using MIDIFrogs.CardGame.Assets.Scripts.World;
+using MIDIFrogs.CardGame.Assets.Scripts.World.Storage;
 using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.UI.MainMenu
@@ -11,19 +12,24 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.MainMenu
         private readonly MainMenuAnimator _animator;
         private readonly MonoBehaviour _coroutineRunner;
 
-        private readonly SceneReference _gameScene;
+        private readonly NewGameAsset _newGameAsset;
 
         public MainMenuActions(
             MainMenuAnimator animator,
             MonoBehaviour coroutineRunner,
-            SceneReference gameSceneReference)
+            NewGameAsset newGameAsset)
         {
             _animator = animator;
             _coroutineRunner = coroutineRunner;
-            _gameScene = gameSceneReference;
+            _newGameAsset = newGameAsset;
         }
 
-        public void StartGame()
+        public void ContinueGame()
+        {
+            _coroutineRunner.StartCoroutine(ContinueGameFlow());
+        }
+
+        public void StartNewGame()
         {
             _coroutineRunner.StartCoroutine(StartGameFlow());
         }
@@ -41,7 +47,13 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.MainMenu
         private IEnumerator StartGameFlow()
         {
             yield return _animator.FadeOut();
-            yield return SceneNavigator.BeginLoadScene(_gameScene);
+            SaveManager.Instance.StartNewGame(_newGameAsset, "slot_0");
+        }
+
+        private IEnumerator ContinueGameFlow()
+        {
+            yield return _animator.FadeOut();
+            SaveManager.Instance.LoadGame("slot_0");
         }
     }
 }

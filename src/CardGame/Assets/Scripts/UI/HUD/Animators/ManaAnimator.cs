@@ -53,6 +53,6 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.HUD.Animators
             fadeLayer.fillAmount = norm;
         }
 
-        private float Normalize(float v) => v / model.Max;
+        private float Normalize(float v) => model.Max == 0 ? 0 : v / model.Max;
     }
 }

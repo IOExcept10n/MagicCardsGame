@@ -10,7 +10,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
     {
         private readonly Hand hand;
         private readonly CardPanelController panel;
-        private readonly CardInputController input;
+        private readonly CardInputAdapter input;
 
         private int selectedIndex = -1;
 
@@ -23,7 +23,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
         public CardHandNavigator(
             Hand hand,
             CardPanelController panel,
-            CardInputController input)
+            CardInputAdapter input)
         {
             this.hand = hand;
             this.panel = panel;

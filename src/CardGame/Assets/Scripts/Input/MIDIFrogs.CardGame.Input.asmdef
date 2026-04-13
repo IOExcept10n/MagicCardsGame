@@ -2,7 +2,8 @@
     "name": "MIDIFrogs.CardGame.Input",
     "rootNamespace": "MIDIFrogs.CardGame",
     "references": [
-        "GUID:75469ad4d38634e559750d17036d5f7c"
+        "GUID:75469ad4d38634e559750d17036d5f7c",
+        "GUID:32bb021b701c89744baa9fe1bb595b04"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

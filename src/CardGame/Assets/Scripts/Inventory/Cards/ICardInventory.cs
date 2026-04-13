@@ -12,5 +12,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Inventory.Cards
         bool Contains(CardDefinition definition);
         int Count(CardDefinition definition);
         bool Remove(CardInstanceId instanceId);
+        void Clear();
+        void Reset(IEnumerable<InventoryCard> cards);
     }
 }

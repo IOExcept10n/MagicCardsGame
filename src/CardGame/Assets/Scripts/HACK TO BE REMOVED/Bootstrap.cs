@@ -22,6 +22,7 @@ namespace Assets.Scripts.HACK_TO_BE_REMOVED
         {
             var gameDatabase = new GameData(cardDatabase, skillDatabase, effectDatabase);
             CharacterFactory.Initialize(gameDatabase);
+            DontDestroyOnLoad(gameObject);
             StartCoroutine(SceneNavigator.BeginLoadScene(sceneToLoad));
         }
     }

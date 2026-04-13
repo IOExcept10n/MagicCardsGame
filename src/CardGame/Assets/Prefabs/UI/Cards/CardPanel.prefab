@@ -111,7 +111,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5386daac882053c4990aaa65264cd818, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MIDIFrogs.CardGame.Input::MIDIFrogs.CardGame.Assets.Scripts.Input.CardInputController
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.Input::MIDIFrogs.CardGame.Assets.Scripts.Input.CardInputAdapter
   playerInput: {fileID: 0}
   inputAsset: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!1 &2351944785535197071

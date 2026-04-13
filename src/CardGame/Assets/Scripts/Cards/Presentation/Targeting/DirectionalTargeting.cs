@@ -8,7 +8,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation.Targeting
     {
         private LineRenderer line;
         private Transform player;
-        private CardInputController input;
+        private CardInputAdapter input;
 
         private const float minLength = 0.1f;
         private const float visualLength = 3f;

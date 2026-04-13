@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 19e1ec9f1f5f1884c832fdd2276cfd99, type: 3}
   m_Name: Dialog Authors
   m_EditorClassIdentifier: MIDIFrogs.DialogSystem.Unity::Assets.MIDIFrogs.DialogSystem.Runtime.Unity.Integration.DialogAuthorProvider
-  authors: []
+  authors:
+  - {fileID: 11400000, guid: 862861ec022a76b4e8111ec23319d2eb, type: 2}

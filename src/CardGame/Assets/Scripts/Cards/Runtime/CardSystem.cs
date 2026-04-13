@@ -3,7 +3,6 @@ using MIDIFrogs.CardGame.Assets.Scripts.Cards.Data;
 using MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime.Events;
 using MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime.Subsystems;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters;
-using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Mana;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Control;

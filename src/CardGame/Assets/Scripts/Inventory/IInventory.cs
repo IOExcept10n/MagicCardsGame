@@ -11,5 +11,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Inventory
         IReadOnlyList<CardInstanceId> ActiveDeck { get; }
 
         bool TrySetDeck(IReadOnlyCollection<CardInstanceId> deck, IDeckValidator validator);
+
+        void ResetDeck(IEnumerable<CardInstanceId> deck);
     }
 }

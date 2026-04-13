@@ -26,5 +26,16 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Inventory.Cards
             => cardsIndex.Values.Count(x => x.DefinitionId == definition.Id);
 
         public bool Remove(CardInstanceId instanceId) => cardsIndex.Remove(instanceId);
+
+        public void Clear() => cardsIndex.Clear();
+
+        public void Reset(IEnumerable<InventoryCard> cards)
+        {
+            cardsIndex.Clear();
+            foreach (var card in cards)
+            {
+                cardsIndex[card.InstanceId] = card;
+            }
+        }
     }
 }

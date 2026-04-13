@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using MIDIFrogs.CardGame.Assets.Scripts.Core;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Input
@@ -26,6 +27,12 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Input
 
         private void Update()
         {
+            if (ModalStateService.IsBlocked)
+            {
+                move = Vector2.zero;
+                return;
+            }
+
             move = moveAction.action.ReadValue<Vector2>();
             if (jumpAction.action.IsPressed())
                 move.y = 1;

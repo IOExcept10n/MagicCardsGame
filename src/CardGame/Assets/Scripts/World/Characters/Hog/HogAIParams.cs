@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Hog
 {
-    [CreateAssetMenu(menuName = "AI/Characters/Hog")]
+    [CreateAssetMenu(menuName = "AI/Characters/Hog AI Params")]
     internal class HogAIParams : AIParams
     {
         public SkillDefinition PrimaryAttackSkill;
