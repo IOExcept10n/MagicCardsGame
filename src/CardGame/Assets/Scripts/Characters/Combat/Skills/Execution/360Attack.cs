@@ -20,6 +20,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
         public override void Run(SkillContext context)
         {
             source = context.Source;
+            source.ControlLock.Add(Control.ControlRestrictions.Skills); //test this later
         }
 
         public override void Tick(float deltaTime)
@@ -29,6 +30,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
             if (attackDuration <= 0)
             {
                 Debug.Log($"{source} finished 360 attack.");
+                source.ControlLock.Remove(Control.ControlRestrictions.Skills);
                 Interrupt();
             }
             else
