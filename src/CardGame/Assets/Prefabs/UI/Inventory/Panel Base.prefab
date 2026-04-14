@@ -34,7 +34,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: 0.5, y: 539.9271}
+  m_AnchoredPosition: {x: 0.5, y: 539.9991}
   m_SizeDelta: {x: 1, y: 0}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &4085353275222698677
@@ -87,7 +87,7 @@ GameObject:
   - component: {fileID: 5540124767199610976}
   - component: {fileID: 5704954339864453865}
   - component: {fileID: 2890198920294028337}
-  - component: {fileID: 5893520895053269218}
+  - component: {fileID: 6512412713446557957}
   m_Layer: 5
   m_Name: Scroll
   m_TagString: Untagged
@@ -184,7 +184,7 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &5893520895053269218
+--- !u!114 &6512412713446557957
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -318,7 +318,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 4886564290449343037}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.9999185
+  m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
