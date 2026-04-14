@@ -152,6 +152,7 @@ MonoBehaviour:
   cardDatabase: {fileID: 11400000, guid: 316e073e3f792cc40bdda56d7c0c60ae, type: 2}
   skillDatabase: {fileID: 11400000, guid: 5fc6980f87cd9234da50c3c9cc7f08f2, type: 2}
   effectDatabase: {fileID: 11400000, guid: cbacfebbe8674b840a22f48c0e25f4b2, type: 2}
+  itemDatabase: {fileID: 11400000, guid: 8a427791c44a9094482bdf8ca8512a87, type: 2}
   sceneToLoad: {fileID: 11400000, guid: 62c185001f7cda64aa28cbfa1c474502, type: 2}
 --- !u!4 &581718153
 Transform:

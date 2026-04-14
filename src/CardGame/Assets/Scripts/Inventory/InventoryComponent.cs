@@ -41,5 +41,17 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Inventory
             }
             return false;
         }
+
+        public bool TrySetDeck(IReadOnlyCollection<CardInstanceId> cards)
+        {
+            if (Inventory.TrySetDeck(cards, DeckValidator))
+            {
+                BroadcastEvent<DeckRebuiltEvent>(new(gameObject));
+                return true;
+            }
+            return false;
+        }
+
+        public void BindUI(IInventoryUIService service) => UIService = service;
     }
 }
