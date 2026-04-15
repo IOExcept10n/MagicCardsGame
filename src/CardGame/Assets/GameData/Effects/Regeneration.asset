@@ -12,7 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5418e6ddc09512c478302cb044fa5592, type: 3}
   m_Name: Regeneration
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.EffectDefinition
-  id: 
+  id: Regeneration
   icon: {fileID: 8450945236516642313, guid: 84b3c3c997271794cbca0163f3625df1, type: 3}
-  duration: 0
+  duration: 5
+  effectPrefab:
+    rid: 4112036402255364174
   stackingPolicy: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 4112036402255364174
+      type: {class: RegenerationEffect, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.Execution, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        healthPerSecond: 3

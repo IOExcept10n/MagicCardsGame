@@ -13,7 +13,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects
 
         [Header("Behavior")]
         [SerializeField] private float duration;
-        [SerializeField] private EffectPrototype effectPrefab; // TODO: make fabric
+        [SerializeReference, SubclassSelector] private EffectPrototype effectPrefab;
         [SerializeField] private EffectStackingPolicy stackingPolicy;
 
         public string Id => id;
