@@ -9,6 +9,8 @@ using MIDIFrogs.CardGame.Assets.Scripts.Input;
 using MIDIFrogs.CardGame.Assets.Scripts.UI.HUD;
 using Unity.Cinemachine;
 using UnityEngine;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Damage;
+
 
 namespace Assets.Scripts.HACK_TO_BE_REMOVED
 {
@@ -32,6 +34,12 @@ namespace Assets.Scripts.HACK_TO_BE_REMOVED
             cardSystem.InitializeDeck(cards);
             cardPanel.Initialize(cardSystem, player);
             hudController.Bind(player);
+
+            player.Combat.DealDamage(player.Lifecycle.Health, new DamageContext
+            {
+                Amount = 50,
+                Source = player.gameObject
+            });
         }
     }
 }

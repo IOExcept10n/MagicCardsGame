@@ -14756,15 +14756,12 @@ MonoBehaviour:
   cards:
   - {fileID: 11400000, guid: 12229001b98865d458b32ae7f6478ad5, type: 2}
   - {fileID: 11400000, guid: 12229001b98865d458b32ae7f6478ad5, type: 2}
-  - {fileID: 11400000, guid: 12229001b98865d458b32ae7f6478ad5, type: 2}
-  - {fileID: 11400000, guid: 12229001b98865d458b32ae7f6478ad5, type: 2}
-  - {fileID: 11400000, guid: 12229001b98865d458b32ae7f6478ad5, type: 2}
   - {fileID: 11400000, guid: e5ae8e85edb12774da5e547e46ddca25, type: 2}
   - {fileID: 11400000, guid: e5ae8e85edb12774da5e547e46ddca25, type: 2}
-  - {fileID: 11400000, guid: e5ae8e85edb12774da5e547e46ddca25, type: 2}
-  - {fileID: 11400000, guid: e5ae8e85edb12774da5e547e46ddca25, type: 2}
-  - {fileID: 11400000, guid: e5ae8e85edb12774da5e547e46ddca25, type: 2}
-  - {fileID: 11400000, guid: e5ae8e85edb12774da5e547e46ddca25, type: 2}
+  - {fileID: 11400000, guid: b6960146591366e40a5d17709d60639d, type: 2}
+  - {fileID: 11400000, guid: b6960146591366e40a5d17709d60639d, type: 2}
+  - {fileID: 11400000, guid: b6960146591366e40a5d17709d60639d, type: 2}
+  - {fileID: 11400000, guid: b6960146591366e40a5d17709d60639d, type: 2}
   cardPanel: {fileID: 696190371}
   inputAdapter: {fileID: 922740428}
   followingCamera: {fileID: 1328222765}
