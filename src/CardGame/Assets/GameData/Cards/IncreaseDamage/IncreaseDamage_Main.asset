@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ac706bd24b820c49850bf04e23740d2, type: 3}
   m_Name: IncreaseDamage_Main
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Cards::MIDIFrogs.CardGame.Assets.Scripts.Cards.Data.Executors.ApplyEffectDefinition
-  effect: {fileID: 0}
+  effect: {fileID: 11400000, guid: f262abb553202e54398a1b27862b5a88, type: 2}
   level: 0

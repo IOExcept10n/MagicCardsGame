@@ -1,4 +1,5 @@
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Damage;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.Execution;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -50,17 +51,28 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
                     }
                 }
 
+                if (uniqueHits.Count > 0)
+                {
+                    Debug.Log($"360 attack hit {uniqueHits.Count} unique targets.");
+                }
 
+
+
+
+                var damageContext = new DamageContext
+                {
+                    Type = DamageType.Physical,
+                    Source = source.gameObject,
+                    Amount = damagePerSecond * deltaTime, 
+                    DeltaTime = deltaTime,
+                    IsTimeBased = true
+                };
 
                 foreach (IDestructible enemy in uniqueHits)
                 {
-                    enemy.ApplyDamage(new DamageContext
-                    {
-                        Source = source.gameObject,
-                        Amount = damagePerSecond * deltaTime,
-                        Type = DamageType.Physical
-                    });
+                    source.Combat.DealDamage(enemy, damageContext);
                 }
+
 
                 DrawDebugBoxRuntime(origin, new Vector2(horrizontalAttackRange * 2f, verticalAttackRange * 2f));
             }
@@ -82,10 +94,5 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
             Debug.DrawLine(bottomLeft, topLeft, Color.red);
         }
     }
-
-
-
-
-
 
 }

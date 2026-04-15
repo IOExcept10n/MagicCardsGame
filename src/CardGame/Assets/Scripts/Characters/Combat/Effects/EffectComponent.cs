@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using UnityEngine;
 using System.Linq;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Events;
 
@@ -25,6 +26,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects
                 activeEffects.Add(effect);
                 effect.OnApply();
             }
+            else
+                Debug.LogWarning($"{definition.name} effect duration isn't set! Set it for the effect to work properly!");
         }
 
         private void Update()

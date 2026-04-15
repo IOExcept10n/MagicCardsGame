@@ -11,7 +11,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
         public float Speed { get; set; }
         public float Damage { get; set; }
         public LayerMask EnemyLayer { get; set; }
-        public GameObject Source { get; private set; }
+        public Character Source { get; private set; }
 
         private Rigidbody2D rb;
 
@@ -20,7 +20,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
             rb = GetComponent<Rigidbody2D>();
         }
 
-        public void InitializeAndLaunch(Vector2 direction, float speed, float damage, LayerMask enemyLayer, GameObject source, float mass)
+        public void InitializeAndLaunch(Vector2 direction, float speed, float damage, LayerMask enemyLayer, Character source, float mass)
         {
             Direction = direction;
             Speed = speed;
@@ -46,7 +46,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
         {
             Debug.Log($"{gameObject.name} hit {collision.gameObject.name}!");
 
-            if (collision.gameObject == Source)
+            if (collision.gameObject == Source.gameObject)
             {
                 return;
             }
@@ -55,11 +55,13 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
             {
                 if (collision.gameObject.TryGetComponent<IDestructible>(out var destructible))
                 {
-                    destructible.ApplyDamage(new DamageContext
+                    Source.Combat.DealDamage(destructible, new DamageContext
                     {
-                        Source = gameObject,
-                        Amount = Damage,
+                        Amount = Mathf.RoundToInt(Damage),
                         Type = DamageType.Physical,
+                        Source = Source.gameObject,
+                        DeltaTime = 0f,
+                        IsTimeBased = false
                     });
                 }
             }

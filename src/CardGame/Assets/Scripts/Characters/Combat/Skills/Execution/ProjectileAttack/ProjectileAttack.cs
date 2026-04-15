@@ -25,7 +25,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
 
             if (projectile.TryGetComponent<Projectile>(out var projComponent))
             {
-                projComponent.InitializeAndLaunch(direction, speed, damage, enemyLayer, context.Source.gameObject, projectileMass);
+                projComponent.InitializeAndLaunch(direction, speed, damage, enemyLayer, context.Source, projectileMass);
             }
             else
             {
