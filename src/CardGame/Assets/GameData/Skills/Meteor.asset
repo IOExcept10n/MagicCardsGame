@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d28466560807f254899acff61ac0cefd, type: 3}
+  m_Name: Meteor
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.SkillDefinition
+  id: Meteor
+  displayName: Meteor
+  icon: {fileID: -1019068024, guid: 5fe5454ec8605de43809133b020d1b69, type: 3}
+  cooldown: 0
+  targetType: 3
+  skillExecutor:
+    rid: 4112036488694202446
+  defaultFeedback:
+    actions: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 4112036488694202446
+      type: {class: MeteorAttack, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        meteorPrefab: {fileID: 3456449445672838202, guid: 41196a4b7c7d48a42adad4cefb05a365, type: 3}
+        extraHeight: 1
+        damage: 20
+        enemyLayer:
+          serializedVersion: 2
+          m_Bits: 128
+        speed: 300
+        projectileMass: 3

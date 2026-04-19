@@ -14,14 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.EffectDefinition
   id: IncreaseDamage
   icon: {fileID: 397016820808885220, guid: 84b3c3c997271794cbca0163f3625df1, type: 3}
-  duration: 0
+  duration: 10
   effectPrefab:
-    rid: 4112036402255364175
+    rid: 4112036402255364176
   stackingPolicy: 1
   references:
     version: 2
     RefIds:
-    - rid: 4112036402255364175
-      type: {class: IncreaseDamage, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.Execution, asm: MIDIFrogs.CardGame.Characters}
+    - rid: 4112036402255364176
+      type: {class: IncreaseDamageEffect, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.Execution, asm: MIDIFrogs.CardGame.Characters}
       data:
-        damageIncreaseAmount: 10000
+        damageIncreaseAmount: 100000

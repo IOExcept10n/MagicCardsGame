@@ -14754,17 +14754,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.HACK_TO_BE_REMOVED.HackPLAYERSpawner
   playerConfig: {fileID: 11400000, guid: 50cc954147ae86e43b524c0b6f298340, type: 2}
   cards:
-  - {fileID: 11400000, guid: 12229001b98865d458b32ae7f6478ad5, type: 2}
-  - {fileID: 11400000, guid: 12229001b98865d458b32ae7f6478ad5, type: 2}
-  - {fileID: 11400000, guid: 12229001b98865d458b32ae7f6478ad5, type: 2}
-  - {fileID: 11400000, guid: e5ae8e85edb12774da5e547e46ddca25, type: 2}
-  - {fileID: 11400000, guid: e5ae8e85edb12774da5e547e46ddca25, type: 2}
-  - {fileID: 11400000, guid: e5ae8e85edb12774da5e547e46ddca25, type: 2}
-  - {fileID: 11400000, guid: 2fb4a195a2fc81942801a5fde117519c, type: 2}
-  - {fileID: 11400000, guid: 2fb4a195a2fc81942801a5fde117519c, type: 2}
-  - {fileID: 11400000, guid: 2fb4a195a2fc81942801a5fde117519c, type: 2}
-  - {fileID: 11400000, guid: 63bf7c95d8d350646b5570ca01b59624, type: 2}
-  - {fileID: 11400000, guid: 63bf7c95d8d350646b5570ca01b59624, type: 2}
+  - {fileID: 11400000, guid: 94564ce8c76c89c42a4453599b70cc5c, type: 2}
+  - {fileID: 11400000, guid: 94564ce8c76c89c42a4453599b70cc5c, type: 2}
+  - {fileID: 11400000, guid: 94564ce8c76c89c42a4453599b70cc5c, type: 2}
   cardPanel: {fileID: 696190371}
   inputAdapter: {fileID: 922740428}
   followingCamera: {fileID: 1328222765}
