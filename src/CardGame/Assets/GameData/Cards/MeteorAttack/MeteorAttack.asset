@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Cards::MIDIFrogs.CardGame.Assets.Scripts.Cards.Data.CardDefinition
   id: MeteorAttack
   title: Meteor Attack
-  icon: {fileID: -9015098888401658424, guid: 7a1abbed43bd74444a4b38496be1ad0f, type: 3}
+  icon: {fileID: -1796461765, guid: 7810966f0f690954c87305933cabf2b0, type: 3}
   type: 1
   description: Summons a meteor from the sky towards an indicated direction
   cost: 0

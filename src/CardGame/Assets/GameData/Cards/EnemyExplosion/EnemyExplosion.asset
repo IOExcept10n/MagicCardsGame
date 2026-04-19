@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: EnemyExplosion
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Cards::MIDIFrogs.CardGame.Assets.Scripts.Cards.Data.CardDefinition
   id: EnemyExplosion
-  title: 
-  icon: {fileID: -9015098888401658424, guid: 7a1abbed43bd74444a4b38496be1ad0f, type: 3}
-  type: 0
+  title: Enemy Explosion
+  icon: {fileID: 21300128, guid: 7810966f0f690954c87305933cabf2b0, type: 3}
+  type: 1
   description: 
   cost: 0
-  execution: {fileID: 0}
+  execution: {fileID: 11400000, guid: ff5b173deb576e748b7adbc97bcb8d6a, type: 2}
   tags: 0
-  targetingType: 0
+  targetingType: 4

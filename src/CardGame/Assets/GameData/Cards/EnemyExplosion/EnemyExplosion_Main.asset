@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e6ab59c938edea4895a26d7d9cb77f7, type: 3}
   m_Name: EnemyExplosion_Main
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Cards::MIDIFrogs.CardGame.Assets.Scripts.Cards.Data.Executors.ExecuteSkillDefinition
-  skill: {fileID: 11400000, guid: 92e859bf9554fe142b15e6321004e91d, type: 2}
+  skill: {fileID: 11400000, guid: 5a15ec9c9afdac140a23022a4640d1e3, type: 2}

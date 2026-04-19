@@ -74,25 +74,12 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
                 }
 
 
-                DrawDebugBoxRuntime(origin, new Vector2(horrizontalAttackRange * 2f, verticalAttackRange * 2f));
+                DebugDraw.DrawDebugBoxRuntime(origin, new Vector2(horrizontalAttackRange * 2f, verticalAttackRange * 2f));
             }
         }
 
 
-        private void DrawDebugBoxRuntime(Vector2 origin, Vector2 size)
-        {
-            Vector2 half = size / 2f;
-
-            Vector2 topLeft = origin + new Vector2(-half.x, half.y);
-            Vector2 topRight = origin + new Vector2(half.x, half.y);
-            Vector2 bottomLeft = origin + new Vector2(-half.x, -half.y);
-            Vector2 bottomRight = origin + new Vector2(half.x, -half.y);
-
-            Debug.DrawLine(topLeft, topRight, Color.red);
-            Debug.DrawLine(topRight, bottomRight, Color.red);
-            Debug.DrawLine(bottomRight, bottomLeft, Color.red);
-            Debug.DrawLine(bottomLeft, topLeft, Color.red);
-        }
+        
     }
 
 }

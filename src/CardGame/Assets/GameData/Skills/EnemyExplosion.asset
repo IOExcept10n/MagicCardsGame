@@ -12,17 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d28466560807f254899acff61ac0cefd, type: 3}
   m_Name: EnemyExplosion
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.SkillDefinition
-  id: 
-  displayName: 
-  icon: {fileID: 0}
+  id: EnemyExplosion
+  displayName: Enemy Explosion
+  icon: {fileID: 21300128, guid: 7810966f0f690954c87305933cabf2b0, type: 3}
   cooldown: 0
-  targetType: 0
+  targetType: 3
   skillExecutor:
-    rid: -2
+    rid: 4112036488694202448
   defaultFeedback:
     actions: []
   references:
     version: 2
     RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
+    - rid: 4112036488694202448
+      type: {class: EnemyExplosion, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        enemyLayer:
+          serializedVersion: 2
+          m_Bits: 128
+        explosionPrefab: {fileID: 0}
+        explosionRadius: 5
+        explosionDamage: 100

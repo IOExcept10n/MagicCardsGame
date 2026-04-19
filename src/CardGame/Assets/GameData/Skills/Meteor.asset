@@ -33,5 +33,5 @@ MonoBehaviour:
         enemyLayer:
           serializedVersion: 2
           m_Bits: 128
-        speed: 300
+        speed: 100
         projectileMass: 3
