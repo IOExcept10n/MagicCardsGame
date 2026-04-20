@@ -10,6 +10,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement
     {
         private List<ModifierStack> modifiers = new();
         private List<ParametersBase> parameters = new();
+
         [SerializeField] private MovementParameters speedParameters;
 
         protected interface IMovementParamsBuilder

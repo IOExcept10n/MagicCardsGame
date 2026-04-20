@@ -31,5 +31,5 @@ MonoBehaviour:
           serializedVersion: 2
           m_Bits: 128
         explosionPrefab: {fileID: 0}
-        explosionRadius: 5
+        explosionRadius: 3
         explosionDamage: 100
