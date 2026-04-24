@@ -41,6 +41,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Core
     public enum ModalState
     {
         None,
+        DefeatMenu,
         PauseMenu,
         Inventory,
         Dialogue

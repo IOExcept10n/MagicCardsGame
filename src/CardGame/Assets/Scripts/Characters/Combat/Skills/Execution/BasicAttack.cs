@@ -11,7 +11,6 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
         public int damageAmount = 20;
         public LayerMask enemyLayer;
 
-        // Насколько цель должна быть "впереди" (0 = полукруг, 0.5 = уже сектор)
         [Range(0f, 1f)]
         public float forwardDotThreshold = 0f;
 
@@ -33,13 +32,12 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
                 Vector2 toTarget = ((Vector2)col.transform.position - origin).normalized;
                 float dot = Vector2.Dot(forward, toTarget);
 
-                // Проверяем, что цель впереди
                 if (dot < forwardDotThreshold)
                     continue;
 
                 if (col.attachedRigidbody.gameObject.TryGetComponent<IDestructible>(out var attackable))
                 {
-                    attackable.ApplyDamage(new DamageContext
+                    context.Source.Combat.DealDamage(attackable, new DamageContext
                     {
                         Source = context.Source.gameObject,
                         Amount = damageAmount,

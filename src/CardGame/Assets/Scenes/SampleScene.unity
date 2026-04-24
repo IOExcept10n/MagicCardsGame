@@ -13689,6 +13689,17 @@ MonoBehaviour:
   spawnRadius: 0
   spawnCount: 1
   spawnDelay: 0
+--- !u!114 &756521858 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2986016546770765113, guid: d15952fe0ae9c63408660a2f67697026, type: 3}
+  m_PrefabInstance: {fileID: 1641920047}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce07efbb4df18fb42bf2177a32c3a975, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.UI::MIDIFrogs.CardGame.Assets.Scripts.UI.Defeat.DefeatController
 --- !u!1 &885454817
 GameObject:
   m_ObjectHideFlags: 0
@@ -14808,6 +14819,7 @@ MonoBehaviour:
   cardPanel: {fileID: 1641920051}
   interactionUI: {fileID: 1641920048}
   pause: {fileID: 1641920049}
+  defeat: {fileID: 756521858}
 --- !u!1 &1745321280
 GameObject:
   m_ObjectHideFlags: 0
