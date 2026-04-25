@@ -305,6 +305,8 @@ GameObject:
   - component: {fileID: 5080546685675102515}
   - component: {fileID: 6320403754674419891}
   - component: {fileID: -6670655762870524202}
+  - component: {fileID: 5685592429170390949}
+  - component: {fileID: 3865821515399682754}
   m_Layer: 7
   m_Name: Hog
   m_TagString: Untagged
@@ -580,3 +582,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.CharacterAnimationController
   animator: {fileID: 7595775706331812741}
   movement: {fileID: 4143493846393812968}
+--- !u!114 &5685592429170390949
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7399871479121567891}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2066dd1277e72774d9db1e39ffa8ea73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.CombatComponent
+--- !u!114 &3865821515399682754
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7399871479121567891}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 076e12a860d100649bf0f498919fae85, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.EffectComponent

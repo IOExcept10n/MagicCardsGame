@@ -24,6 +24,11 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Parameters
 
             return stats;
         }
+
+        public bool Contains(IMovementModifier<T> modifier)
+        {
+            return modifiers.Contains(modifier);
+        }
     }
 
     public class ModifierStack

@@ -39,9 +39,11 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
                 {
                     context.Source.Combat.DealDamage(attackable, new DamageContext
                     {
-                        Source = context.Source.gameObject,
                         Amount = damageAmount,
                         Type = DamageType.Physical,
+                        Source = context.Source.gameObject,
+                        DeltaTime = 0f,
+                        IsTimeBased = false
                     });
 
                     anyHit = true;

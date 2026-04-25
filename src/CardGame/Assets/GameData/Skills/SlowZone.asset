@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d28466560807f254899acff61ac0cefd, type: 3}
+  m_Name: SlowZone
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.SkillDefinition
+  id: SlowZone
+  displayName: Slow Zone
+  icon: {fileID: 5434487472335201720, guid: 65488d0f16740a34a8bcd03225fc8046, type: 3}
+  cooldown: 0
+  targetType: 2
+  skillExecutor:
+    rid: 4112036513547550799
+  defaultFeedback:
+    actions: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 4112036513547550799
+      type: {class: SpawnZone, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        radius: 3
+        affectAmountPercent: 1
+        zoneDuration: 2
+        slowZonePrefab: {fileID: 1108251863447875217, guid: 909f885be916eae49a26c9370c7e1e5a, type: 3}
+        speedZonePrefab: {fileID: 0}
+        zoneType: 0

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66d2a0ff5f394a54ea2183c56c53071d, type: 3}
+  m_Name: Regeneration
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.Cards::MIDIFrogs.CardGame.Assets.Scripts.Cards.Data.CardDefinition
+  id: Regeneration
+  title: Regeneration
+  icon: {fileID: 9177173282194590270, guid: 5de99d0915f7e0b438d1af7c1607a663, type: 3}
+  type: 2
+  description: 'Regenerates a small amount of health per second '
+  cost: 0
+  execution: {fileID: 11400000, guid: c87ca5b6416be024abfc8719aa96ce56, type: 2}
+  tags: 0
+  targetingType: 1

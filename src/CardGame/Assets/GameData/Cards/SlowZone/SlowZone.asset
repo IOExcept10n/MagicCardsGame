@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66d2a0ff5f394a54ea2183c56c53071d, type: 3}
+  m_Name: SlowZone
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.Cards::MIDIFrogs.CardGame.Assets.Scripts.Cards.Data.CardDefinition
+  id: SlowZone
+  title: Slow Zone
+  icon: {fileID: 2346778887172692500, guid: 7768f0e68f9e01543afaf0beb1caf7b5, type: 3}
+  type: 3
+  description: Creates a zone that slows down everyone who's inside
+  cost: 0
+  execution: {fileID: 11400000, guid: f76eb04a215191944b516e6f0b9b4300, type: 2}
+  tags: 0
+  targetingType: 3
