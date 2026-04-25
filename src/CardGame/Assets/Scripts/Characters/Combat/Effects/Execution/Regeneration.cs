@@ -9,7 +9,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.Execution
     {
         public float healthPerSecond = 3f;
 
-        public void OnApply()
+        public override void OnApply()
         {
             base.OnApply();
             // Optionally, you can add an initial heal here when the effect is applied

@@ -12,7 +12,10 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat
         private readonly List<IDamageModifier> modifiers = new();
 
         public void AddModifier(IDamageModifier modifier)
-            => modifiers.Add(modifier);
+        {
+            if (!modifiers.Contains(modifier))
+                modifiers.Add(modifier);
+        }
 
         public bool RemoveModifier(IDamageModifier modifier)
             => modifiers.Remove(modifier);
@@ -28,17 +31,6 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat
             target.ApplyDamage(context);
 
             Debug.Log($"Dealt {context.Amount} damage");
-        }
-
-        public void AddModifier(IDamageModifier modifier)
-        {
-            if (!modifiers.Contains(modifier))
-                modifiers.Add(modifier);
-        }
-
-        public void RemoveModifier(IDamageModifier modifier)
-        {
-            modifiers.Remove(modifier);
         }
 
         public bool HasModifier<T>() where T : IDamageModifier
