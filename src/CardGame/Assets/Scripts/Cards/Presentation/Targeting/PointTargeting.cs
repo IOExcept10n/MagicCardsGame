@@ -9,7 +9,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation.Targeting
     {
         private GameObject cursor;
         private Transform player;
-        private CardInputController input;
+        private CardInputAdapter input;
         private Camera cam;
 
         private Vector3 currentWorldPos;

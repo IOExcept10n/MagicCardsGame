@@ -129,6 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 581718153}
   - component: {fileID: 581718152}
+  - component: {fileID: 581718154}
   m_Layer: 0
   m_Name: Bootstrapper
   m_TagString: Untagged
@@ -151,6 +152,7 @@ MonoBehaviour:
   cardDatabase: {fileID: 11400000, guid: 316e073e3f792cc40bdda56d7c0c60ae, type: 2}
   skillDatabase: {fileID: 11400000, guid: 5fc6980f87cd9234da50c3c9cc7f08f2, type: 2}
   effectDatabase: {fileID: 11400000, guid: cbacfebbe8674b840a22f48c0e25f4b2, type: 2}
+  itemDatabase: {fileID: 11400000, guid: 8a427791c44a9094482bdf8ca8512a87, type: 2}
   sceneToLoad: {fileID: 11400000, guid: 62c185001f7cda64aa28cbfa1c474502, type: 2}
 --- !u!4 &581718153
 Transform:
@@ -167,6 +169,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &581718154
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 581718151}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e09eadb1cc9b2724995f74e99ab124f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.World::MIDIFrogs.CardGame.Assets.Scripts.World.Storage.SaveManager
 --- !u!1 &1019076847
 GameObject:
   m_ObjectHideFlags: 0

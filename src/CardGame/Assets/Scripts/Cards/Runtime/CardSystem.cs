@@ -3,7 +3,6 @@ using MIDIFrogs.CardGame.Assets.Scripts.Cards.Data;
 using MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime.Events;
 using MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime.Subsystems;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters;
-using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Mana;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Control;
@@ -189,7 +188,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime
         /// <item><description>Draw base soft limit</description></item>
         /// </list>
         /// </summary>
-        public void InitializeDeck(List<CardDefinition> cards)
+        public void InitializeDeck(IEnumerable<CardDefinition> cards)
         {
             deck.Clear();
             discard.Clear();

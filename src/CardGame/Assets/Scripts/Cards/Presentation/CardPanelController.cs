@@ -17,7 +17,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
         [SerializeField] private DeckView deckView;
         [SerializeField] private DiscardView discardView;
         [SerializeField] private TargetingController targetingController;
-        [SerializeField] private CardInputController input;
+        [SerializeField] private CardInputAdapter input;
 
         [Header("Systems")]
         /// <summary>
@@ -33,7 +33,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
         /// <summary>
         /// Input controller for card navigation and actions.
         /// </summary>
-        public CardInputController Input => input;
+        public CardInputAdapter Input => input;
 
         /// <summary>
         /// Targeting controller used to visualize and execute card targeting.

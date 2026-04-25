@@ -16,10 +16,17 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
         private static CharacterContext characterContext;
         private static volatile bool isInitialized;
 
+        public static CharacterContext CharacterContext => characterContext;
+
         public static void Initialize(IGameDatabase gameDatabase)
         {
             characterContext = new(new(), characters, gameDatabase);
             isInitialized = true;
+        }
+
+        public static void Clear()
+        {
+            characters.Clear();
         }
 
         public static Character SummonEnemy(SummonConfiguration config, Vector3 position)
@@ -130,6 +137,12 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
 
             public void AddTarget(ITargetable target) => targets.Add(target);
             public void RemoveTarget(ITargetable target) => targets.Remove(target);
+
+            public void Clear()
+            {
+                targets.Clear();
+                characters.Clear();
+            }
         }
     }
 }

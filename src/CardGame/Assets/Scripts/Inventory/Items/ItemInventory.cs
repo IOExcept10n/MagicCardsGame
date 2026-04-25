@@ -38,5 +38,14 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Inventory.Items
 
         public bool Has(ItemDefinition definition, int amount = 1)
             => GetCount(definition) >= amount;
+
+        public void Clear() => items.Clear();
+
+        public void Reset(IEnumerable<ItemInstance> items)
+        {
+            this.items.Clear();
+            foreach (var item in items)
+                this.items.Add(item.ItemId, item.Count);
+        }
     }
 }

@@ -1,5 +1,6 @@
 ﻿using System;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Events;
+using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Mana
 {
@@ -8,6 +9,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Mana
     /// </summary>
     public class ManaSystem : CharacterComponent
     {
+        [SerializeField] private ManaParameters parameters;
+
         /// <summary>
         /// Current amount of available mana.
         /// </summary>
@@ -18,16 +21,12 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Mana
         /// </summary>
         public int Max { get; private set; }
 
-        /// <summary>
-        /// Initializes the mana system with a specified maximum.
-        /// <br/>
-        /// Sets current mana equal to the maximum.
-        /// </summary>
-        /// <param name="max">Maximum mana to initialize.</param>
-        public void Initialize(int max)
+        /// <inheritdoc/>
+        public override void Initialize(Character character)
         {
-            Max = max;
-            Current = max;
+            base.Initialize(character);
+            Current = Max = parameters.MaxMana;
+            BroadcastEvent<ManaRestoredEvent>(new(gameObject, parameters.MaxMana));
         }
 
         /// <summary>

@@ -9,5 +9,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Inventory.Items
         int GetCount(ItemDefinition definition);
         bool Has(ItemDefinition definition, int amount = 1);
         bool Remove(ItemDefinition definition, int amount = 1);
+        void Clear();
+        void Reset(IEnumerable<ItemInstance> items);
     }
 }

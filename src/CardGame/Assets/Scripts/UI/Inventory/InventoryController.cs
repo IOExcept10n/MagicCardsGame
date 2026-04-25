@@ -1,0 +1,82 @@
+using MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory.Cards;
+using MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory.Deck;
+using MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory.Items;
+using MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory.Preview;
+using MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory.Shared;
+
+namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory
+{
+    public class InventoryController
+    {
+        private readonly DeckController deck;
+        private readonly SelectionController selection;
+
+        private readonly CardGridController cardGrid;
+        private readonly ItemCollectionController items;
+        private readonly CardPreviewController cardPreview;
+
+        private InventoryView view;
+        private InventoryTab currentTab;
+
+        public InventoryController(
+            DeckController deck,
+            SelectionController selection,
+            CardGridController cardGrid,
+            ItemCollectionController items,
+            CardPreviewController cardPreview)
+        {
+            this.deck = deck;
+            this.selection = selection;
+            this.cardGrid = cardGrid;
+            this.items = items;
+            this.cardPreview = cardPreview;
+        }
+
+        public void Initialize(InventoryView view)
+        {
+            this.view = view;
+
+            view.Tabs.OnTabSelected += OnTabChanged;
+
+            cardGrid.Initialize(view.CardCollectionView.Grid);
+            items.Initialize(view.ItemCollectionView);
+            cardPreview.Initialize(selection, view.CardPreview);
+
+            OnTabChanged(InventoryTab.Cards);
+        }
+
+        private void OnTabChanged(InventoryTab tab)
+        {
+            selection.Clear();
+            currentTab = tab;
+            view.ShowTab(tab);
+        }
+
+        public void OnOpen()
+        {
+            selection.Clear();
+            view.Open();
+            view.ShowTab(InventoryTab.Cards);
+        }
+
+        public bool CanClose() => deck.IsValid();
+
+        public void OnClose()
+        {
+            view.Close();
+            deck.Apply();
+        }
+
+        public void NextTab()
+        {
+            currentTab = (InventoryTab)(((int)currentTab + 1) % 3);
+            view.ShowTab(currentTab);
+        }
+
+        public void PrevTab()
+        {
+            currentTab = (InventoryTab)(((int)currentTab + 2) % 3);
+            view.ShowTab(currentTab);
+        }
+    }
+}

@@ -1,0 +1,22 @@
+﻿using System;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory
+{
+    public class InventoryTabsView : MonoBehaviour
+    {
+        [SerializeField] private Button cardsButton;
+        [SerializeField] private Button deckButton;
+        [SerializeField] private Button itemsButton;
+
+        public event Action<InventoryTab> OnTabSelected;
+
+        private void Awake()
+        {
+            cardsButton.onClick.AddListener(() => OnTabSelected?.Invoke(InventoryTab.Cards));
+            deckButton.onClick.AddListener(() => OnTabSelected?.Invoke(InventoryTab.Deck));
+            itemsButton.onClick.AddListener(() => OnTabSelected?.Invoke(InventoryTab.Items));
+        }
+    }
+}

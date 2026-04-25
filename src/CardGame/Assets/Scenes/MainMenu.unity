@@ -640,6 +640,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1002472230600346464, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1827508980839316462, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -660,6 +664,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1884998562400922472, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 800
+      objectReference: {fileID: 0}
     - target: {fileID: 2258975159762203503, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -679,11 +687,19 @@ PrefabInstance:
     - target: {fileID: 2258975159762203503, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3722684553773627840, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
+      propertyPath: m_text
+      value: New Game
       objectReference: {fileID: 0}
     - target: {fileID: 3954478827537972373, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
       propertyPath: fadeOverlay
       value: 
       objectReference: {fileID: 1218578827}
+    - target: {fileID: 3954478827537972373, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
+      propertyPath: fadeDuration
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3989170438019993704, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -703,6 +719,16 @@ PrefabInstance:
     - target: {fileID: 3989170438019993704, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4202891816491710864, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
+      propertyPath: m_text
+      value: 'Continue
+
+'
+      objectReference: {fileID: 0}
+    - target: {fileID: 4851025238203457163, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5980156624612905744, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
       propertyPath: FadeOverlay
@@ -712,6 +738,34 @@ PrefabInstance:
       propertyPath: SettingsWindow
       value: 
       objectReference: {fileID: 256053146}
+    - target: {fileID: 6358928918983259323, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6358928918983259323, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6358928918983259323, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6358928918983259323, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6358928918983259323, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7782799479638811687, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
+      propertyPath: m_Name
+      value: NewGameButtonSlot
+      objectReference: {fileID: 0}
+    - target: {fileID: 7782799479638811687, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
