@@ -12,10 +12,10 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects
 
         public IEnumerable<IReadOnlyEffectInstance> ActiveEffects => activeEffects;
 
-        public void ApplyEffect(EffectDefinition definition, EffectContext context)
+        public IEffectInstance ApplyEffect(EffectDefinition definition, EffectContext context)
         {
             if (!CanApply(definition, context))
-                return;
+                return null;
 
             var effect = definition.CreateInstance();
             effect.Initialize(definition, context);
@@ -28,6 +28,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects
             }
             else
                 Debug.LogWarning($"{definition.name} effect duration isn't set! Set it for the effect to work properly!");
+            
+            return effect;
         }
 
         private void Update()

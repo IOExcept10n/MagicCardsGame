@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb81f7b48a4a47747823f3be11c29429, type: 3}
+  m_Name: L0_BG_Main
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.World::MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Parallax.ParallaxLayerConfig
+  followFactor: 1
+  autoVelocity: {x: 0, y: 0}
+  affectX: 1
+  affectY: 1
+  looping: 0
+  loopWidth: 35

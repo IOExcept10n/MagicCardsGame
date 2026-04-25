@@ -23,7 +23,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Pause
 
         private void OnModalStateChanged(ModalState state)
         {
-            view.SetVisible(state == ModalState.PauseMenu);
+            if (view != null) view.SetVisible(state == ModalState.PauseMenu);
         }
 
         public void TogglePause()

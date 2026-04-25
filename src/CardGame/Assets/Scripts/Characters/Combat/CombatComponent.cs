@@ -10,7 +10,13 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat
     public class CombatComponent : CharacterComponent
     {
         private readonly List<IDamageModifier> modifiers = new();
-        
+
+        public void AddModifier(IDamageModifier modifier)
+            => modifiers.Add(modifier);
+
+        public bool RemoveModifier(IDamageModifier modifier)
+            => modifiers.Remove(modifier);
+
         public void DealDamage(IDestructible target, DamageContext context)
         {
             context.Source = Character.gameObject;
@@ -44,5 +50,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat
             }
             return false;
         }
+
+        public void DealDamage(Character target, DamageContext context)
+            => DealDamage(target.Lifecycle.Health, context);
     }
 }

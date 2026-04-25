@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using MIDIFrogs.CardGame.Assets.Scripts.Core;
+﻿using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using MIDIFrogs.CardGame.Assets.Scripts.Input;
 using MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Interactive;
 using TMPro;
@@ -36,7 +33,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Overlay
 
             if (current == null)
             {
-                root.gameObject.SetActive(false);
+                if (root != null) root.gameObject.SetActive(false);
                 return;
             }
 

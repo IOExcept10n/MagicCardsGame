@@ -37,7 +37,8 @@ MonoBehaviour:
     hitFeedback:
       actions: []
     deathFeedback:
-      actions: []
+      actions:
+      - rid: 3319968218097385551
     healFeedback:
       actions: []
     criticalHitFeedback:
@@ -47,6 +48,13 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 3319968218097385551
+      type: {class: AnimationFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        priority: 0
+        interrupt: 1
+        trigger: Death
+        duration: 1
     - rid: 5778883725412270164
       type: {class: AnimationFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
       data:

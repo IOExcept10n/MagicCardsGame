@@ -2,7 +2,6 @@
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Pause
 {
-
     public class PauseView : MonoBehaviour
     {
         [SerializeField] private GameObject root;
