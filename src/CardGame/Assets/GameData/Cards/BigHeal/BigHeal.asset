@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66d2a0ff5f394a54ea2183c56c53071d, type: 3}
+  m_Name: BigHeal
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.Cards::MIDIFrogs.CardGame.Assets.Scripts.Cards.Data.CardDefinition
+  id: BigHeal
+  title: BigHeal
+  icon: {fileID: 21300176, guid: 7810966f0f690954c87305933cabf2b0, type: 3}
+  type: 2
+  description: Instantly heals a big amount of health
+  cost: 0
+  execution: {fileID: 11400000, guid: a91de2956567a3b4fa12d72abec1298b, type: 2}
+  tags: 0
+  targetingType: 1
