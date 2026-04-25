@@ -8,7 +8,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Defeat
 
         public void SetVisible(bool visible)
         {
-            root.SetActive(visible);
+            if (root != null) root.SetActive(visible);
         }
     }
 }

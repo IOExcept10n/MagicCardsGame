@@ -9,6 +9,7 @@ using MIDIFrogs.CardGame.Assets.Scripts.UI.Overlay;
 using MIDIFrogs.CardGame.Assets.Scripts.UI.Pause;
 using MIDIFrogs.CardGame.Assets.Scripts.World;
 using MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Interactive;
+using MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Parallax;
 using Unity.Cinemachine;
 using UnityEngine;
 
@@ -18,6 +19,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI
     {
         [Header("Bindings")]
         [SerializeField] private CinemachineCamera trackingCamera;
+        [SerializeField] private ParallaxSystem parallaxSystem;
         [SerializeField] private HudController hud;
         [SerializeField] private InventoryUI inventory;
         [SerializeField] private CardPanelController cardPanel;
@@ -39,6 +41,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI
             interactionUI.Bind(player.GetComponentInChildren<PlayerInteractor>());
             pause.Initialize();
             defeat.Bind(player);
+            parallaxSystem.Initialize();
         }
     }
 }
