@@ -255,7 +255,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime
             return new CardExecutionContext
             {
                 Source = Character,
-                Target = input.Target,
+                Target = input.Target != null ? input.Target : gameObject,
                 Destination = input.Destination,
                 Card = card,
 
