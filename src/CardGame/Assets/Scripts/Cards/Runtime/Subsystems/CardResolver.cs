@@ -44,7 +44,10 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime.Subsystems
                 return false;
             }
 
-            ctx.DiscardPile.Add(ctx.Card);
+            if (!ctx.Card.IsOneTimeUse)
+            {
+                ctx.DiscardPile.Add(ctx.Card);
+            }
 
             try
             {
