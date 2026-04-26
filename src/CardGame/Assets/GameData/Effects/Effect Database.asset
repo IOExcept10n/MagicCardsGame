@@ -15,3 +15,4 @@ MonoBehaviour:
   effects:
   - {fileID: 11400000, guid: f262abb553202e54398a1b27862b5a88, type: 2}
   - {fileID: 11400000, guid: 1607aa1779eddb9409c8691efa2ba34c, type: 2}
+  - {fileID: 11400000, guid: e9533e83acd94884081a1a3431834990, type: 2}

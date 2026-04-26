@@ -11,7 +11,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.Execution
     {
         public float damageIncreaseAmount = 100f; // Amount to increase damage by
 
-        IncreaseDamageModifier modifier;
+        private IncreaseDamageModifier modifier;
         public override void OnApply()
         {
             modifier = new IncreaseDamageModifier(this);
@@ -27,26 +27,28 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.Execution
         }
 
 
+        private class IncreaseDamageModifier : IDamageModifier
+        {
+            private readonly IncreaseDamageEffect effect;
+            public IncreaseDamageModifier(IncreaseDamageEffect effect)
+            {
+                this.effect = effect;
+            }
+            public void Modify(ref DamageContext context)
+            {
+                if (context.IsTimeBased)
+                {
+                    context.Amount += effect.damageIncreaseAmount * context.DeltaTime;
+                }
+                else
+                {
+                    context.Amount += effect.damageIncreaseAmount;
+                }
+            }
+        }
+
     }
 
-    class IncreaseDamageModifier : IDamageModifier
-    {
-        private readonly IncreaseDamageEffect effect;
-        public IncreaseDamageModifier(IncreaseDamageEffect effect)
-        {
-            this.effect = effect;
-        }
-        public void Modify(ref DamageContext context)
-        {
-            if (context.IsTimeBased)
-            {
-                context.Amount += effect.damageIncreaseAmount * context.DeltaTime;
-            }
-            else
-            {
-                context.Amount += effect.damageIncreaseAmount;
-            }
-        }
-    }
+    
 
 }

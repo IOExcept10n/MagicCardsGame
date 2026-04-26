@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66d2a0ff5f394a54ea2183c56c53071d, type: 3}
+  m_Name: Weakness
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.Cards::MIDIFrogs.CardGame.Assets.Scripts.Cards.Data.CardDefinition
+  id: Weakness
+  title: Weakness
+  icon: {fileID: -4619474820097512176, guid: 424cdb51221bf32498e8dbf677a5794c, type: 3}
+  type: 2
+  description: Applies Weakness to the selected enemy
+  cost: 0
+  execution: {fileID: 11400000, guid: 9bc94045788dfaa4fafe08342e69bb99, type: 2}
+  tags: 0
+  targetingType: 4
