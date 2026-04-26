@@ -24,6 +24,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1e545acf1570d3e4fb6dac7ee390d6c0, type: 2}
   - {fileID: 11400000, guid: 72ad159f260f78741ad08bf0e9f18079, type: 2}
   - {fileID: 11400000, guid: 72ad159f260f78741ad08bf0e9f18079, type: 2}
-  initialScene: {fileID: 11400000, guid: 0a788cecdd891da43b6611f35345250f, type: 2}
+  initialScene: {fileID: 11400000, guid: 25f949e9b5ca0f04e889ea56be6f322d, type: 2}
   initialInventory:
     list: []
