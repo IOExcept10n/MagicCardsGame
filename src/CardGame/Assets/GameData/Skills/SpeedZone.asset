@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d28466560807f254899acff61ac0cefd, type: 3}
   m_Name: SpeedZone
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.SkillDefinition
-  id: 
-  displayName: 
+  id: SpeedZone
+  displayName: Speed Zone
   icon: {fileID: 0}
   cooldown: 0
   targetType: 0

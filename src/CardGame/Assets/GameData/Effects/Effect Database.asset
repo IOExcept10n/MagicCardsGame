@@ -12,4 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bc6d38c3a69eee4c921241b52dde464, type: 3}
   m_Name: Effect Database
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.EffectDatabaseAsset
-  effects: []
+  effects:
+  - {fileID: 11400000, guid: f262abb553202e54398a1b27862b5a88, type: 2}
+  - {fileID: 11400000, guid: 1607aa1779eddb9409c8691efa2ba34c, type: 2}
