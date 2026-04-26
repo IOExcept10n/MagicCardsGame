@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66d2a0ff5f394a54ea2183c56c53071d, type: 3}
   m_Name: IncreaseSpeed
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Cards::MIDIFrogs.CardGame.Assets.Scripts.Cards.Data.CardDefinition
-  id: 
-  title: 
+  id: IncreaseSpeed
+  title: Increase Speed
   icon: {fileID: -9015098888401658424, guid: 7a1abbed43bd74444a4b38496be1ad0f, type: 3}
-  type: 0
-  description: 
+  type: 3
+  description: Increases your speed for a limited amount of time
   cost: 0
-  execution: {fileID: 0}
+  execution: {fileID: 11400000, guid: bb64433a0efd3ca458f8ca59587843d1, type: 2}
   tags: 0
-  targetingType: 0
+  targetingType: 1

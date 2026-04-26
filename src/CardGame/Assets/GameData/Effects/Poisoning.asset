@@ -13,13 +13,15 @@ MonoBehaviour:
   m_Name: Poisoning
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.EffectDefinition
   id: Poisoning
-  icon: {fileID: -4843013447890894348, guid: 2870431ff077fbe41a253a1dc734d1b2, type: 3}
+  icon: {fileID: -1746372180, guid: 5fe5454ec8605de43809133b020d1b69, type: 3}
   duration: 5
   effectPrefab:
-    rid: -2
-  stackingPolicy: 3
+    rid: 4112036647613235280
+  stackingPolicy: 1
   references:
     version: 2
     RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
+    - rid: 4112036647613235280
+      type: {class: PoisoningEffect, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.Execution, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        damagePerSecond: 5

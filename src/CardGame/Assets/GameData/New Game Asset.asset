@@ -15,17 +15,17 @@ MonoBehaviour:
   initialDeck:
   - {fileID: 11400000, guid: d25e1745afd3a424a8b75ef77c53cda2, type: 2}
   - {fileID: 11400000, guid: d25e1745afd3a424a8b75ef77c53cda2, type: 2}
-  - {fileID: 11400000, guid: d25e1745afd3a424a8b75ef77c53cda2, type: 2}
-  - {fileID: 11400000, guid: d211e799125ae3b48a5d6893f07eaeb7, type: 2}
-  - {fileID: 11400000, guid: d211e799125ae3b48a5d6893f07eaeb7, type: 2}
-  - {fileID: 11400000, guid: d211e799125ae3b48a5d6893f07eaeb7, type: 2}
-  - {fileID: 11400000, guid: d211e799125ae3b48a5d6893f07eaeb7, type: 2}
-  - {fileID: 11400000, guid: d211e799125ae3b48a5d6893f07eaeb7, type: 2}
-  - {fileID: 11400000, guid: d211e799125ae3b48a5d6893f07eaeb7, type: 2}
-  - {fileID: 11400000, guid: d211e799125ae3b48a5d6893f07eaeb7, type: 2}
-  - {fileID: 11400000, guid: d211e799125ae3b48a5d6893f07eaeb7, type: 2}
-  - {fileID: 11400000, guid: d211e799125ae3b48a5d6893f07eaeb7, type: 2}
-  - {fileID: 11400000, guid: d211e799125ae3b48a5d6893f07eaeb7, type: 2}
+  - {fileID: 11400000, guid: 2dbeb3c67602aa6408969387b6270d6e, type: 2}
+  - {fileID: 11400000, guid: 2dbeb3c67602aa6408969387b6270d6e, type: 2}
+  - {fileID: 11400000, guid: 2dbeb3c67602aa6408969387b6270d6e, type: 2}
+  - {fileID: 11400000, guid: 2dbeb3c67602aa6408969387b6270d6e, type: 2}
+  - {fileID: 11400000, guid: 2dbeb3c67602aa6408969387b6270d6e, type: 2}
+  - {fileID: 11400000, guid: 2dbeb3c67602aa6408969387b6270d6e, type: 2}
+  - {fileID: 11400000, guid: 2dbeb3c67602aa6408969387b6270d6e, type: 2}
+  - {fileID: 11400000, guid: 2dbeb3c67602aa6408969387b6270d6e, type: 2}
+  - {fileID: 11400000, guid: 2dbeb3c67602aa6408969387b6270d6e, type: 2}
+  - {fileID: 11400000, guid: 2dbeb3c67602aa6408969387b6270d6e, type: 2}
+  - {fileID: 11400000, guid: 2dbeb3c67602aa6408969387b6270d6e, type: 2}
   initialScene: {fileID: 11400000, guid: 0a788cecdd891da43b6611f35345250f, type: 2}
   initialInventory:
     list: []

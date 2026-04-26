@@ -33,6 +33,12 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime
         public int RuntimeCost { get; set; }
 
         /// <summary>
+        /// Indicates whether the card instance is one-time use, 
+        /// meaning it should be removed from the game
+        /// </summary>
+        public bool IsOneTimeUse { get; set; }
+
+        /// <summary>
         /// Indicates whether the card is currently blocked
         /// from being played.
         /// 
