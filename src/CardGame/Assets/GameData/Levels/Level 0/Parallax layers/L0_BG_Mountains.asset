@@ -15,6 +15,6 @@ MonoBehaviour:
   followFactor: 0.7
   autoVelocity: {x: 0, y: 0}
   affectX: 1
-  affectY: 1
+  affectY: 0
   looping: 1
   loopWidth: 40
