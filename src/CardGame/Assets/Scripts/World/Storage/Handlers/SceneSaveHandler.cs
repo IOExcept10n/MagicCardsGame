@@ -11,7 +11,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Storage.Handlers
             if (checkpointId == null) return null;
             if (SaveableRegistry.TryGetById(checkpointId, out var checkpoint) && checkpoint is MonoBehaviour script)
             {
-                return script.transform.position;
+                return script.transform.position + Vector3.up;
             }
             return null;
         }

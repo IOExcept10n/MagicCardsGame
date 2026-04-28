@@ -25,7 +25,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Inventory
         {
             base.Initialize(character);
             cardDatabase = character.CharacterContext.GameDatabase.GetDatabase<CardDefinition>();
-            DeckValidator = new DeckValidator(cardDatabase);
+            DeckValidator = new SimpleDeckValidator();
             Inventory = new Inventory();
             CardDefinitionProvider = new InventoryCardDefinitionProvider(Inventory.Cards, cardDatabase);
             ItemDefinitionProvider = new InventoryItemDefinitionProvider(character.CharacterContext.GameDatabase.GetDatabase<ItemDefinition>());

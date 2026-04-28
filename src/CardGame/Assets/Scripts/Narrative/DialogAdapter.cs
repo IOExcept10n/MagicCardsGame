@@ -18,7 +18,10 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Narrative
 
         private DialogService dialogService;
 
-        private readonly List<IDialogContextBridge> contextBridges = new();
+        private readonly List<IDialogContextBridge> contextBridges = new()
+        {
+            new InventoryContextBridge(),
+        };
 
         private void Awake()
         {
@@ -41,6 +44,9 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Narrative
                 if (!cache.TryGetValue(asset, out var imported))
                     imported = cache[asset] = DialogImporter.Import(asset);
                 await dialogService.Play(imported);
+
+                foreach (var bridge in contextBridges)
+                    bridge.Extract(dialogContext, context);
 
                 NarrativeResult result = new()
                 {

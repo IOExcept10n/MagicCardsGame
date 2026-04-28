@@ -12,18 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45ad292f5c0eab94ea7bb38896b44b55, type: 3}
   m_Name: New Game Asset
   m_EditorClassIdentifier: MIDIFrogs.CardGame.World::MIDIFrogs.CardGame.Assets.Scripts.World.NewGameAsset
-  initialDeck:
-  - {fileID: 11400000, guid: 2fb4a195a2fc81942801a5fde117519c, type: 2}
-  - {fileID: 11400000, guid: 2fb4a195a2fc81942801a5fde117519c, type: 2}
-  - {fileID: 11400000, guid: 2fb4a195a2fc81942801a5fde117519c, type: 2}
-  - {fileID: 11400000, guid: 2fb4a195a2fc81942801a5fde117519c, type: 2}
-  - {fileID: 11400000, guid: 41bd61f7a87b1534e9761879adce82d2, type: 2}
-  - {fileID: 11400000, guid: 41bd61f7a87b1534e9761879adce82d2, type: 2}
-  - {fileID: 11400000, guid: 41bd61f7a87b1534e9761879adce82d2, type: 2}
-  - {fileID: 11400000, guid: 1e545acf1570d3e4fb6dac7ee390d6c0, type: 2}
-  - {fileID: 11400000, guid: 1e545acf1570d3e4fb6dac7ee390d6c0, type: 2}
-  - {fileID: 11400000, guid: 72ad159f260f78741ad08bf0e9f18079, type: 2}
-  - {fileID: 11400000, guid: 72ad159f260f78741ad08bf0e9f18079, type: 2}
+  initialDeck: []
   initialScene: {fileID: 11400000, guid: 0a788cecdd891da43b6611f35345250f, type: 2}
   initialInventory:
     list: []

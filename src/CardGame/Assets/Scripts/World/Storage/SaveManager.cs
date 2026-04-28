@@ -69,6 +69,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Storage
                 sceneSnapshot = currentSave.scenes[currentSave.currentScene] = new();
             }
             sceneSnapshot.playerSpawnerId = targetCheckpointId;
+            storage.Save(currentSlot, currentSave);
             yield return GameLoader.LoadGame(currentSave);
         }
 

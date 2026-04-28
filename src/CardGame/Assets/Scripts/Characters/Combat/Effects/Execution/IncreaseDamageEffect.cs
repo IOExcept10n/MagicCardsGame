@@ -19,6 +19,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.Execution
 
             Debug.Log($"Applied IncreaseDamageEffect to {Source.name}, increasing damage by {damageIncreaseAmount}"); //не вызывается почему-то
         }
+
         public override void OnRemove()
         {
             Source.Combat.RemoveModifier(modifier);
@@ -36,6 +37,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.Execution
         {
             this.effect = effect;
         }
+
         public void Modify(ref DamageContext context)
         {
             if (context.IsTimeBased)
