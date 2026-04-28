@@ -34,8 +34,6 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
             }
 
             zoneReference.transform.localScale = Vector3.one * radius * 2f; // Assuming the prefab has a default size of 1 unit diameter.
-
-            
         }
 
         public override void Tick(float deltaTime)
