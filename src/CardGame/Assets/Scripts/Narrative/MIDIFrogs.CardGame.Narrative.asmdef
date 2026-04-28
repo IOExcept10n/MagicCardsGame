@@ -1,7 +1,14 @@
 {
     "name": "MIDIFrogs.CardGame.Narrative",
     "rootNamespace": "MIDIFrogs.CardGame",
-    "references": [],
+    "references": [
+        "GUID:32526dc9dfc3d7848a08727ff780050e",
+        "GUID:a609ff403d206364baa3c692732babef",
+        "GUID:0ae5788445891b74b83a2ce43579f10f",
+        "GUID:32bb021b701c89744baa9fe1bb595b04",
+        "GUID:f51ebe6a0ceec4240a699833d6309b23",
+        "GUID:74381bb4a3fe5f74681e60147968830e"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
