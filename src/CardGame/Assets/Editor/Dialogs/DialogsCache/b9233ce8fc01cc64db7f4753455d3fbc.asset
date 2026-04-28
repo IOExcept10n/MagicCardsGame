@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a17a534c8cf597c47829974484833a00, type: 3}
+  m_Name: b9233ce8fc01cc64db7f4753455d3fbc
+  m_EditorClassIdentifier: MIDIFrogs.DialogSystem.Editor::MIDIFrogs.DialogSystem.Editor.Metadata.DialogGraphData
+  <FileName>k__BackingField: Word 2
+  <Groups>k__BackingField: []
+  <Lines>k__BackingField:
+  - <ID>k__BackingField: c15014be-80a8-4a77-824d-daec46bbf8e3
+    <GroupID>k__BackingField: 
+    <Position>k__BackingField: {x: 0, y: 0}
