@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: Hog Jump
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Parameters.JumpParameters
   jumpHeight: 3
-  timeToApex: 0.25
+  timeToApex: 0.5
   coyoteTime: 0.1
   jumpBufferTime: 0.1
   delayBetweenJumps: 0.25
+  jumpHoldGraceTime: 0
   fallMultiplier: 2
   lowJumpMultiplier: 1.5
   maxFallSpeed: 100

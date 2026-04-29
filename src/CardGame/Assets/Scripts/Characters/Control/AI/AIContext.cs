@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat;
 using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using UnityEngine;
 

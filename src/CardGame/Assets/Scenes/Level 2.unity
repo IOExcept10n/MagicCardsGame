@@ -238,7 +238,7 @@ GameObject:
   - component: {fileID: 89090170}
   - component: {fileID: 89090169}
   m_Layer: 0
-  m_Name: Hog spawner
+  m_Name: Rat spawner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -256,7 +256,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da6f534e61161c241be133034f110f31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.World::MIDIFrogs.CardGame.Assets.Scripts.World.Spawner
-  summonConfig: {fileID: 11400000, guid: 2cda1132271c4424ebc7ccbad26b1886, type: 2}
+  summonConfig: {fileID: 11400000, guid: d84ee63764d22dd4cb05ee739ff71632, type: 2}
   spawnRadius: 0
   spawnCount: 1
   spawnDelay: 0
@@ -28223,7 +28223,7 @@ SpriteRenderer:
   m_Size: {x: 38.329998, y: 30}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!1 &619394800
 GameObject:
@@ -29268,7 +29268,7 @@ SpriteRenderer:
   m_Size: {x: 38.399998, y: 32.175}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!4 &1940462777
 Transform:

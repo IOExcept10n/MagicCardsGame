@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2170faca5de23c49bd6ae3651f14ccd, type: 3}
+  m_Name: Rat feedback profile
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Profiles.FeedbackProfile
+  skills:
+    actionOverrides:
+      list: []
+  movement:
+    jumpFeedback:
+      actions: []
+    landFeedback:
+      actions: []
+    dashFeedback:
+      actions: []
+    teleportStartFeedback:
+      actions: []
+    teleportEndFeedback:
+      actions: []
+  combat:
+    hitFeedback:
+      actions:
+      - rid: 3319968292095394063
+      - rid: 3319968292095394065
+    deathFeedback:
+      actions:
+      - rid: 3319968292095394064
+      - rid: 3319968292095394066
+    healFeedback:
+      actions: []
+    criticalHitFeedback:
+      actions: []
+    damageAbsorbedFeedback:
+      actions: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 3319968292095394063
+      type: {class: AnimationFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        priority: 0
+        interrupt: 1
+        trigger: Take Damage
+        duration: 1
+    - rid: 3319968292095394064
+      type: {class: AnimationFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        priority: 0
+        interrupt: 1
+        trigger: Death
+        duration: 0
+    - rid: 3319968292095394065
+      type: {class: SoundEffectFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        priority: 0
+        interrupt: 0
+        clip: {fileID: 8300000, guid: eb5e32bbd7e824048aa30cbe6803a48f, type: 3}
+    - rid: 3319968292095394066
+      type: {class: SoundEffectFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        priority: 0
+        interrupt: 0
+        clip: {fileID: 8300000, guid: fdae5c6934c062c498010007b5a5d460, type: 3}

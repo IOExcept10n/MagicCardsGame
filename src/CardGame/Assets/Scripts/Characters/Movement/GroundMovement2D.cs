@@ -189,7 +189,9 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement
                 accel * Time.fixedDeltaTime
             );
 
-            body.linearVelocity = new Vector2(newVelX, body.linearVelocity.y);
+            float clampedX = Mathf.Clamp(newVelX, -move.maxSpeed, move.maxSpeed);
+
+            body.linearVelocity = new Vector2(clampedX, body.linearVelocity.y);
         }
 
         #endregion
@@ -201,6 +203,9 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement
             if (isDashing) return;
 
             var jump = GetStats<JumpStats>();
+
+            if (jump.jumpHeight == 0)
+                return;
 
             bool buffered = Time.fixedTime <= lastJumpPressedTime + jump.jumpBufferTime;
             bool coyote = Time.fixedTime <= lastGroundedTime + jump.coyoteTime;
@@ -230,7 +235,17 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement
 
             var jump = GetStats<JumpStats>();
 
-            float gravity = CalculateJumpGravity(jump);
+            float gravity;
+            
+            if (jump.jumpHeight == 0)
+            {
+                gravity = Physics2D.gravity.y;
+            }
+            else
+            {
+                gravity = CalculateJumpGravity(jump);
+            }
+
 
             if (body.linearVelocity.y < 0)
             {
