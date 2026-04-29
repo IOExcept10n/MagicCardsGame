@@ -1,5 +1,4 @@
 using System;
-using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Damage;
 using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
@@ -19,7 +18,6 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
 
             Vector2 origin = context.Source.transform.position;
             Vector2 direction = context.Direction?.normalized ?? Vector2.right;
-
 
             GameObject projectile = GameObject.Instantiate(projectilePrefab, origin, Quaternion.identity);
 
