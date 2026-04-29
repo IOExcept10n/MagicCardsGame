@@ -18,6 +18,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Parameters
         [Range(0f, 1f)][SerializeField] private float coyoteTime;
         [Range(0f, 1f)][SerializeField] private float jumpBufferTime;
         [Range(0f, 3f)][SerializeField] private float delayBetweenJumps;
+        [Range(0f, 1f)][SerializeField] private float jumpHoldGraceTime;
 
         [Header("Gravity Multipliers")]
         [Range(1f, 5f)][SerializeField] private float fallMultiplier;
@@ -47,6 +48,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Parameters
             jumpBufferTime = JumpBufferTime,
             delayBetweenJumps = DelayBetweenJumps,
             maxFallSpeed = maxFallSpeed,
+            jumpHoldGraceTime = jumpHoldGraceTime,
         };
     }
 
@@ -64,6 +66,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Parameters
         [Range(0f, 0.3f)] public float coyoteTime;
         [Range(0f, 0.3f)] public float jumpBufferTime;
         [Range(0f, 3f)] public float delayBetweenJumps;
+        [Range(0f, 1f)] public float jumpHoldGraceTime;
 
         [Header("Gravity Multipliers")]
         [Range(1f, 5f)] public float fallMultiplier;
