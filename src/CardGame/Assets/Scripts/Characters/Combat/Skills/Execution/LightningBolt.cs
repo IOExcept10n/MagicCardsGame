@@ -30,8 +30,6 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
                     Amount = damage,
                     Type = DamageType.Physical,
                     Source = context.Source.gameObject,
-                    DeltaTime = 0f,
-                    IsTimeBased = false
                 });
                 // Instantiate lightning effect
                 var lightning = GameObject.Instantiate(lightningEffectPrefab);

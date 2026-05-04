@@ -7,7 +7,6 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Rat
     [CreateAssetMenu(menuName = "AI/Characters/Rat AI Params")]
     public class RatAIParams : AIParams
     {
-        public float IdleTime;
         public float PatrolTime;
 
         public float ShootRadius;

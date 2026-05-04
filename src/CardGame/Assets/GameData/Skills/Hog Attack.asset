@@ -29,7 +29,7 @@ MonoBehaviour:
     - rid: 5778884110536147020
       type: {class: BasicAttack, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution, asm: MIDIFrogs.CardGame.Characters}
       data:
-        attackRadius: 2
+        attackRadius: 3
         damageAmount: 20
         enemyLayer:
           serializedVersion: 2

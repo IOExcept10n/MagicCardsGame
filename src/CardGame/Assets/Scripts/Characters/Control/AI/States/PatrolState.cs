@@ -7,7 +7,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Control.AI.States
     {
         private Vector2 targetPoint;
 
-        public PatrolState(AIContext context, float patrolTime = float.PositiveInfinity) : base(context)
+        public PatrolState(AIContext context) : base(context)
         {
         }
 

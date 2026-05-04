@@ -45,5 +45,19 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat
 
         public void DealDamage(Character target, DamageContext context)
             => DealDamage(target.Lifecycle.Health, context);
+
+        public void DealDamage(IDestructible target, float damage, DamageType type = DamageType.Physical)
+            => DealDamage(target, new()
+            {
+                Amount = damage,
+                Type = type,
+            });
+
+        public void DealDamage(Character target, float damage, DamageType type = DamageType.Physical)
+            => DealDamage(target.Lifecycle.Health, new()
+            {
+                Amount = damage,
+                Type = type,
+            });
     }
 }

@@ -3,10 +3,9 @@ using MIDIFrogs.CardGame.Assets.Scripts.Characters.Control.AI.States;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Rat.States
 {
-    internal class RatIdleState : TemporaryState<RatPatrolState>
+    internal class RatIdleState : IdleState
     {
-        public RatIdleState(AIContext context)
-            : base(context, context.GetParameters<RatAIParams>().IdleTime)
+        public RatIdleState(AIContext context) : base(context)
         {
         }
 

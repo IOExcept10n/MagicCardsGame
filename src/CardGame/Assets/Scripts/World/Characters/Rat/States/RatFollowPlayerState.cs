@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Rat.States
 {
-    public class RatFollowPlayerState : StoredState
+    public class RatFollowPlayerState : ChaseState
     {
         public RatFollowPlayerState(AIContext context) : base(context)
         {
@@ -12,6 +12,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Rat.States
 
         public override AIState CheckTransitions(float deltaTime)
         {
+            base.CheckTransitions(deltaTime);
             if (Context.Vision.PriorityTarget == null)
                 return SwitchState<RatIdleState>();
 
@@ -24,6 +25,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Rat.States
 
         public override AIDecision Decide(float deltaTime)
         {
+            base.Decide(deltaTime);
             return AIDecision.Move(Vector2.right * Context.DirectionTowardsTarget().x);
         }
     }

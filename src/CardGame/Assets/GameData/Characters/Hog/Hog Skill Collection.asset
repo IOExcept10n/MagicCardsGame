@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Hog Skill Collection
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Configuration.SkillsCollection
   availableSkills:
-  - {fileID: 11400000, guid: fe0a5b74493f707498fe87c80121bd75, type: 2}
+  - {fileID: 11400000, guid: 50db9a7216f58354889fad6cce66c753, type: 2}
   - {fileID: 11400000, guid: 40cec1a9de43c04439f2111177dfe1c1, type: 2}

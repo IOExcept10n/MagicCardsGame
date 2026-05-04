@@ -14,6 +14,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects
 
         public IEffectInstance ApplyEffect(EffectDefinition definition, EffectContext context)
         {
+            context.Target = Character;
             if (!CanApply(definition, context))
                 return null;
 

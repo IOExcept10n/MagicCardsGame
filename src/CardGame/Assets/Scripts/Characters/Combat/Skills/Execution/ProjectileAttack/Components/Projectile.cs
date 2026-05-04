@@ -52,8 +52,6 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
                         Amount = Mathf.RoundToInt(Damage),
                         Type = DamageType.Physical,
                         Source = Source.gameObject,
-                        DeltaTime = 0f,
-                        IsTimeBased = false
                     });
                     
                     Destroy(gameObject);

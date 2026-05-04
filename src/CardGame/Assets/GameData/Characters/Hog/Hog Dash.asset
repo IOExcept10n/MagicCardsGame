@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55e9bd91f23502943b342d54bc245566, type: 3}
   m_Name: Hog Dash
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Parameters.DashParameters
-  speed: 10
+  speed: 30
   duration: 0.5
   cooldown: 2
-  disableGravity: 0
+  disableGravity: 1

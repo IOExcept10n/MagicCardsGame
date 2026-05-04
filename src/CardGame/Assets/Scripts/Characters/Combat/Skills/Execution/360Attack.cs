@@ -1,5 +1,6 @@
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Damage;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.Execution;
+using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -16,12 +17,51 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
         public float attackDuration = 0.5f;
 
 
+        private TickTimer timer;
         private Character source;
 
         public override void Run(SkillContext context)
         {
             source = context.Source;
-            source.ControlLock.Add(Control.ControlRestrictions.Skills); //test this later
+            source.ControlLock.Add(Control.ControlRestrictions.Skills);
+            timer = new(1);
+            timer.OnElapsed += Hit;
+        }
+
+        private void Hit()
+        {
+            Vector2 origin = source.transform.position;
+
+            var hits = Physics2D.OverlapBoxAll(origin, new Vector2(horrizontalAttackRange * 2, verticalAttackRange * 2), 0f, enemyLayer);
+
+            HashSet<IDestructible> uniqueHits = new();
+
+            foreach (Collider2D enemy in hits)
+            {
+                if (enemy.TryGetComponent<IDestructible>(out var damageable))
+                {
+                    uniqueHits.Add(damageable);
+                }
+            }
+
+            if (uniqueHits.Count > 0)
+            {
+                Debug.Log($"360 attack hit {uniqueHits.Count} unique targets.");
+            }
+
+            var damageContext = new DamageContext
+            {
+                Type = DamageType.Physical,
+                Source = source.gameObject,
+                Amount = damagePerSecond,
+            };
+
+            foreach (IDestructible enemy in uniqueHits)
+            {
+                source.Combat.DealDamage(enemy, damageContext);
+            }
+
+            DebugDraw.DrawDebugBoxRuntime(origin, new Vector2(horrizontalAttackRange * 2f, verticalAttackRange * 2f));
         }
 
         public override void Tick(float deltaTime)
@@ -36,50 +76,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
             }
             else
             {
-                Vector2 origin = source.transform.position;
-
-                // Check for enemies in range
-                var hits = Physics2D.OverlapBoxAll(origin, new Vector2(horrizontalAttackRange * 2, verticalAttackRange * 2), 0f, enemyLayer);
-
-                HashSet<IDestructible> uniqueHits = new HashSet<IDestructible>();
-
-                foreach (Collider2D enemy in hits)
-                {
-                    if (enemy.TryGetComponent<IDestructible>(out var damageable))
-                    {
-                        uniqueHits.Add(damageable);
-                    }
-                }
-
-                if (uniqueHits.Count > 0)
-                {
-                    Debug.Log($"360 attack hit {uniqueHits.Count} unique targets.");
-                }
-
-
-
-
-                var damageContext = new DamageContext
-                {
-                    Type = DamageType.Physical,
-                    Source = source.gameObject,
-                    Amount = damagePerSecond * deltaTime, 
-                    DeltaTime = deltaTime,
-                    IsTimeBased = true
-                };
-
-                foreach (IDestructible enemy in uniqueHits)
-                {
-                    source.Combat.DealDamage(enemy, damageContext);
-                }
-
-
-                DebugDraw.DrawDebugBoxRuntime(origin, new Vector2(horrizontalAttackRange * 2f, verticalAttackRange * 2f));
+                timer.Tick(deltaTime);
             }
         }
-
-
-        
     }
-
 }

@@ -40,15 +40,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.Execution
 
         public void Modify(ref DamageContext context)
         {
-            if (context.IsTimeBased)
-            {
-                context.Amount += effect.damageIncreaseAmount * context.DeltaTime;
-            }
-            else
-            {
-                context.Amount += effect.damageIncreaseAmount;
-            }
+            context.Amount += effect.damageIncreaseAmount;
         }
     }
-
 }
