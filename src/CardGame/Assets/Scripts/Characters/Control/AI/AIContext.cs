@@ -7,7 +7,13 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Control.AI
 {
     public class AIContext
     {
-        public AIContext(Character character, CharacterContext characterContext, AIPerception perception, AIVisionParams visionParams, AIParams aiParams)
+        public AIContext(
+            Character character,
+            CharacterContext characterContext,
+            AIPerception perception,
+            AIVisionParams visionParams,
+            AIParams aiParams,
+            AIZones zones)
         {
             Character = character;
             CharacterContext = characterContext;
@@ -15,8 +21,11 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Control.AI
             Perception = perception;
             VisionParams = visionParams;
             Parameters = aiParams;
+            Zones = zones;
         }
 
+        public AIZones Zones { get; }
+        
         public Character Character { get; }
 
         public CharacterContext CharacterContext { get; }

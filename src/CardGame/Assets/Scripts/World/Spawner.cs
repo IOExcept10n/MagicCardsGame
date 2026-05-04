@@ -11,6 +11,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World
         [SerializeField] private float spawnRadius;
         [SerializeField] private int spawnCount = 1;
         [SerializeField] private float spawnDelay;
+        [SerializeField] private Collider2D patrolZone;
+        [SerializeField] private Collider2D chaseZone;
 
         private TickTimer tickTimer;
         private int count = 0;
@@ -23,7 +25,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World
 
         private void SummonCharacter()
         {
-            CharacterFactory.SummonEnemy(summonConfig, (Vector2)transform.position + Random.insideUnitCircle * spawnRadius);
+            CharacterFactory.SummonEnemy(summonConfig, (Vector2)transform.position + Random.insideUnitCircle * spawnRadius, new(patrolZone, chaseZone));
             if (++count >= spawnCount)
                 tickTimer.Stop();
         }

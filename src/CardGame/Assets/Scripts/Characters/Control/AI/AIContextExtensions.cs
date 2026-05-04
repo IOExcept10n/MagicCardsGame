@@ -27,5 +27,25 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Control.AI
 
             return Vector2.Distance(targetPos, pos);
         }
+
+        public static bool IsInPatrolZone(this AIContext context)
+        {
+            return context.Zones.PatrolZone.OverlapPoint(context.Character.Transform.position);
+        }
+
+        public static bool IsInChaseZone(this AIContext context)
+        {
+            return context.Zones.ChaseZone.OverlapPoint(context.Character.Transform.position);
+        }
+
+        public static Vector2 DirectionToPatrolCenter(this AIContext context)
+        {
+            return (context.Zones.PatrolCenter - (Vector2)context.Character.Transform.position).normalized;
+        }
+
+        public static float DistanceToPatrolCenter(this AIContext context)
+        {
+            return Vector2.Distance(context.Character.Transform.position, context.Zones.PatrolCenter);
+        }
     }
 }
