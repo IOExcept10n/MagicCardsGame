@@ -1,4 +1,5 @@
 ﻿using MIDIFrogs.CardGame.Assets.Scripts.Characters;
+using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using MIDIFrogs.CardGame.Assets.Scripts.Narrative;
 using MIDIFrogs.CardGame.Assets.Scripts.World.Storage.Models;
 using MIDIFrogs.DialogSystem.Unity.Data;
@@ -9,6 +10,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Interactive.Object
     public class LastDialog : InteractiveObject
     {
         [SerializeField] private DialogAsset lastDialog;
+        [SerializeField] private SceneReference endgameScene;
 
         [SerializeField] private DialogueAdapter dialogAdapter;
 
@@ -22,7 +24,10 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Interactive.Object
             });
 
             if (result.IsSuccessful)
+            {
                 interacted = true;
+                SceneNavigator.LoadScene(endgameScene);
+            }
         }
 
         public override ObjectState CaptureState() => new() { isOpened = interacted };

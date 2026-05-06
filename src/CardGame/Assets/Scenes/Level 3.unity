@@ -123681,6 +123681,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 641840160993656157, guid: 64fc57aa8c2817c4b8c07b8ab27f4fb6, type: 3}
+      propertyPath: dialogAdapter
+      value: 
+      objectReference: {fileID: 740355828}
     - target: {fileID: 1077938546002532711, guid: 64fc57aa8c2817c4b8c07b8ab27f4fb6, type: 3}
       propertyPath: m_Name
       value: Hope
@@ -123725,10 +123729,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2181663885889884493, guid: 64fc57aa8c2817c4b8c07b8ab27f4fb6, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: -9050641499916421021, guid: 1754f65365723eb4ea6203fe53b1ef83, type: 3}
     - target: {fileID: 8299055283961500067, guid: 64fc57aa8c2817c4b8c07b8ab27f4fb6, type: 3}
       propertyPath: firstTimeDialog
       value: 

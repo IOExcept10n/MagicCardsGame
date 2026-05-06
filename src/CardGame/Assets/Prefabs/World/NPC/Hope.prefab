@@ -63,14 +63,39 @@ PrefabInstance:
     - target: {fileID: 5336555084508923914, guid: 0501a8d4c47ef2c41a155ecbab882371, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 4723107735738678597, guid: 9fb612d15f1bd3347a2072b528405052, type: 3}
+      objectReference: {fileID: -9050641499916421021, guid: 1754f65365723eb4ea6203fe53b1ef83, type: 3}
     - target: {fileID: 6538109866741383200, guid: 0501a8d4c47ef2c41a155ecbab882371, type: 3}
       propertyPath: m_Name
       value: Hope
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 4476402242076384428, guid: 0501a8d4c47ef2c41a155ecbab882371, type: 3}
+    - {fileID: 2838879522763098340, guid: 0501a8d4c47ef2c41a155ecbab882371, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6538109866741383200, guid: 0501a8d4c47ef2c41a155ecbab882371, type: 3}
+      insertIndex: 3
+      addedObject: {fileID: 641840160993656157}
   m_SourcePrefab: {fileID: 100100000, guid: 0501a8d4c47ef2c41a155ecbab882371, type: 3}
+--- !u!1 &1077938546002532711 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6538109866741383200, guid: 0501a8d4c47ef2c41a155ecbab882371, type: 3}
+  m_PrefabInstance: {fileID: 6073547398023895367}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &641840160993656157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1077938546002532711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef0646e40f227d144b33a55d24e323bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.World::MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Interactive.Objects.LastDialog
+  id: 322ce53b-6dae-487f-bd29-29451ccc5756
+  lastDialog: {fileID: 11400000, guid: 024ec03f797e32f429985fa6194e3228, type: 2}
+  endgameScene: {fileID: 11400000, guid: 62c185001f7cda64aa28cbfa1c474502, type: 2}
+  dialogAdapter: {fileID: 0}
