@@ -13,19 +13,18 @@ MonoBehaviour:
   m_Name: New Game Asset
   m_EditorClassIdentifier: MIDIFrogs.CardGame.World::MIDIFrogs.CardGame.Assets.Scripts.World.NewGameAsset
   initialDeck:
-  - {fileID: 11400000, guid: d25e1745afd3a424a8b75ef77c53cda2, type: 2}
-  - {fileID: 11400000, guid: d25e1745afd3a424a8b75ef77c53cda2, type: 2}
-  - {fileID: 11400000, guid: 2dbeb3c67602aa6408969387b6270d6e, type: 2}
-  - {fileID: 11400000, guid: 2dbeb3c67602aa6408969387b6270d6e, type: 2}
-  - {fileID: 11400000, guid: 2dbeb3c67602aa6408969387b6270d6e, type: 2}
-  - {fileID: 11400000, guid: 2dbeb3c67602aa6408969387b6270d6e, type: 2}
-  - {fileID: 11400000, guid: 2dbeb3c67602aa6408969387b6270d6e, type: 2}
-  - {fileID: 11400000, guid: 2dbeb3c67602aa6408969387b6270d6e, type: 2}
-  - {fileID: 11400000, guid: 2dbeb3c67602aa6408969387b6270d6e, type: 2}
-  - {fileID: 11400000, guid: 2dbeb3c67602aa6408969387b6270d6e, type: 2}
-  - {fileID: 11400000, guid: 2dbeb3c67602aa6408969387b6270d6e, type: 2}
-  - {fileID: 11400000, guid: 2dbeb3c67602aa6408969387b6270d6e, type: 2}
-  - {fileID: 11400000, guid: 2dbeb3c67602aa6408969387b6270d6e, type: 2}
+  - {fileID: 11400000, guid: e046e0a25483b254ea41c0ae0daea1b3, type: 2}
+  - {fileID: 11400000, guid: e046e0a25483b254ea41c0ae0daea1b3, type: 2}
+  - {fileID: 11400000, guid: e046e0a25483b254ea41c0ae0daea1b3, type: 2}
+  - {fileID: 11400000, guid: e046e0a25483b254ea41c0ae0daea1b3, type: 2}
+  - {fileID: 11400000, guid: e046e0a25483b254ea41c0ae0daea1b3, type: 2}
+  - {fileID: 11400000, guid: 2fb4a195a2fc81942801a5fde117519c, type: 2}
+  - {fileID: 11400000, guid: 2fb4a195a2fc81942801a5fde117519c, type: 2}
+  - {fileID: 11400000, guid: 2fb4a195a2fc81942801a5fde117519c, type: 2}
+  - {fileID: 11400000, guid: 2fb4a195a2fc81942801a5fde117519c, type: 2}
+  - {fileID: 11400000, guid: 2fb4a195a2fc81942801a5fde117519c, type: 2}
+  - {fileID: 11400000, guid: 2fb4a195a2fc81942801a5fde117519c, type: 2}
+  - {fileID: 11400000, guid: 2fb4a195a2fc81942801a5fde117519c, type: 2}
   initialScene: {fileID: 11400000, guid: 0a788cecdd891da43b6611f35345250f, type: 2}
   initialInventory:
     list: []
