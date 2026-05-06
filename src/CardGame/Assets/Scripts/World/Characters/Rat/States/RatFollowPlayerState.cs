@@ -12,21 +12,29 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Rat.States
 
         public override AIState CheckTransitions(float deltaTime)
         {
-            base.CheckTransitions(deltaTime);
+            var baseTransition = base.CheckTransitions(deltaTime);
+            if (baseTransition != null)
+                return baseTransition;
+
             if (Context.Vision.PriorityTarget == null)
                 return SwitchState<RatIdleState>();
 
             float distance = Context.DistanceToTarget();
             var param = Context.GetParameters<RatAIParams>();
+
             if (distance < param.FleeRadius)
                 return SwitchState<RatFleeState>();
-            return SwitchStateIf<RatAttackState>(distance < param.ShootRadius);
+
+            if (distance < param.ShootRadius)
+                return SwitchState<RatAttackState>();
+
+            return null;
         }
 
         public override AIDecision Decide(float deltaTime)
         {
-            base.Decide(deltaTime);
-            return AIDecision.Move(Vector2.right * Context.DirectionTowardsTarget().x);
+            var dir = Context.DirectionTowardsTarget();
+            return AIDecision.Move(Vector2.right * dir.x);
         }
     }
 }

@@ -4,7 +4,7 @@ using MIDIFrogs.CardGame.Assets.Scripts.Characters.Control.AI.States;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Rat.States
 {
-    public class RatAttackState : StoredState
+    public class RatAttackState : ZonedState
     {
         private readonly SkillDefinition skill;
 
@@ -20,9 +20,14 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Rat.States
 
             float distance = Context.DistanceToTarget();
             var param = Context.GetParameters<RatAIParams>();
+
             if (distance < param.FleeRadius)
                 return SwitchState<RatFleeState>();
-            return SwitchStateIf<RatFollowPlayerState>(distance > param.ShootRadius);
+
+            if (distance > param.ShootRadius)
+                return SwitchState<RatFollowPlayerState>();
+
+            return base.CheckTransitions(deltaTime);
         }
 
         public override AIDecision Decide(float deltaTime)

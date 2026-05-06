@@ -4,23 +4,32 @@ using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Rat.States
 {
-    internal class RatPatrolState : TemporaryState<RatIdleState>
+    internal class RatPatrolState : PatrolState
     {
-        private float direction;
+        bool pointReached = false;
 
         public RatPatrolState(AIContext context)
-            : base(context, context.GetParameters<RatAIParams>().PatrolTime)
+            : base(context)
         {
         }
 
         public override void Enter()
         {
             base.Enter();
-            direction = Context.CharacterContext.Rng.Range(-1, 1);
+            pointReached = false;
+            SetDelayedTransition<IdleState>(Context.GetParameters<RatAIParams>().PatrolTime);
+        }
+
+        protected override void PickNewPoint()
+        {
+            base.PickNewPoint();
+            targetPoint.y = Context.Character.Transform.position.y;
         }
 
         public override AIState CheckTransitions(float deltaTime)
         {
+            if (pointReached)
+                return SwitchState<RatIdleState>();
             if (Context.DistanceToTarget() < Context.GetParameters<RatAIParams>().FleeRadius)
                 return SwitchState<RatFleeState>();
             if (Context.Vision.PriorityTarget != null)
@@ -28,10 +37,19 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Rat.States
             return base.CheckTransitions(deltaTime);
         }
 
+        protected override void OnPointReached()
+        {
+            pointReached = true;
+        }
+
         public override AIDecision Decide(float deltaTime)
         {
             base.Decide(deltaTime);
-            return AIDecision.Move(Vector2.right * direction);
+
+            if (!Context.IsInPatrolZone())
+                return AIDecision.Move(Context.DirectionToPatrolCenter());
+
+            return AIDecision.Move(0.5f * (targetPoint.x - Context.Character.Transform.position.x) * Vector2.right);
         }
     }
 }

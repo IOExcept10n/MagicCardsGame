@@ -1,0 +1,969 @@
+classDiagram
+    direction TB
+
+    %% ══════════════════════════════════════════════════════════
+    %% CORE
+    %% ══════════════════════════════════════════════════════════
+
+    class ITargetable {
+        <<interface>>
+        +Transform Transform
+        +TargetLayers TargetLayers
+    }
+
+    class IModifier {
+        <<interface>>
+    }
+
+    class IUnitRegistry {
+        <<interface>>
+        +IReadOnlyList~ITargetable~ WorldTargetsRegistry
+        +IReadOnlyList~Character~ WorldCharacterRegistry
+        +IEnumerable~ITargetable~ GetTargetsInRadius(Vector3 position, float radius)
+    }
+
+    class CharacterContext {
+        +DeterministicRng Rng
+        +float CurrentTime
+        +float DeltaTime
+        +IUnitRegistry UnitRegistry
+        +IGameDatabase GameDatabase
+    }
+
+    class CharacterComponent {
+        <<abstract>>
+        #Character Character
+        #CharacterContext CharacterContext
+        +void Initialize(Character character)
+        #void BroadcastEvent~T~(T eventInfo)
+    }
+
+    class Character {
+        +CharacterContext CharacterContext
+        +CombatComponent Combat
+        +CharacterControlComponent Controller
+        +CharacterControlLock ControlLock
+        +EffectComponent Effects
+        +GameplayEventBus Events
+        +LifecycleComponent Lifecycle
+        +MovementComponent Movement
+        +SkillComponent Skills
+        +bool IsAlive
+        +TargetLayers TargetLayers
+        +T Get~T~()
+        +void Initialize(CharacterContext ctx)
+    }
+
+    Character ..|> ITargetable
+    Character *-- CharacterContext
+    Character *-- CombatComponent
+    Character *-- MovementComponent
+    Character *-- EffectComponent
+    Character *-- SkillComponent
+    Character *-- LifecycleComponent
+    Character *-- CharacterControlComponent
+    Character *-- CharacterControlLock
+    CharacterComponent --> Character
+    CharacterContext --> IUnitRegistry
+
+    %% ══════════════════════════════════════════════════════════
+    %% COMBAT (aggregator)
+    %% ══════════════════════════════════════════════════════════
+
+    class CombatComponent {
+        +HealthComponent Health
+        +ManaSystem Mana
+    }
+
+    CombatComponent --|> CharacterComponent
+    CombatComponent *-- HealthComponent
+    CombatComponent *-- ManaSystem
+
+    %% ══════════════════════════════════════════════════════════
+    %% HEALTH
+    %% ══════════════════════════════════════════════════════════
+
+    class IReadOnlyHealth {
+        <<interface>>
+        +float Current
+        +float Max
+        +float Normalized
+    }
+
+    class IHealable {
+        <<interface>>
+        +void Heal(float amount)
+    }
+
+    class IDestructible {
+        <<interface>>
+        +void ApplyDamage(DamageContext damage)
+    }
+
+    class IHealthLayer {
+        <<interface>>
+        +float Current
+        +float Max
+        +int Priority
+        +float AbsorbDamage(float amount, DamageContext ctx)
+        +float Heal(float amount)
+    }
+
+    class HealthParameters {
+        +float MaxHealth
+    }
+
+    class BaseHealthLayer {
+        +float Current
+        +float Max
+        +int Priority
+        +float AbsorbDamage(float amount, DamageContext ctx)
+        +float Heal(float amount)
+        +void ModifyMax(float delta)
+    }
+
+    class HealthComponent {
+        +float Current
+        +float Max
+        +float Normalized
+        +event OnDamage
+        +event OnZeroHealth
+        +event OnHeal
+        +void ApplyDamage(DamageContext damage)
+        +void Heal(float amount)
+        +void AddHealthLayer(IHealthLayer layer)
+        +bool RemoveHealthLayer(IHealthLayer layer)
+    }
+
+    class LifecycleComponent {
+        +bool IsAlive
+        +HealthComponent Health
+        +event OnDying
+        +event OnDeath
+        +void Revive()
+    }
+
+    IHealthLayer ..|> IModifier
+    BaseHealthLayer ..|> IHealthLayer
+    HealthComponent --|> CharacterComponent
+    HealthComponent ..|> IReadOnlyHealth
+    HealthComponent ..|> IDestructible
+    HealthComponent ..|> IHealable
+    HealthComponent *-- HealthParameters
+    HealthComponent *-- "0..*" IHealthLayer
+    LifecycleComponent --|> CharacterComponent
+    LifecycleComponent *-- HealthComponent
+
+    %% ══════════════════════════════════════════════════════════
+    %% MANA
+    %% ══════════════════════════════════════════════════════════
+
+    class ManaParameters {
+        +int MaxMana
+    }
+
+    class ManaSystem {
+        +int Current
+        +int Max
+        +bool TrySpend(int amount)
+        +void Restore(int amount)
+        +void AddMax(int delta)
+        +void Set(int value)
+    }
+
+    ManaSystem --|> CharacterComponent
+    ManaSystem *-- ManaParameters
+
+    %% ══════════════════════════════════════════════════════════
+    %% DAMAGE
+    %% ══════════════════════════════════════════════════════════
+
+    class DamageContext {
+        <<struct>>
+        +float Amount
+        +GameObject Source
+        +bool IsCritical
+    }
+
+    class IDamageModifier {
+        <<interface>>
+        +void Modify(ref DamageContext context)
+    }
+
+    IDamageModifier ..|> IModifier
+
+    %% ══════════════════════════════════════════════════════════
+    %% SKILLS
+    %% ══════════════════════════════════════════════════════════
+
+    class ISkillProcess {
+        <<interface>>
+        +bool IsFinished
+        +void Tick(float deltaTime)
+        +void Interrupt()
+    }
+
+    class ISkillFactory {
+        <<interface>>
+        +bool CanExecute(SkillContext context)
+        +ISkillProcess Execute(SkillContext context)
+    }
+
+    class ICheckOnlySkillController {
+        <<interface>>
+        +bool CanUseSkill(SkillDefinition definition, SkillContext context)
+    }
+
+    class ISkillController {
+        <<interface>>
+        +ISkillProcess UseSkill(SkillDefinition definition, SkillContext context)
+    }
+
+    class ISkillStorage {
+        <<interface>>
+        +SkillDefinition GetSkillById(string skillId)
+        +void AddSkill(SkillDefinition definition)
+        +bool RemoveSkill(SkillDefinition definition)
+    }
+
+    class ISkillRuntime {
+        <<interface>>
+        +void InterruptAll()
+        +void Pause()
+        +void Resume()
+    }
+
+    class SkillContext {
+        <<struct>>
+        +Character Source
+        +Vector2 WorldPoint
+        +Vector2 Direction
+        +GameObject Target
+    }
+
+    class SkillDefinition {
+        +string Id
+        +string Name
+    }
+
+    class SkillDatabaseAsset {
+        +IDefinitionDatabase~SkillDefinition~ Create()
+    }
+
+    class SkillBase {
+        <<abstract>>
+        +ISkillFactory CreateFactory()*
+    }
+
+    class SkillBase~TSelf~ {
+        <<abstract>>
+        +bool IsFinished
+        +ISkillFactory CreateFactory()
+        +void Interrupt()
+        +void Run(SkillContext context)*
+        +void Tick(float deltaTime)*
+        #bool CanExecute(SkillContext context)
+        #TSelf Clone()
+    }
+
+    class InstantSkillBase~TSelf~ {
+        <<abstract>>
+        +void Run(SkillContext context)
+        +void Tick(float deltaTime)
+        #void Perform(SkillContext context)*
+    }
+
+    class SkillSlot {
+        +bool IsAvailable
+        +bool CanUse(SkillContext context)
+        +ISkillProcess Use(SkillContext context)
+        +void Tick(float deltaTime)
+    }
+
+    class SkillComponent {
+        +SkillDefinition GetSkillById(string skillId)
+        +void AddSkill(SkillDefinition definition)
+        +bool RemoveSkill(SkillDefinition definition)
+        +bool CanUseSkill(SkillDefinition definition, SkillContext context)
+        +ISkillProcess UseSkill(SkillDefinition definition, SkillContext context)
+        +void Pause()
+        +void Resume()
+        +void InterruptAll()
+    }
+
+    %% Concrete skill executors (Characters/Combat/Skills/Execution/)
+    class Dash {
+        #bool CanExecute(SkillContext context)
+        #void Perform(SkillContext context)
+    }
+
+    class Teleport {
+        #bool CanExecute(SkillContext context)
+        #void Perform(SkillContext context)
+    }
+
+    ISkillController ..|> ICheckOnlySkillController
+    SkillBase~TSelf~ --|> SkillBase
+    SkillBase~TSelf~ ..|> ISkillProcess
+    InstantSkillBase~TSelf~ --|> SkillBase~TSelf~
+    Dash --|> InstantSkillBase~TSelf~
+    Teleport --|> InstantSkillBase~TSelf~
+    SkillComponent --|> CharacterComponent
+    SkillComponent ..|> ISkillStorage
+    SkillComponent ..|> ISkillController
+    SkillComponent ..|> ISkillRuntime
+    SkillComponent *-- "0..*" SkillSlot
+    SkillSlot --> SkillDefinition
+    SkillSlot --> ISkillFactory
+    SkillDatabaseAsset --> SkillDefinition
+
+    %% ══════════════════════════════════════════════════════════
+    %% EFFECTS
+    %% ══════════════════════════════════════════════════════════
+
+    class IReadOnlyEffectInstance {
+        <<interface>>
+        +EffectDefinition Definition
+        +bool IsFinished
+        +int Level
+    }
+
+    class IEffectInstance {
+        <<interface>>
+        +void Initialize(EffectDefinition definition, EffectContext ctx)
+        +void OnApply()
+        +void OnRemove()
+        +void Interrupt()
+        +void Refresh(EffectContext ctx)
+        +void Tick(float deltaTime)
+    }
+
+    class EffectContext {
+        <<struct>>
+        +Character Source
+        +Character Target
+        +int Level
+    }
+
+    class EffectDefinition {
+        +string Id
+        +string Name
+    }
+
+    class EffectDatabaseAsset {
+        +IDefinitionDatabase~EffectDefinition~ Create()
+    }
+
+    class EffectPrototype {
+        <<abstract>>
+        +IEffectInstance CreateEffect()*
+    }
+
+    class EffectPrototype~TEffect~ {
+        <<abstract>>
+        +IEffectInstance CreateEffect()
+    }
+
+    class EffectBase~T~ {
+        <<abstract>>
+        +EffectDefinition Definition
+        +bool IsFinished
+        +int Level
+        #Character Target
+        #Character Source
+        #float RemainingDuration
+        +void Initialize(EffectDefinition definition, EffectContext ctx)
+        +void Tick(float deltaTime)
+        +void Interrupt()
+        +void OnApply()
+        +void OnRemove()
+        +void Refresh(EffectContext ctx)
+    }
+
+    class InstantEffectBase~T~ {
+        <<abstract>>
+        +void Initialize(EffectDefinition definition, EffectContext ctx)
+        +void Refresh(EffectContext ctx)
+        +void Tick(float deltaTime)
+        #void Execute(EffectContext ctx)*
+    }
+
+    class EffectComponent {
+        +void AddEffect(IEffectInstance effect, EffectContext ctx)
+        +bool RemoveEffect(string effectId)
+    }
+
+    IEffectInstance ..|> IReadOnlyEffectInstance
+    EffectPrototype~TEffect~ --|> EffectPrototype
+    EffectBase~T~ --|> EffectPrototype~T~
+    EffectBase~T~ ..|> IEffectInstance
+    InstantEffectBase~T~ --|> EffectBase~T~
+    EffectComponent --|> CharacterComponent
+    EffectComponent *-- "0..*" IEffectInstance
+    EffectDatabaseAsset --> EffectDefinition
+
+    %% ══════════════════════════════════════════════════════════
+    %% MOVEMENT
+    %% ══════════════════════════════════════════════════════════
+
+    class IMovementStats {
+        <<interface>>
+    }
+
+    class IMovementParameters~T~ {
+        <<interface>>
+        +T Stats
+    }
+
+    class IMovementCapability~T~ {
+        <<interface>>
+        +IMovementParameters~T~ Parameters
+    }
+
+    class IMovement {
+        <<interface>>
+        +MovementParameters SpeedParameters
+        +void Move(Vector2 direction)
+    }
+
+    class IJump {
+        <<interface>>
+        +JumpParameters JumpParameters
+        +bool CanJump
+        +void RequestJump()
+        +void RestoreJump()
+    }
+
+    class IDash {
+        <<interface>>
+        +DashParameters DashParameters
+        +bool CanDash
+        +void Dash(Vector2 direction)
+    }
+
+    class ITeleport {
+        <<interface>>
+        +bool CanTeleport(Vector2 worldPosition)
+        +void Teleport(Vector2 worldPosition)
+    }
+
+    class IMovementModifier {
+        <<interface>>
+    }
+
+    class IMovementModifier~T~ {
+        <<interface>>
+        +void Apply(ref T parameters)
+    }
+
+    class IMovementModifierResolver {
+        <<interface>>
+        +bool SupportsModifiers~T~()
+        +ModifierStack~T~ GetModifierStack~T~()
+    }
+
+    class ParametersBase {
+        <<abstract>>
+    }
+
+    class MovementParameters {
+        +float MaxSpeed
+        +float Acceleration
+        +float Deceleration
+        +MovementStats Stats
+    }
+
+    class DashParameters {
+        +float Speed
+        +float Duration
+        +float Cooldown
+        +bool DisableGravity
+        +DashStats Stats
+    }
+
+    class JumpParameters {
+        +float JumpForce
+        +int MaxJumps
+        +JumpStats Stats
+    }
+
+    class MovementComponent {
+        <<abstract>>
+        +bool IsMoving
+        +int HorizontalDirection
+        +void Move(Vector2 direction)*
+    }
+
+    class GroundMovement2D {
+        +bool IsMoving
+        +int HorizontalDirection
+        +void Move(Vector2 direction)
+    }
+
+    class FlyingMovement2D {
+        +bool IsMoving
+        +int HorizontalDirection
+        +void Move(Vector2 direction)
+    }
+
+    class Stationary2D {
+        +bool IsMoving
+        +int HorizontalDirection
+        +void Move(Vector2 direction)
+    }
+
+    class GroundChecker2D {
+        +bool IsGrounded
+    }
+
+    class CharacterAnimationController {
+    }
+
+    IMovement ..|> IMovementCapability~T~
+    IJump ..|> IMovementCapability~T~
+    IDash ..|> IMovementCapability~T~
+    ITeleport ..|> IMovementCapability~T~
+    IMovementModifier ..|> IModifier
+    MovementParameters --|> ParametersBase
+    MovementParameters ..|> IMovementParameters~T~
+    DashParameters --|> ParametersBase
+    DashParameters ..|> IMovementParameters~T~
+    JumpParameters --|> ParametersBase
+    JumpParameters ..|> IMovementParameters~T~
+    MovementComponent --|> CharacterComponent
+    GroundMovement2D --|> MovementComponent
+    FlyingMovement2D --|> MovementComponent
+    Stationary2D --|> MovementComponent
+
+    %% ══════════════════════════════════════════════════════════
+    %% CONTROL
+    %% ══════════════════════════════════════════════════════════
+
+    class MovementIntent {
+        <<struct>>
+        +Vector2 MoveDirection
+    }
+
+    class SkillRequest {
+        <<struct>>
+        +SkillDefinition Skill
+        +SkillContext Context
+    }
+
+    class ICharacterControlSource {
+        <<interface>>
+        +MovementIntent CurrentMovementIntent
+        +void Tick(float deltaTime)
+        +bool TryConsumeSkillRequest(out SkillRequest request)
+    }
+
+    class ISkillInputReceiver {
+        <<interface>>
+        +void RequestSkill(SkillDefinition skill, SkillContext context)
+    }
+
+    class CharacterControlLock {
+        +bool IsMovementAllowed
+        +bool IsSkillAllowed
+        +void Add(ControlRestrictions flags)
+        +void Remove(ControlRestrictions flags)
+        +void LockAll()
+        +void Clear()
+    }
+
+    class CharacterControlComponent {
+        +void SetControlSource(ICharacterControlSource source)
+        +ISkillInputReceiver GetSkillInputReceiver()
+    }
+
+    CharacterControlComponent --|> CharacterComponent
+    CharacterControlComponent *-- ICharacterControlSource
+
+    %% ══════════════════════════════════════════════════════════
+    %% AI
+    %% ══════════════════════════════════════════════════════════
+
+    class AIVisionParams {
+        +float VisionRadius
+        +float TargetMemoryTime
+        +float VisionAngle
+        +TargetLayers VisibleLayers
+    }
+
+    class AIParams {
+    }
+
+    class AIContext {
+        +Character Owner
+        +AIVisionParams VisionParams
+        +AIParams Params
+    }
+
+    class AIDecision {
+        <<struct>>
+        +MovementIntent Movement
+        +SkillRequest? Skill
+        +AIDecision Idle$
+        +AIDecision Move(Vector2 direction)$
+        +AIDecision UseSkill(SkillDefinition skill, SkillContext context)$
+    }
+
+    class AIPerception {
+        +void Update(AIContext context, float deltaTime)
+        #bool IsInVision(AIContext context, ITargetable target)
+        #bool IsLineOfSightClear(AIContext context, ITargetable target)
+    }
+
+    class AIState {
+        <<abstract>>
+        #AIContext Context
+        +void Enter()
+        +void Exit()
+        +AIState CheckTransitions(float deltaTime)
+        +AIDecision Decide(float deltaTime)*
+    }
+
+    class StoredState {
+        <<abstract>>
+    }
+
+    class TemporaryState~TNext~ {
+        <<abstract>>
+        +void Enter()
+        +AIState CheckTransitions(float deltaTime)
+        +AIDecision Decide(float deltaTime)
+    }
+
+    class ZonedState {
+        <<abstract>>
+    }
+
+    class StateContainer {
+    }
+
+    class StateContainerBuilder {
+        +StateContainerBuilder SetContext(AIContext context)
+        +StateContainerBuilder AddState~TState~()
+        +StateContainerBuilder AddState(StoredState state)
+        +StateContainer Build()
+    }
+
+    class AIStateMachine {
+        +void SetState(AIState state)
+        +AIDecision Decide(float deltaTime)
+    }
+
+    class AIController {
+    }
+
+    class AIControlSource {
+        +MovementIntent CurrentMovementIntent
+        +void Tick(float deltaTime)
+        +bool TryConsumeSkillRequest(out SkillRequest request)
+    }
+
+    class IZoneProvider {
+        <<interface>>
+    }
+
+    class AIConfiguration {
+        +IReadOnlyList~Type~ StateTypes
+        +AIPerception Perception
+        +AIVisionParams VisionParams
+        +AIParams Params
+    }
+
+    StoredState --|> AIState
+    TemporaryState~TNext~ --|> StoredState
+    ZonedState --|> StoredState
+    StateContainer *-- "0..*" StoredState
+    StateContainerBuilder --> StateContainer
+    AIStateMachine *-- AIState
+    AIController *-- AIStateMachine
+    AIController *-- AIPerception
+    AIState --> AIContext
+    AIContext --> AIVisionParams
+    AIContext --> AIParams
+    AIContext --> Character
+    AIControlSource ..|> ICharacterControlSource
+    AIControlSource *-- AIController
+    AIConfiguration *-- AIVisionParams
+    AIConfiguration *-- AIPerception
+
+    %% ══════════════════════════════════════════════════════════
+    %% CONFIGURATION
+    %% ══════════════════════════════════════════════════════════
+
+    class SkillsCollection {
+        +IReadOnlyList~SkillDefinition~ AvailableSkills
+    }
+
+    class SummonConfiguration {
+        +AIConfiguration AIConfiguration
+        +SkillsCollection SkillsCollection
+        +Character Prefab
+    }
+
+    SummonConfiguration *-- AIConfiguration
+    SummonConfiguration *-- SkillsCollection
+    SummonConfiguration --> Character
+    SkillsCollection --> SkillDefinition
+
+    %% ══════════════════════════════════════════════════════════
+    %% GAMEPLAY EVENTS
+    %% ══════════════════════════════════════════════════════════
+
+    class IGameplayEvent {
+        <<interface>>
+        +GameObject Source
+        +GameplayEventType Type
+    }
+
+    class DamageTakenEvent {
+        <<struct>>
+        +GameObject Source
+        +GameObject Attacker
+        +int Amount
+        +bool IsCritical
+    }
+
+    class HealedEvent {
+        <<struct>>
+        +GameObject Source
+        +GameObject Healer
+        +int Amount
+    }
+
+    class DeathEvent {
+        <<struct>>
+        +GameObject Source
+        +GameObject Killer
+    }
+
+    class DashStartedEvent {
+        <<struct>>
+        +GameObject Source
+        +Vector2 Direction
+    }
+
+    class JumpStartedEvent {
+        <<struct>>
+        +GameObject Source
+    }
+
+    class LandedEvent {
+        <<struct>>
+        +GameObject Source
+        +float ImpactVelocity
+    }
+
+    class SkillStartedEvent {
+        <<struct>>
+        +GameObject Source
+        +SkillDefinition Skill
+    }
+
+    class TeleportStartedEvent {
+        <<struct>>
+        +GameObject Source
+        +Vector2 From
+        +Vector2 To
+    }
+
+    class TeleportEndedEvent {
+        <<struct>>
+        +GameObject Source
+        +Vector2 Position
+    }
+
+    class EffectAppliedEvent {
+        <<struct>>
+        +GameObject Source
+        +string EffectId
+        +GameObject Applier
+    }
+
+    class EffectRemovedEvent {
+        <<struct>>
+        +GameObject Source
+        +string EffectId
+    }
+
+    class ManaSpentEvent {
+        <<struct>>
+        +GameObject Source
+        +int Amount
+    }
+
+    class ManaRestoredEvent {
+        <<struct>>
+        +GameObject Source
+        +int Amount
+    }
+
+    DamageTakenEvent ..|> IGameplayEvent
+    HealedEvent ..|> IGameplayEvent
+    DeathEvent ..|> IGameplayEvent
+    DashStartedEvent ..|> IGameplayEvent
+    JumpStartedEvent ..|> IGameplayEvent
+    LandedEvent ..|> IGameplayEvent
+    SkillStartedEvent ..|> IGameplayEvent
+    TeleportStartedEvent ..|> IGameplayEvent
+    TeleportEndedEvent ..|> IGameplayEvent
+    EffectAppliedEvent ..|> IGameplayEvent
+    EffectRemovedEvent ..|> IGameplayEvent
+    ManaSpentEvent ..|> IGameplayEvent
+    ManaRestoredEvent ..|> IGameplayEvent
+
+    %% ══════════════════════════════════════════════════════════
+    %% FEEDBACK — ACTIONS
+    %% ══════════════════════════════════════════════════════════
+
+    class FeedbackAction {
+        <<abstract>>
+        +float Duration
+        +int Priority
+        +bool Interrupt
+        +FeedbackActionType ActionType
+    }
+
+    class AnimationFeedbackAction {
+        +string Trigger
+        +float Duration
+    }
+
+    class CameraShakeFeedbackAction {
+        +CameraShake Shake
+        +float Duration
+    }
+
+    class SoundEffectFeedbackAction {
+        +AudioClip Clip
+        +float Duration
+    }
+
+    class VisualEffectFeedbackAction {
+        +GameObject ParticleSystemPrefab
+        +bool AttachToSource
+        +float Duration
+    }
+
+    class PostprocessingFeedbackAction {
+    }
+
+    AnimationFeedbackAction --|> FeedbackAction
+    CameraShakeFeedbackAction --|> FeedbackAction
+    SoundEffectFeedbackAction --|> FeedbackAction
+    VisualEffectFeedbackAction --|> FeedbackAction
+    PostprocessingFeedbackAction --|> FeedbackAction
+
+    %% ══════════════════════════════════════════════════════════
+    %% FEEDBACK — PLAYERS
+    %% ══════════════════════════════════════════════════════════
+
+    class IFeedbackPlayer~TAction~ {
+        <<interface>>
+        +void Play(TAction action)
+        +void Stop()
+    }
+
+    class FeedbackPlayer~TAction~ {
+        <<abstract>>
+        +void Play(TAction action)
+        +void Stop()
+        +void Tick(float deltaTime)
+        #void OnPlay(TAction action)*
+        #void OnStopAll()*
+    }
+
+    class AnimationPlayer {
+        #void OnPlay(AnimationFeedbackAction action)
+        #void OnStopAll()
+    }
+
+    class CameraShakePlayer {
+        #void OnPlay(CameraShakeFeedbackAction action)
+        #void OnStopAll()
+    }
+
+    class SoundEffectPlayer {
+        #void OnPlay(SoundEffectFeedbackAction action)
+        #void OnStopAll()
+    }
+
+    class VisualEffectPlayer {
+        #void OnPlay(VisualEffectFeedbackAction action)
+        #void OnStopAll()
+    }
+
+    class PostprocessingPlayer {
+        #void OnPlay(PostprocessingFeedbackAction action)
+        #void OnStopAll()
+    }
+
+    FeedbackPlayer~TAction~ ..|> IFeedbackPlayer~TAction~
+    AnimationPlayer --|> FeedbackPlayer~TAction~
+    CameraShakePlayer --|> FeedbackPlayer~TAction~
+    SoundEffectPlayer --|> FeedbackPlayer~TAction~
+    VisualEffectPlayer --|> FeedbackPlayer~TAction~
+    PostprocessingPlayer --|> FeedbackPlayer~TAction~
+
+    %% ══════════════════════════════════════════════════════════
+    %% FEEDBACK — PROFILES & CONTROLLER
+    %% ══════════════════════════════════════════════════════════
+
+    class FeedbackDefinition {
+        +IReadOnlyList~FeedbackAction~ Actions
+        +bool IsEmpty
+    }
+
+    class CombatFeedbackProfile {
+        +FeedbackDefinition HitFeedback
+        +FeedbackDefinition DeathFeedback
+        +FeedbackDefinition HealFeedback
+        +FeedbackDefinition CriticalHitFeedback
+        +FeedbackDefinition DamageAbsorbedFeedback
+    }
+
+    class MovementFeedbackProfile {
+        +FeedbackDefinition JumpFeedback
+        +FeedbackDefinition LandFeedback
+        +FeedbackDefinition DashFeedback
+        +FeedbackDefinition TeleportStartFeedback
+        +FeedbackDefinition TeleportEndFeedback
+    }
+
+    class SkillFeedbackProfile {
+        +IReadOnlyDictionary~SkillDefinition, FeedbackDefinition~ ActionOverrides
+    }
+
+    class EffectFeedbackProfile {
+    }
+
+    class FeedbackProfile {
+        +EffectFeedbackProfile Effects
+        +SkillFeedbackProfile Skills
+        +MovementFeedbackProfile Movement
+        +CombatFeedbackProfile Combat
+    }
+
+    class FeedbackController {
+        +void AddOverlayProfile(FeedbackProfile profile)
+        +bool PlayFeedback(FeedbackDefinition feedback)
+        +void PlayFeedbackAction(FeedbackAction action)
+        +bool RemoveOverlayProfile(FeedbackProfile profile)
+        +void Subscribe(GameplayEventBus eventBus)
+        +void Unsubscribe(GameplayEventBus eventBus)
+    }
+
+    FeedbackProfile *-- CombatFeedbackProfile
+    FeedbackProfile *-- MovementFeedbackProfile
+    FeedbackProfile *-- SkillFeedbackProfile
+    FeedbackProfile *-- EffectFeedbackProfile
+    FeedbackController --|> CharacterComponent
+    FeedbackController *-- FeedbackProfile
+    FeedbackController *-- AnimationPlayer
+    FeedbackController *-- CameraShakePlayer
+    FeedbackController *-- PostprocessingPlayer
+    FeedbackController *-- SoundEffectPlayer
+    FeedbackController *-- VisualEffectPlayer

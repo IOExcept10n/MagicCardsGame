@@ -13,11 +13,17 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
         private TargetingMode currentMode;
 
         [SerializeField] private GameObject worldCursorPrefab;
+        [SerializeField] private Material lineMaterial;
 
         /// <summary>
         /// Prefab used to display a cursor in the world for targeting.
         /// </summary>
         public GameObject WorldCursorPrefab => worldCursorPrefab;
+
+        /// <summary>
+        /// A material to draw line with.
+        /// </summary>
+        public Material LineMaterial => lineMaterial;
 
         /// <summary>
         /// Starts targeting for the specified card.
