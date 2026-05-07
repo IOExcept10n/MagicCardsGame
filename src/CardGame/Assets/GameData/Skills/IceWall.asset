@@ -30,6 +30,11 @@ MonoBehaviour:
       data:
         wallPrefab: {fileID: 4254864338707414023, guid: 334979a345c454346ac6ce2e7d79bc9b, type: 3}
         spawnDistance: 2
+        destroyInSeconds: 10
+        groundMask:
+          serializedVersion: 2
+          m_Bits: 1
+        rayLength: 0.1
     - rid: 8420479104392626248
       type: {class: SoundEffectFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
       data:
