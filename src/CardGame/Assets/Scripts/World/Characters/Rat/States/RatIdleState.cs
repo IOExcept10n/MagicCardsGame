@@ -11,11 +11,16 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Rat.States
 
         public override AIState CheckTransitions(float deltaTime)
         {
-            if (Context.DistanceToTarget() < Context.GetParameters<RatAIParams>().FleeRadius)
+            if (Context.Vision.PriorityTarget == null)
+                return base.CheckTransitions(deltaTime);
+
+            float distance = Context.DistanceToTarget();
+            var param = Context.GetParameters<RatAIParams>();
+
+            if (distance < param.FleeRadius)
                 return SwitchState<RatFleeState>();
-            if (Context.Vision.PriorityTarget != null)
-                return SwitchState<RatFollowPlayerState>();
-            return base.CheckTransitions(deltaTime);
+
+            return SwitchState<RatFollowPlayerState>();
         }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Damage;
 using UnityEngine;
 
@@ -24,28 +25,29 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
 
             bool anyHit = false;
 
+            var processed = new HashSet<Rigidbody2D>();
+
             foreach (var col in hits)
             {
-                if (col.attachedRigidbody == null)
+                var rb = col.attachedRigidbody;
+                if (rb == null)
                     continue;
 
-                Vector2 toTarget = ((Vector2)col.transform.position - origin).normalized;
+                if (!processed.Add(rb))
+                    continue;
+
+                Vector2 toTarget = (rb.position - origin).normalized;
                 float dot = Vector2.Dot(forward, toTarget);
 
                 if (dot < forwardDotThreshold)
                     continue;
 
-                if (col.attachedRigidbody.gameObject.TryGetComponent<IDestructible>(out var attackable))
+                if (rb.TryGetComponent<IDestructible>(out var attackable))
                 {
-                    context.Source.Combat.DealDamage(attackable, new DamageContext
-                    {
-                        Amount = damageAmount,
-                        Type = DamageType.Physical,
-                        Source = context.Source.gameObject,
-                    });
+                    context.Source.Combat.DealDamage(attackable, damageAmount);
 
                     anyHit = true;
-                    Debug.Log($"Hit {col.name} for {damageAmount} damage.");
+                    Debug.Log($"Hit {rb.name} for {damageAmount} damage.");
                 }
             }
 

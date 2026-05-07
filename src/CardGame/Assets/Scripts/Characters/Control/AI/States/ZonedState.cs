@@ -10,7 +10,6 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Control.AI.States
 
         public override AIState CheckTransitions(float deltaTime)
         {
-            // Вышел из зоны преследования — возвращаемся
             if (!Context.IsInChaseZone())
                 return SwitchState<ReturnState>();
 

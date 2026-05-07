@@ -1,11 +1,10 @@
-﻿using MIDIFrogs.CardGame.Assets.Scripts.Core;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Control.AI.States
 {
     public class PatrolState : ZonedState
     {
-        private Vector2 targetPoint;
+        protected Vector2 targetPoint;
 
         public PatrolState(AIContext context) : base(context)
         {
@@ -23,18 +22,24 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Control.AI.States
                 return AIDecision.Move(Context.DirectionToPatrolCenter());
 
             if (Vector2.Distance(Context.Character.Transform.position, targetPoint) < 0.5f)
-                PickNewPoint();
+            {
+                OnPointReached();
+            }
 
             return AIDecision.Move((targetPoint - (Vector2)Context.Character.Transform.position).normalized);
         }
 
-        private void PickNewPoint()
-        {
-            var bounds = Context.Zones.PatrolZone.bounds;
+        protected virtual void OnPointReached() => PickNewPoint();
 
-            targetPoint = new Vector2(
-                Random.Range(bounds.min.x, bounds.max.x),
-                Random.Range(bounds.min.y, bounds.max.y)
+        protected virtual void PickNewPoint()
+        {
+            var bounds = Context.Zones.PatrolZone;
+            var size = bounds.GetSize();
+
+            targetPoint = bounds.GetCenter() +
+                new Vector2(
+                Random.Range(-size.x, size.x),
+                Random.Range(-size.y, size.y)
             );
         }
 

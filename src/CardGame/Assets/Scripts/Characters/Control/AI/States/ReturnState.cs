@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Control.AI.States
+﻿namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Control.AI.States
 {
     public class ReturnState : StoredState
     {
@@ -17,12 +13,12 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Control.AI.States
             if (distance <= stopDistance)
                 return AIDecision.Idle;
 
-            return AIDecision.Move(Context.DirectionToPatrolCenter());
+            return AIDecision.Move(Context.DirectionToPatrolCenter() * new UnityEngine.Vector2(1, 6));
         }
 
         public override AIState CheckTransitions(float deltaTime)
         {
-            if (Context.IsInPatrolZone() && Context.DistanceToPatrolCenter() < 1f)
+            if (Context.IsInPatrolZone() && Context.DistanceToPatrolCenter() < Context.Zones.PatrolZone.GetRadius() / 3)
                 return SwitchState<PatrolState>();
 
             return null;

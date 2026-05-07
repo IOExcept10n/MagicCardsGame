@@ -30,12 +30,12 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Control.AI
 
         public static bool IsInPatrolZone(this AIContext context)
         {
-            return context.Zones.PatrolZone.OverlapPoint(context.Character.Transform.position);
+            return context.Zones?.PatrolZone != null && context.Zones.PatrolZone.IsInside(context.Character.Transform.position);
         }
 
         public static bool IsInChaseZone(this AIContext context)
         {
-            return context.Zones.ChaseZone.OverlapPoint(context.Character.Transform.position);
+            return context.Zones?.ChaseZone != null && context.Zones.ChaseZone.IsInside(context.Character.Transform.position);
         }
 
         public static Vector2 DirectionToPatrolCenter(this AIContext context)

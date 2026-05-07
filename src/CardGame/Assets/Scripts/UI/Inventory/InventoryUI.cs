@@ -56,25 +56,45 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory
             inventoryUIService = new(inventoryController, view);
         }
 
+
         public void CheckInputs()
         {
             if (interactionInputAdapter.InventoryPressed)
             {
+                Debug.Log("Input: InventoryPressed true");
                 if (inventoryUIService.IsOpen)
+                {
+                    Debug.Log("Inventory is open -> closing");
                     inventoryUIService.Close();
+                }
                 else if (SafeZoneService.IsInSafeZone)
+                {
+                    Debug.Log("Not open and in safe zone -> opening inventory");
                     inventoryUIService.Open();
+                }
+                else
+                {
+                    Debug.Log("Not open and NOT in safe zone -> no action");
+                }
             }
 
             if (interactionInputAdapter.PausePressed || interactionInputAdapter.BackPressed)
             {
+                Debug.Log($"Input: PausePressed={interactionInputAdapter.PausePressed}, BackPressed={interactionInputAdapter.BackPressed} -> closing inventory");
                 inventoryUIService.Close();
             }
 
             if (interactionInputAdapter.PrevTabPressed)
+            {
+                Debug.Log("Input: PrevTabPressed -> PrevTab()");
                 inventoryController.PrevTab();
+            }
+
             if (interactionInputAdapter.NextTabPressed)
+            {
+                Debug.Log("Input: NextTabPressed -> NextTab()");
                 inventoryController.NextTab();
+            }
         }
 
         public void RequestClose() => inventoryUIService.Close();
