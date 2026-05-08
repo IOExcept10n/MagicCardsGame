@@ -2,8 +2,11 @@
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Settings
 {
-    internal class PlayerPrefsStorage : ISettingsStorage
+    public class PlayerPrefsStorage : ISettingsStorage
     {
+        public bool HasKey(string key) => PlayerPrefs.HasKey(key);
+
+
         public T Load<T>(string key, T defaultValue)
         {
             if (!PlayerPrefs.HasKey(key))

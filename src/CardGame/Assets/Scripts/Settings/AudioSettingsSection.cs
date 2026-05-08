@@ -5,10 +5,10 @@
         public AudioSettingsSection(ISettingsStorage storage)
             : base(storage, "Audio")
         {
-            MasterVolume = MakeRangeSetting(nameof(MasterVolume), 1f);
-            MusicVolume = MakeRangeSetting(nameof(MusicVolume), 1f);
-            SfxVolume = MakeRangeSetting(nameof(SfxVolume), 1f);
-            Mute = MakeSetting(nameof(Mute), false);
+            MasterVolume = MakeRangeSetting(nameof(MasterVolume), DefaultSettings.MasterVolume);
+            MusicVolume = MakeRangeSetting(nameof(MusicVolume), DefaultSettings.MusicVolume);
+            SfxVolume = MakeRangeSetting(nameof(SfxVolume), DefaultSettings.SfxVolume);
+            Mute = MakeSetting(nameof(Mute), DefaultSettings.Mute);
         }
 
         public ISetting<float> MasterVolume { get; }
@@ -16,5 +16,13 @@
         public ISetting<float> SfxVolume { get; }
 
         public ISetting<bool> Mute { get; }
+
+        public override void ResetToDefaults()
+        {
+            MasterVolume.SetValue(DefaultSettings.MasterVolume);
+            MusicVolume.SetValue(DefaultSettings.MusicVolume);
+            SfxVolume.SetValue(DefaultSettings.SfxVolume);
+            Mute.SetValue(DefaultSettings.Mute);
+        }
     }
 }

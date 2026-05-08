@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
+using MIDIFrogs.CardGame.Assets.Scripts.Settings.Controls;
+using UnityEngine.InputSystem;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Settings
 {
@@ -10,21 +12,45 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Settings
 
         public AudioSettingsSection Audio { get; }
         public GraphicsSettingsSection Graphics { get; }
+        public ControlsSettingsSection Controls { get; }
 
-        public SettingsService() : this(new PlayerPrefsStorage())
+        public SettingsService() : this(new PlayerPrefsStorage(), null, null)
+        {
+        }
+
+        public SettingsService(InputActionAsset inputAsset)
+            : this(new PlayerPrefsStorage(), new PlayerPrefsBindingOverrideStorage(), inputAsset)
         {
         }
 
         public SettingsService(ISettingsStorage storage)
+            : this(storage, null, null)
         {
-            Audio = new(storage);
-            Graphics = new(storage);
+        }
 
-            sections = new()
+        public SettingsService(
+            ISettingsStorage storage,
+            IBindingOverrideStorage overrideStorage,
+            InputActionAsset inputAsset)
+        {
+            FirstLaunchInitializer.PopulateDefaultsIfNeeded(storage);
+
+            Audio = new AudioSettingsSection(storage);
+            Graphics = new GraphicsSettingsSection(storage);
+
+            sections = new List<SettingsSection> { Audio, Graphics };
+
+            if (inputAsset != null)
             {
-                Audio,
-                Graphics
-            };
+                Controls = new ControlsSettingsSection(storage, inputAsset, overrideStorage ?? new PlayerPrefsBindingOverrideStorage());
+                sections.Add(Controls);
+            }
+        }
+
+        public void ResetAll()
+        {
+            foreach (var section in sections)
+                section.ResetToDefaults();
         }
     }
 }

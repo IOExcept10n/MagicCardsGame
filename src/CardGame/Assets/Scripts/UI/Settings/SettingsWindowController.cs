@@ -1,5 +1,7 @@
 using System;
 using MIDIFrogs.CardGame.Assets.Scripts.Settings;
+using MIDIFrogs.CardGame.Assets.Scripts.Settings.Controls;
+using MIDIFrogs.CardGame.Assets.Scripts.UI.Settings.Views;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -15,6 +17,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Settings
         [SerializeField] private SettingViewFactory factory;
         [SerializeField] private Button tabButtonPrefab;
         [SerializeField] private SettingsSectionView sectionViewPrefab;
+        [SerializeField] private SettingsControlsSectionView controlsSectionPrefab;
 
         [SerializeField] private InputActionReference backAction;
 
@@ -78,6 +81,13 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Settings
         private void ShowSection(SettingsSection section)
         {
             ClearContent();
+
+            if (section is ControlsSettingsSection controls && controlsSectionPrefab != null)
+            {
+                var controlsView = Instantiate(controlsSectionPrefab, contentRoot);
+                controlsView.Build(controls);
+                return;
+            }
 
             var view = Instantiate(sectionViewPrefab, contentRoot);
             view.Build(section, factory);
