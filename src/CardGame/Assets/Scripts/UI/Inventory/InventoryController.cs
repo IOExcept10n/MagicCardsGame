@@ -50,13 +50,16 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory
             selection.Clear();
             currentTab = tab;
             view.ShowTab(tab);
+            RefreshTab(tab);
         }
 
         public void OnOpen()
         {
             selection.Clear();
             view.Open();
+            currentTab = InventoryTab.Cards;
             view.ShowTab(InventoryTab.Cards);
+            RefreshTab(InventoryTab.Cards);
         }
 
         public bool CanClose() => deck.IsValid();
@@ -71,12 +74,28 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory
         {
             currentTab = (InventoryTab)(((int)currentTab + 1) % 3);
             view.ShowTab(currentTab);
+            RefreshTab(currentTab);
         }
 
         public void PrevTab()
         {
             currentTab = (InventoryTab)(((int)currentTab + 2) % 3);
             view.ShowTab(currentTab);
+            RefreshTab(currentTab);
+        }
+
+        private void RefreshTab(InventoryTab tab)
+        {
+            switch (tab)
+            {
+                case InventoryTab.Cards:
+                case InventoryTab.Deck:
+                    cardGrid.Refresh();
+                    break;
+                case InventoryTab.Items:
+                    items.Refresh();
+                    break;
+            }
         }
     }
 }
