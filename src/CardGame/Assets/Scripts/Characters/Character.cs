@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
-using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Damage;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Health;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills;

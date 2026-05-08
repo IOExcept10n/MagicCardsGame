@@ -1,8 +1,6 @@
 ﻿using System.Collections.Generic;
-using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Damage;
-using MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Parameters;
 using UnityEngine;
-namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat
+namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Damage
 {
     /// <summary>
     /// Represents a component for character combat info. It allows to control character combat options.
