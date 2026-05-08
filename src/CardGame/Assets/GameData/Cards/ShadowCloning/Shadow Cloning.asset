@@ -14,9 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Cards::MIDIFrogs.CardGame.Assets.Scripts.Cards.Data.CardDefinition
   id: ShadowCloning
   title: Shadow Cloning
+<<<<<<< HEAD
   icon: {fileID: 21300000, guid: 2918541d5830b40ff9298093228c04f6, type: 3}
   type: 4
   description: Clones the next card in deck and makes the clone a single-use card
+=======
+  icon: {fileID: -9015098888401658424, guid: 7a1abbed43bd74444a4b38496be1ad0f, type: 3}
+  type: 0
+  description: 
+>>>>>>> bafa68335a31b283e37de8a3d7aa4b6fbf597a6c
   cost: 0
   execution: {fileID: 11400000, guid: 638d9ece6ea0cf44081d1807b7984a30, type: 2}
   tags: 0

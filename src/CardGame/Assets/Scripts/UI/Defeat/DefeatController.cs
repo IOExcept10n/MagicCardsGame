@@ -52,7 +52,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Defeat
         {
             ModalStateService.Exit(ModalState.DefeatMenu);
 
-            SaveManager.Instance.LoadGame("slot_0");
+            SaveManager.Instance.ReloadFromCurrentSave();
         }
     }
 }

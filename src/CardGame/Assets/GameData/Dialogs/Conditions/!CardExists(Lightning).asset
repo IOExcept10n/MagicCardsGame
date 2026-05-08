@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1065740f8ab338e44b1c3a0b57f1410e, type: 3}
+  m_Name: '!CardExists(Lightning)'
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.Narrative::MIDIFrogs.CardGame.Assets.Scripts.Narrative.Conditions.NotCondition
+  conditionToCheck: {fileID: 11400000, guid: f056d091ccd38f94db71d214ed3f3ce3, type: 2}

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a17a534c8cf597c47829974484833a00, type: 3}
+  m_Name: dabdb0ab67defbe43b4c8c0f8b448db5
+  m_EditorClassIdentifier: MIDIFrogs.DialogSystem.Editor::MIDIFrogs.DialogSystem.Editor.Metadata.DialogGraphData
+  <FileName>k__BackingField: TheBees2
+  <Groups>k__BackingField: []
+  <Lines>k__BackingField:
+  - <ID>k__BackingField: 9749a216-a3af-44dd-8cd4-ba05b5b9d484
+    <GroupID>k__BackingField: 
+    <Position>k__BackingField: {x: 0, y: 0}

@@ -8,10 +8,10 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Interactive.Object
     {
         public override void Interact(Character player)
         {
-            SaveManager.Instance.SaveGame("slot_0");
+            SaveManager.Instance.SaveGame(ObjectId);
             Debug.Log("Game saved successfully!");
         }
 
-        public override string GetPrompt() => "Press {0} to save game.";
+        public override string GetPrompt() => "{0} to save game.";
     }
 }

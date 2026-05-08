@@ -29,7 +29,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
             characters.Clear();
         }
 
-        public static Character SummonEnemy(SummonConfiguration config, Vector3 position)
+        public static Character SummonEnemy(SummonConfiguration config, Vector3 position, AIZones zones)
         {
             Debug.Assert(isInitialized);
             if (!isInitialized)
@@ -46,7 +46,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
             if (config.AIConfiguration != null)
             {
                 var perception = config.AIConfiguration.Perception;
-                var aiContext = new AIContext(character, characterContext, perception, config.AIConfiguration.VisionParams, config.AIConfiguration.Params);
+                var aiContext = new AIContext(character, characterContext, perception, config.AIConfiguration.VisionParams, config.AIConfiguration.Params, zones);
 
                 var stateContainerBuilder = new StateContainerBuilder()
                     .SetContext(aiContext);

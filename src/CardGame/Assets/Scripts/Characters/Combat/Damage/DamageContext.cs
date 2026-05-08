@@ -18,12 +18,6 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Damage
         public float Amount;
 
         /// <summary>
-        /// For time-based damage (e.g., damage over time), this represents the time since the last tick. For instant damage, this can be ignored.
-        /// </summary>
-        public float DeltaTime;    
-        public bool IsTimeBased;
-
-        /// <summary>
         /// Type of damage (e.g., Physical, elemental).
         /// </summary>
         public DamageType Type;

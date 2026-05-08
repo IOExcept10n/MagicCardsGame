@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f354de08e3cf73a4592d77c2ac549562, type: 3}
+  m_Name: Beedom
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Configuration.SummonConfiguration
+  prefab: {fileID: 8546030404379314492, guid: ab023d045d99421408b49d4ade464b2f, type: 3}
+  aiConfiguration: {fileID: 11400000, guid: e4dbe972952cd104db27a74195f0c762, type: 2}
+  skillsCollection: {fileID: 11400000, guid: cd149bda69c17524ebdd5be97d49addf, type: 2}

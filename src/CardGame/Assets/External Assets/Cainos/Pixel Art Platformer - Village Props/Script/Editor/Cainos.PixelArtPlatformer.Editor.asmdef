@@ -1,0 +1,20 @@
+{
+    "name": "Cainos.PixelArtPlatformer.Editor",
+    "rootNamespace": "",
+    "references": [
+        "GUID:7fa025c5c2136994ea46e49f2cb2cc09",
+        "GUID:a9ab40484df213b48ad5e57ff28bbd75",
+        "GUID:81c1136a028dbfb4ca8445049bb9b132"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

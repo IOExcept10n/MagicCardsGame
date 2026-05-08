@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 464b8e3bc7e244a4bb86d36866dd5728, type: 3}
   m_Name: Hog Health
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Health.HealthParameters
-  maxHealth: 0
+  maxHealth: 50

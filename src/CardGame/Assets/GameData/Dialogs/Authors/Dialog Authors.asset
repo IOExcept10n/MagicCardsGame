@@ -14,3 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: MIDIFrogs.DialogSystem.Unity::Assets.MIDIFrogs.DialogSystem.Runtime.Unity.Integration.DialogAuthorProvider
   authors:
   - {fileID: 11400000, guid: 862861ec022a76b4e8111ec23319d2eb, type: 2}
+  - {fileID: 11400000, guid: dad710b699e1bd24e98b38d6d4a26a94, type: 2}
+  - {fileID: 11400000, guid: fa3e676e3aa4af34e880db54c104ea78, type: 2}
+  - {fileID: 11400000, guid: bf4a0af63d1c9aa49a369bf4bd659d6d, type: 2}
+  - {fileID: 11400000, guid: 235f41b6dcc8e594c80f1bc4ac274c48, type: 2}
+  - {fileID: 11400000, guid: 0111670539bbc2d42a9aeb4659981f88, type: 2}
+  - {fileID: 11400000, guid: a514e389d24bf3145be15a6b21a3bf7f, type: 2}

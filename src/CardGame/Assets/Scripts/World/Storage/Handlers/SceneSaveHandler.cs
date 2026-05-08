@@ -1,5 +1,4 @@
-﻿using System.Linq;
-using MIDIFrogs.CardGame.Assets.Scripts.Core;
+﻿using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using MIDIFrogs.CardGame.Assets.Scripts.World.Storage.Models;
 using UnityEngine;
 
@@ -7,6 +6,16 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Storage.Handlers
 {
     public static class SceneSaveHandler
     {
+        public static Vector3? GetCheckpoint(string checkpointId)
+        {
+            if (checkpointId == null) return null;
+            if (SaveableRegistry.TryGetById(checkpointId, out var checkpoint) && checkpoint is MonoBehaviour script)
+            {
+                return script.transform.position + Vector3.up;
+            }
+            return null;
+        }
+
         public static SceneData SaveScene()
         {
             var data = new SceneData

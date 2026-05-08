@@ -15,6 +15,6 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Hog
         public float ChargeChance = 0.25f;
 
         public float PatrolDuration = 3f;
-        public float IdleDuration = 2f;
+        public float ChargeDuration = 3f;
     }
 }

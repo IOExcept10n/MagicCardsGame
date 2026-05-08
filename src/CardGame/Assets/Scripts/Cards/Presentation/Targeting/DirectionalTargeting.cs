@@ -21,6 +21,9 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation.Targeting
             var go = new GameObject("DirectionalLine");
             line = go.AddComponent<LineRenderer>();
             line.positionCount = 2;
+            line.material = panel.Targeting.LineMaterial;
+            line.endColor = Color.black;
+            line.startColor = Color.white;
         }
 
         public override void Update()

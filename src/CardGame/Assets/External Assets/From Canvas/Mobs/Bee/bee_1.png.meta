@@ -1,0 +1,800 @@
+fileFormatVersion: 2
+guid: 9b15af906ab5e2d4fbb5195a6984efc3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4351261504423703655
+    second: bee_1_0
+  - first:
+      213: -9001114155960916289
+    second: bee_1_1
+  - first:
+      213: 7018735764560064187
+    second: bee_1_2
+  - first:
+      213: -1409032788151203583
+    second: bee_1_3
+  - first:
+      213: -3939734474566615721
+    second: bee_1_4
+  - first:
+      213: -2797377824605231787
+    second: bee_1_5
+  - first:
+      213: -5833314206185967277
+    second: bee_1_6
+  - first:
+      213: 760037253771194675
+    second: bee_1_7
+  - first:
+      213: -1387622585985959420
+    second: bee_1_8
+  - first:
+      213: -8429411417360765487
+    second: bee_1_9
+  - first:
+      213: -5351391139037078646
+    second: bee_1_10
+  - first:
+      213: -2579577298464960731
+    second: bee_1_11
+  - first:
+      213: 2615142106015027720
+    second: bee_1_12
+  - first:
+      213: -7610890406946263765
+    second: bee_1_13
+  - first:
+      213: 372538427696931475
+    second: bee_1_14
+  - first:
+      213: 5182552102777048021
+    second: bee_1_15
+  - first:
+      213: -8309587589473181588
+    second: bee_1_16
+  - first:
+      213: -7851166730381096358
+    second: bee_1_17
+  - first:
+      213: -5244394548617939559
+    second: bee_1_18
+  - first:
+      213: -1379510730057275841
+    second: bee_1_19
+  - first:
+      213: -3257700976743221486
+    second: bee_1_20
+  - first:
+      213: -5065981545234248176
+    second: bee_1_21
+  - first:
+      213: 147649024702057846
+    second: bee_1_22
+  - first:
+      213: -5928397504319628503
+    second: bee_1_23
+  - first:
+      213: 8773394712491729631
+    second: bee_1_24
+  - first:
+      213: 5863444405362346822
+    second: bee_1_25
+  - first:
+      213: -4802735013870789667
+    second: bee_1_26
+  - first:
+      213: -1199562467790697043
+    second: bee_1_27
+  - first:
+      213: 7341120363046710438
+    second: bee_1_28
+  - first:
+      213: -580853240074391015
+    second: bee_1_29
+  - first:
+      213: -5826852700618742733
+    second: bee_1_30
+  - first:
+      213: -9032761105280052783
+    second: bee_1_31
+  - first:
+      213: -3747876462020747250
+    second: bee_1_32
+  - first:
+      213: -6150798660629964427
+    second: bee_1_33
+  - first:
+      213: 98898704446206918
+    second: bee_1_34
+  - first:
+      213: -5274607588520741363
+    second: bee_1_35
+  - first:
+      213: 4674328379311124766
+    second: bee_1_36
+  - first:
+      213: -8944293178456716987
+    second: bee_1_37
+  - first:
+      213: 5915903228912086810
+    second: bee_1_38
+  - first:
+      213: -1845788599214873317
+    second: bee_1_39
+  - first:
+      213: -2981542455521409201
+    second: bee_1_40
+  - first:
+      213: -7957527589983093305
+    second: bee_1_41
+  - first:
+      213: 8593143682137332696
+    second: bee_1_42
+  - first:
+      213: -322234205553280240
+    second: bee_1_43
+  - first:
+      213: -2396287623845602130
+    second: bee_1_44
+  - first:
+      213: 8016461539349875368
+    second: bee_1_45
+  - first:
+      213: -8515365035635607192
+    second: bee_1_46
+  - first:
+      213: -2405617016732169546
+    second: bee_1_47
+  - first:
+      213: -8033486477544339565
+    second: bee_1_48
+  - first:
+      213: -3931271621792358579
+    second: bee_1_49
+  - first:
+      213: -8497747995782570673
+    second: bee_1_50
+  - first:
+      213: 7907770056053805789
+    second: bee_1_51
+  - first:
+      213: -6166891362171338352
+    second: bee_1_52
+  - first:
+      213: 4173194270059862753
+    second: bee_1_53
+  - first:
+      213: -8312878205410280555
+    second: bee_1_54
+  - first:
+      213: -5812731536665421180
+    second: bee_1_55
+  - first:
+      213: -4970611162066425705
+    second: bee_1_56
+  - first:
+      213: 115757847578403891
+    second: bee_1_57
+  - first:
+      213: 6870178686358984421
+    second: bee_1_58
+  - first:
+      213: -8492697199602463512
+    second: bee_1_59
+  - first:
+      213: -601388322146163546
+    second: bee_1_60
+  - first:
+      213: -3399522632589549202
+    second: bee_1_61
+  - first:
+      213: -4468279933881614859
+    second: bee_1_62
+  - first:
+      213: 5516863771324014231
+    second: bee_1_63
+  - first:
+      213: 3693461529284079214
+    second: bee_1_64
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bee_1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 467
+        height: 350
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 764b108c849c26c30800000000000000
+      internalID: 4351261504423703655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bee_1_1
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 0
+        width: 467
+        height: 350
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb6a5377d5e951380800000000000000
+      internalID: -9001114155960916289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bee_1_2
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 0
+        width: 467
+        height: 350
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbeaee2bdfe876160800000000000000
+      internalID: 7018735764560064187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bee_1_3
+      rect:
+        serializedVersion: 2
+        x: 1401
+        y: 0
+        width: 467
+        height: 350
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1098e51052c127ce0800000000000000
+      internalID: -1409032788151203583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bee_1_4
+      rect:
+        serializedVersion: 2
+        x: 1868
+        y: 0
+        width: 467
+        height: 350
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75db8167e504359c0800000000000000
+      internalID: -3939734474566615721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bee_1_5
+      rect:
+        serializedVersion: 2
+        x: 2335
+        y: 0
+        width: 467
+        height: 350
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 555a9dd80b7bd29d0800000000000000
+      internalID: -2797377824605231787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bee_1_6
+      rect:
+        serializedVersion: 2
+        x: 2802
+        y: 0
+        width: 467
+        height: 350
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 351bb0db2a7eb0fa0800000000000000
+      internalID: -5833314206185967277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bee_1_7
+      rect:
+        serializedVersion: 2
+        x: 3269
+        y: 0
+        width: 467
+        height: 350
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 331781ffad13c8a00800000000000000
+      internalID: 760037253771194675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bee_1_8
+      rect:
+        serializedVersion: 2
+        x: 3736
+        y: 0
+        width: 467
+        height: 350
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40a7ff72c9c2ebce0800000000000000
+      internalID: -1387622585985959420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bee_1_9
+      rect:
+        serializedVersion: 2
+        x: 4203
+        y: 0
+        width: 467
+        height: 350
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dde6921af6b40b80800000000000000
+      internalID: -8429411417360765487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bee_1_10
+      rect:
+        serializedVersion: 2
+        x: 4670
+        y: 0
+        width: 467
+        height: 350
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8b9587ac1a0cb5b0800000000000000
+      internalID: -5351391139037078646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bee_1_11
+      rect:
+        serializedVersion: 2
+        x: 5137
+        y: 0
+        width: 467
+        height: 350
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52f855e3d10833cd0800000000000000
+      internalID: -2579577298464960731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bee_1_12
+      rect:
+        serializedVersion: 2
+        x: 5604
+        y: 0
+        width: 467
+        height: 350
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 802513ac3e9da4420800000000000000
+      internalID: 2615142106015027720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bee_1_13
+      rect:
+        serializedVersion: 2
+        x: 6071
+        y: 0
+        width: 467
+        height: 350
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2d2a85cf7fa06690800000000000000
+      internalID: -7610890406946263765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bee_1_14
+      rect:
+        serializedVersion: 2
+        x: 6538
+        y: 0
+        width: 467
+        height: 350
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 392ee08e9b58b2500800000000000000
+      internalID: 372538427696931475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bee_1_15
+      rect:
+        serializedVersion: 2
+        x: 7005
+        y: 0
+        width: 467
+        height: 350
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dbcafbddaf1ce740800000000000000
+      internalID: 5182552102777048021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bee_1_16
+      rect:
+        serializedVersion: 2
+        x: 7472
+        y: 0
+        width: 467
+        height: 350
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c60e47b0d1a6eac80800000000000000
+      internalID: -8309587589473181588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bee_1_17
+      rect:
+        serializedVersion: 2
+        x: 7939
+        y: 0
+        width: 467
+        height: 350
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5a054bb47d0b0390800000000000000
+      internalID: -7851166730381096358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bee_1_18
+      rect:
+        serializedVersion: 2
+        x: 8406
+        y: 0
+        width: 467
+        height: 350
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 995f1aba1fa2837b0800000000000000
+      internalID: -5244394548617939559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bee_1_19
+      rect:
+        serializedVersion: 2
+        x: 8873
+        y: 0
+        width: 467
+        height: 350
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f36a81bcc4efadce0800000000000000
+      internalID: -1379510730057275841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5d16ee574f2618c4fad705f244e3e320
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":21.0,"y":1.0},"gridSpriteSize":{"x":467.0,"y":350.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      bee_1_0: 4351261504423703655
+      bee_1_1: -9001114155960916289
+      bee_1_10: -5351391139037078646
+      bee_1_11: -2579577298464960731
+      bee_1_12: 2615142106015027720
+      bee_1_13: -7610890406946263765
+      bee_1_14: 372538427696931475
+      bee_1_15: 5182552102777048021
+      bee_1_16: -8309587589473181588
+      bee_1_17: -7851166730381096358
+      bee_1_18: -5244394548617939559
+      bee_1_19: -1379510730057275841
+      bee_1_2: 7018735764560064187
+      bee_1_3: -1409032788151203583
+      bee_1_4: -3939734474566615721
+      bee_1_5: -2797377824605231787
+      bee_1_6: -5833314206185967277
+      bee_1_7: 760037253771194675
+      bee_1_8: -1387622585985959420
+      bee_1_9: -8429411417360765487
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a17a534c8cf597c47829974484833a00, type: 3}
+  m_Name: 05637a68ed2f0b3439b7a425bad3442c
+  m_EditorClassIdentifier: MIDIFrogs.DialogSystem.Editor::MIDIFrogs.DialogSystem.Editor.Metadata.DialogGraphData
+  <FileName>k__BackingField: Dialog with merchant
+  <Groups>k__BackingField: []
+  <Lines>k__BackingField:
+  - <ID>k__BackingField: 314c05ba-70ae-4787-a0da-9957e2b18acd
+    <GroupID>k__BackingField: 
+    <Position>k__BackingField: {x: -319, y: 55}
+  - <ID>k__BackingField: 3095036e-a27e-4a36-818d-5cc3dd87071c
+    <GroupID>k__BackingField: 
+    <Position>k__BackingField: {x: 494, y: 55}
+  - <ID>k__BackingField: 05d2a2cc-6bc1-43aa-a840-a357acc4f2ca
+    <GroupID>k__BackingField: 
+    <Position>k__BackingField: {x: 74, y: 55}

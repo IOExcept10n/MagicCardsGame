@@ -20,12 +20,12 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Storage
             CharacterFactory.Clear();
 
             var context = Object.FindFirstObjectByType<PlayerSceneContext>();
-            var player = context.SpawnPlayer(save.player.hasPosition ? save.player.position : null);
+            bool hasSceneData = save.scenes.TryGetValue(save.currentScene, out var sceneSave);
+            var player = context.SpawnPlayer(SceneSaveHandler.GetCheckpoint(sceneSave?.playerSpawnerId));
 
             PlayerSaveHandler.Restore(player, save.player);
             InventorySaveHandler.Restore(player.Get<InventoryComponent>(), save.inventory);
-            if (save.scenes.TryGetValue(save.currentScene, out var sceneSave))
-                SceneSaveHandler.LoadScene(sceneSave);
+            if (hasSceneData) SceneSaveHandler.LoadScene(sceneSave);
             //StorySaveHandler.Restore(save.story);
 
             context.CompletePlayerSetup(player);

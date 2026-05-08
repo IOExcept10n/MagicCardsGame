@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb81f7b48a4a47747823f3be11c29429, type: 3}
   m_Name: L0_BG_Clouds
   m_EditorClassIdentifier: MIDIFrogs.CardGame.World::MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Parallax.ParallaxLayerConfig
-  followFactor: 0.7
+  followFactor: 0.6
   autoVelocity: {x: 0.2, y: 0}
   affectX: 1
   affectY: 1
   looping: 1
-  loopWidth: 35
+  loopWidth: 40

@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d28466560807f254899acff61ac0cefd, type: 3}
+  m_Name: Rat Projectile Attack
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.SkillDefinition
+  id: Common.ProjectileAttack
+  displayName: ProjectileAttack
+  icon: {fileID: 7485586724249595139, guid: 2c627ad96f5454341802fe57bca3f368, type: 3}
+  cooldown: 0.5
+  targetType: 1
+  skillExecutor:
+    rid: 4112036331723161683
+  defaultFeedback:
+    actions:
+    - rid: 4112036331723161678
+    - rid: 3319968292095394067
+  references:
+    version: 2
+    RefIds:
+    - rid: 3319968292095394067
+      type: {class: AnimationFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        priority: 0
+        interrupt: 0
+        trigger: Attack
+        duration: 1
+    - rid: 4112036331723161678
+      type: {class: SoundEffectFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        priority: 0
+        interrupt: 0
+        clip: {fileID: 8300000, guid: ff0f391457b555a48b79a388b84d9a88, type: 3}
+    - rid: 4112036331723161683
+      type: {class: ProjectileAttack, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        speed: 30
+        damage: 20
+        projectilePrefab: {fileID: 3456449445672838202, guid: fc2f4f2ab1c1a2d4b8616dc509ee4e38, type: 3}
+        enemyLayer:
+          serializedVersion: 2
+          m_Bits: 64
+        projectileMass: 1

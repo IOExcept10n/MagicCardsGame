@@ -17,8 +17,9 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.Execution
             modifier = new IncreaseDamageModifier(this);
             Source.Combat.AddModifier(modifier);
 
-            Debug.Log($"Applied IncreaseDamageEffect to {Source.name}, increasing damage by {damageIncreaseAmount}"); //не вызывается почему-то
+            Debug.Log($"Applied IncreaseDamageEffect to {Source.name}, increasing damage by {damageIncreaseAmount}"); //пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ-пїЅпїЅ
         }
+
         public override void OnRemove()
         {
             Source.Combat.RemoveModifier(modifier);
@@ -49,6 +50,17 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.Execution
 
     }
 
-    
+    class IncreaseDamageModifier : IDamageModifier
+    {
+        private readonly IncreaseDamageEffect effect;
+        public IncreaseDamageModifier(IncreaseDamageEffect effect)
+        {
+            this.effect = effect;
+        }
 
+        public void Modify(ref DamageContext context)
+        {
+            context.Amount += effect.damageIncreaseAmount;
+        }
+    }
 }

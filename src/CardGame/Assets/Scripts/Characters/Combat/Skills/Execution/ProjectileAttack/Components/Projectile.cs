@@ -40,19 +40,11 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
             Destroy(gameObject, 5f); // Destroy after 5 seconds if it doesn't hit anything
         }
 
-
-
         private void OnTriggerEnter2D(Collider2D collision)
         {
-            Debug.Log($"{gameObject.name} hit {collision.gameObject.name}!");
-
-            if (collision.gameObject == Source.gameObject)
-            {
-                return;
-            }
-
             if (IsInLayerMask(collision, EnemyLayer))
             {
+                Debug.Log($"{gameObject.name} hit {collision.gameObject.name}!");
                 if (collision.gameObject.TryGetComponent<IDestructible>(out var destructible))
                 {
                     Source.Combat.DealDamage(destructible, new DamageContext
@@ -60,13 +52,11 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
                         Amount = Mathf.RoundToInt(Damage),
                         Type = DamageType.Physical,
                         Source = Source.gameObject,
-                        DeltaTime = 0f,
-                        IsTimeBased = false
                     });
+                    
+                    Destroy(gameObject);
                 }
             }
-
-            Destroy(gameObject);
         }
 
         private bool IsInLayerMask(Collider2D collision, LayerMask layer)

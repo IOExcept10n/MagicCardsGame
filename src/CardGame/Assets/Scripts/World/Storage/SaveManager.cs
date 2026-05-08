@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Linq;
+using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using MIDIFrogs.CardGame.Assets.Scripts.World.Storage.Models;
 using UnityEngine;
 
@@ -10,49 +11,72 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Storage
     {
         private readonly ISaveStorage storage = new JsonFileSaveStorage();
 
+        private SaveData currentSave;
+        private string currentSlot;
+
         public static SaveManager Instance { get; private set; }
 
-        private void Awake()
-        {
-            Instance = this;
-        }
-
-        public void StartNewGame(NewGameAsset newGameConfig, string slot) => StartCoroutine(StartNewGameAsync(newGameConfig, slot));
-
         public void LoadGame(string slot) => StartCoroutine(LoadGameAsync(slot));
-
-        public IEnumerator StartNewGameAsync(NewGameAsset newGameConfig, string slot)
-        {
-            var save = BuildNewGameSave(newGameConfig);
-            storage.Save(slot, save);
-            yield return GameLoader.LoadGame(save);
-        }
 
         public IEnumerator LoadGameAsync(string slot)
         {
             if (!storage.Exists(slot))
                 yield break;
 
-            var save = storage.Load(slot);
+            currentSave = storage.Load(slot);
+            currentSlot = slot;
             /*
              * if (save.version < CURRENT_VERSION)
                 {
                     save = SaveUpgrader.Upgrade(save);
                 }
-             * 
+             *
              */
 
-            yield return GameLoader.LoadGame(save);
+            yield return GameLoader.LoadGame(currentSave);
         }
 
-        public void SaveGame(string slot)
-        {
-            var oldSave = storage.Load(slot);
-            var newSave = GameLoader.BuildSaveData(oldSave);
-            storage.Save(slot, newSave);
-        }
+        public void ReloadFromCurrentSave() => StartCoroutine(GameLoader.LoadGame(currentSave));
 
         public bool SaveExists(string slot) => storage.Exists(slot);
+
+        public void SaveGame(string checkpointId = null)
+        {
+            currentSave = GameLoader.BuildSaveData(currentSave);
+            if (currentSave.scenes.TryGetValue(currentSave.currentScene, out var scene))
+                scene.playerSpawnerId = checkpointId;
+            storage.Save(currentSlot, currentSave);
+        }
+
+        public void StartNewGame(NewGameAsset newGameConfig, string slot) => StartCoroutine(StartNewGameAsync(newGameConfig, slot));
+
+        public IEnumerator StartNewGameAsync(NewGameAsset newGameConfig, string slot)
+        {
+            currentSave = BuildNewGameSave(newGameConfig);
+            currentSlot = slot;
+            storage.Save(slot, currentSave);
+            yield return GameLoader.LoadGame(currentSave);
+        }
+
+        public void TransitionToScene(SceneReference scene, string targetCheckpointId = null) => StartCoroutine(TransitionToSceneAsync(scene, targetCheckpointId));
+
+        public IEnumerator TransitionToSceneAsync(SceneReference scene, string targetCheckpointId = null)
+        {
+            currentSave = GameLoader.BuildSaveData(currentSave);
+            currentSave.currentScene = scene.sceneName;
+            if (!currentSave.scenes.TryGetValue(currentSave.currentScene, out var sceneSnapshot))
+            {
+                sceneSnapshot = currentSave.scenes[currentSave.currentScene] = new();
+            }
+            sceneSnapshot.playerSpawnerId = targetCheckpointId;
+            storage.Save(currentSlot, currentSave);
+            yield return GameLoader.LoadGame(currentSave);
+        }
+
+        private void Awake()
+        {
+            Instance = this;
+        }
 
         private SaveData BuildNewGameSave(NewGameAsset newGameConfig)
         {
