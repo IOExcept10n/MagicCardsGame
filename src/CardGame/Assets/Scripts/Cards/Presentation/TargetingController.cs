@@ -15,6 +15,12 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
         [SerializeField] private GameObject worldCursorPrefab;
         [SerializeField] private Material lineMaterial;
 
+        [Header("Entity targeting (mouse aim assist)")]
+        [SerializeField] private GameObject reticlePrefab;
+        [Min(0f)][SerializeField] private float aimAssistRadius = 1.5f;
+        [Range(0f, 1f)][SerializeField] private float aimAssistSmoothness = 0.5f;
+        [Min(0f)][SerializeField] private float reticlePickRadius = 0.4f;
+
         /// <summary>
         /// Prefab used to display a cursor in the world for targeting.
         /// </summary>
@@ -24,6 +30,26 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
         /// A material to draw line with.
         /// </summary>
         public Material LineMaterial => lineMaterial;
+
+        /// <summary>
+        /// Optional reticle shown in mouse mode for entity targeting.
+        /// </summary>
+        public GameObject ReticlePrefab => reticlePrefab;
+
+        /// <summary>
+        /// Distance within which the reticle softly snaps to the nearest enemy.
+        /// </summary>
+        public float AimAssistRadius => aimAssistRadius;
+
+        /// <summary>
+        /// Strength of the soft pull toward an enemy when within radius (0..1).
+        /// </summary>
+        public float AimAssistSmoothness => aimAssistSmoothness;
+
+        /// <summary>
+        /// Radius used by the overlap-circle pick at the reticle position.
+        /// </summary>
+        public float ReticlePickRadius => reticlePickRadius;
 
         /// <summary>
         /// Starts targeting for the specified card.
