@@ -1,6 +1,8 @@
-﻿using MIDIFrogs.CardGame.Assets.Scripts.Settings;
+using System;
+using MIDIFrogs.CardGame.Assets.Scripts.Settings;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Settings
@@ -14,9 +16,23 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Settings
         [SerializeField] private Button tabButtonPrefab;
         [SerializeField] private SettingsSectionView sectionViewPrefab;
 
+        [SerializeField] private InputActionReference backAction;
+
+        public bool IsOpen => gameObject.activeSelf;
+
+        public event Action OnClosed;
+
         public void Show()
         {
             gameObject.SetActive(true);
+        }
+
+        public void Close()
+        {
+            if (!IsOpen) return;
+            ClearContent();
+            gameObject.SetActive(false);
+            OnClosed?.Invoke();
         }
 
         public void Initialize(SettingsService settings)
@@ -27,6 +43,29 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Settings
             }
 
             ShowSection(settings.Sections[0]);
+        }
+
+        private void OnEnable()
+        {
+            if (backAction != null && backAction.action != null)
+            {
+                backAction.action.performed += OnBack;
+                backAction.action.Enable();
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (backAction != null && backAction.action != null)
+            {
+                backAction.action.performed -= OnBack;
+            }
+        }
+
+        private void OnBack(InputAction.CallbackContext _)
+        {
+            if (!IsOpen) return;
+            Close();
         }
 
         private void CreateTab(SettingsSection section)
