@@ -3,7 +3,7 @@
   <Project Path="MIDIFrogs.CardGame.Inventory.csproj" />
   <Project Path="MIDIFrogs.CardGame.Input.csproj" />
   <Project Path="MackySoft.SerializeReferenceExtensions.Tests.Editor.csproj" />
-  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Cainos.LucidEditor.csproj" />
   <Project Path="Unity.Cinemachine.csproj" />
   <Project Path="MIDIFrogs.CardGame.World.csproj" />
   <Project Path="MIDIFrogs.CardGame.Narrative.csproj" />
@@ -15,5 +15,10 @@
   <Project Path="Assembly-CSharp-Editor.csproj" />
   <Project Path="MIDIFrogs.CardGame.UI.csproj" />
   <Project Path="DOTween.Modules.csproj" />
+  <Project Path="Cainos.LucidEditor.Editor.csproj" />
   <Project Path="MIDIFrogs.CardGame.Settings.csproj" />
+  <Project Path="Cainos.PixelArtPlatformer.Editor.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Cainos.PixelArtPlatformer.csproj" />
+  <Project Path="Cainos.Common.csproj" />
 </Solution>
