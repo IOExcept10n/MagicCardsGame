@@ -7,6 +7,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
     [RequireComponent(typeof(CircleCollider2D))]
     internal class Projectile : MonoBehaviour
     {
+        [SerializeField] private LayerMask environmentLayer;
+
         public Vector2 Direction { get; set; }
         public float Speed { get; set; }
         public float Damage { get; set; }
@@ -42,21 +44,24 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
 
         private void OnTriggerEnter2D(Collider2D collision)
         {
-            if (IsInLayerMask(collision, EnemyLayer))
+            if (IsInLayerMask(collision, environmentLayer))
             {
-                Debug.Log($"{gameObject.name} hit {collision.gameObject.name}!");
-                if (collision.gameObject.TryGetComponent<IDestructible>(out var destructible))
-                {
-                    Source.Combat.DealDamage(destructible, new DamageContext
-                    {
-                        Amount = Mathf.RoundToInt(Damage),
-                        Type = DamageType.Physical,
-                        Source = Source.gameObject,
-                    });
-                    
-                    Destroy(gameObject);
-                }
+                Destroy(gameObject);
+                return;
             }
+
+            if (!IsInLayerMask(collision, EnemyLayer)) return;
+
+            var destructible = collision.GetComponentInParent<IDestructible>();
+            if (destructible == null || Source == null) return;
+
+            Source.Combat.DealDamage(destructible, new DamageContext
+            {
+                Amount = Mathf.RoundToInt(Damage),
+                Type = DamageType.Physical,
+                Source = Source.gameObject,
+            });
+            Destroy(gameObject);
         }
 
         private bool IsInLayerMask(Collider2D collision, LayerMask layer)

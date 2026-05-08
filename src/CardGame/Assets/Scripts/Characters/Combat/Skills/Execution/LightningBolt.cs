@@ -20,10 +20,18 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
             Vector2 forward = context.Direction?.normalized ?? Vector2.right;
 
             var hits = Physics2D.RaycastAll(origin, forward, firstHitRange, enemyLayer);
+            Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
 
-            var firstHit = Array.Find(hits, hit => hit.collider.gameObject.TryGetComponent<IDestructible>(out _));
+            RaycastHit2D firstHit = default;
+            IDestructible damageable = null;
+            foreach (var hit in hits)
+            {
+                if (hit.collider == null) continue;
+                var d = hit.collider.GetComponentInParent<IDestructible>();
+                if (d != null) { firstHit = hit; damageable = d; break; }
+            }
 
-            if (firstHit.collider != null && (firstHit.collider.gameObject.TryGetComponent<IDestructible>(out var damageable)))
+            if (damageable != null)
             {
                 context.Source.Combat.DealDamage(damageable, new DamageContext
                 {
@@ -31,10 +39,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
                     Type = DamageType.Physical,
                     Source = context.Source.gameObject,
                 });
-                // Instantiate lightning effect
                 var lightning = GameObject.Instantiate(lightningEffectPrefab);
                 lightning.Draw(origin, firstHit.point);
-                // Optionally, you could add logic to chain to additional targets here
             }
         }
 
