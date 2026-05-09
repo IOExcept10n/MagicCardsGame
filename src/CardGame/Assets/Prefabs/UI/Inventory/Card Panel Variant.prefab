@@ -14,7 +14,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1137826582695450375, guid: e77b1824e6050b74e89c5885ef97df03, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 439.91586
+      value: 438.7166
       objectReference: {fileID: 0}
     - target: {fileID: 4085353275222698677, guid: e77b1824e6050b74e89c5885ef97df03, type: 3}
       propertyPath: m_Spacing.x
@@ -34,7 +34,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4113151892165852467, guid: e77b1824e6050b74e89c5885ef97df03, type: 3}
       propertyPath: m_Size
-      value: 0.99964815
+      value: 0.9935388
       objectReference: {fileID: 0}
     - target: {fileID: 4886564290449343037, guid: e77b1824e6050b74e89c5885ef97df03, type: 3}
       propertyPath: m_AnchorMax.x
