@@ -41,6 +41,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.Execution
             public void Modify(ref DamageContext context)
             {
                 float damageDecreaseAmount = context.Amount * effect.damageDecreasePercentage;
+                context.Amount -= damageDecreaseAmount;
+                /*
                 if (context.IsTimeBased)
                 {
                     context.Amount -= damageDecreaseAmount * context.DeltaTime;
@@ -48,7 +50,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.Execution
                 else
                 {
                     context.Amount -= damageDecreaseAmount;
-                }
+                }*/
             }
         }
     }

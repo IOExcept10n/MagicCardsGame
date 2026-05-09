@@ -28,7 +28,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.Execution
         }
 
 
-        private class IncreaseDamageModifier : IDamageModifier
+        /*private class IncreaseDamageModifier : IDamageModifier
         {
             private readonly IncreaseDamageEffect effect;
             public IncreaseDamageModifier(IncreaseDamageEffect effect)
@@ -46,7 +46,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.Execution
                     context.Amount += effect.damageIncreaseAmount;
                 }
             }
-        }
+        }*/
 
     }
 

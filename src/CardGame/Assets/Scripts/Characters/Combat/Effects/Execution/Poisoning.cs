@@ -22,8 +22,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.Execution
                     Source = null, // Poison damage may not have a specific source
                     Amount = damagePerSecond * deltaTime,
                     Type = DamageType.Physical,
-                    DeltaTime = 0f,
-                    IsTimeBased = false
+                    //DeltaTime = 0f,
+                    //IsTimeBased = false
                 });
             }
         }
