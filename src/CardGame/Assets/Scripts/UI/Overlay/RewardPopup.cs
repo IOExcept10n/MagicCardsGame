@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Interactive;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -16,7 +17,11 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Overlay
 
         private static GameObject prefab;
 
-        public static void RegisterPrefab(GameObject popupPrefab) => prefab = popupPrefab;
+        public static void RegisterPrefab(GameObject popupPrefab)
+        {
+            prefab = popupPrefab;
+            Rewards.Presenter = Show;
+        }
 
         public static void Show(Vector3 worldOrigin, IEnumerable<Sprite> icons)
         {

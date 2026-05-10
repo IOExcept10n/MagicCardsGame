@@ -1,6 +1,5 @@
 using MIDIFrogs.CardGame.Assets.Scripts.Characters;
 using MIDIFrogs.CardGame.Assets.Scripts.Inventory;
-using MIDIFrogs.CardGame.Assets.Scripts.UI.Overlay;
 using MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Interactive.Loot;
 using MIDIFrogs.CardGame.Assets.Scripts.World.Storage.Models;
 using UnityEngine;
@@ -40,7 +39,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Interactive.Object
                 loot.GrantTo(inventoryComponent.Inventory);
 
             Vector3 origin = popupAnchor != null ? popupAnchor.position : transform.position;
-            RewardPopup.Show(origin, loot.Icons);
+            Rewards.Show(origin, loot.Icons);
         }
 
         public override ObjectState CaptureState() => new()

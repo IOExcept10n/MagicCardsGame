@@ -1,13 +1,15 @@
 using System;
 using System.Collections.Generic;
+using MIDIFrogs.CardGame.Assets.Scripts.World.Puzzles;
+using MIDIFrogs.CardGame.Assets.Scripts.World.Puzzles.ConnectColors;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace MIDIFrogs.CardGame.Assets.Scripts.World.Puzzles.ConnectColors
+namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Puzzles.ConnectColors
 {
-    public class ConnectColorsPuzzle : MonoBehaviour, IPuzzle,
+    public class ConnectColorsPuzzle : MonoBehaviour, IPuzzle, IConnectColorsPuzzle,
         IPointerDownHandler, IDragHandler, IPointerUpHandler
     {
         [SerializeField] private RectTransform dragArea;

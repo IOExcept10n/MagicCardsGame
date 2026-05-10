@@ -28,7 +28,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Traps
         {
             character = null;
             if (!collision.gameObject.TryGetComponent<Character>(out var c)) return false;
-            if ((c.TargetLayers & targetLayers) != targetLayers) return false;
+            if ((c.TargetLayers & targetLayers) == 0) return false;
             character = c;
             return true;
         }

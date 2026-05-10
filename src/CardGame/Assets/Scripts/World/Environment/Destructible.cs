@@ -2,7 +2,7 @@ using MIDIFrogs.CardGame.Assets.Scripts.Characters;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Damage;
 using MIDIFrogs.CardGame.Assets.Scripts.Inventory;
-using MIDIFrogs.CardGame.Assets.Scripts.UI.Overlay;
+using MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Interactive;
 using MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Interactive.Loot;
 using MIDIFrogs.CardGame.Assets.Scripts.World.Storage;
 using MIDIFrogs.CardGame.Assets.Scripts.World.Storage.Models;
@@ -53,7 +53,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Environment
                 {
                     drops?.GrantTo(inventoryComponent.Inventory);
                     Vector3 origin = popupAnchor != null ? popupAnchor.position : transform.position;
-                    if (drops != null) RewardPopup.Show(origin, drops.Icons);
+                    if (drops != null) Rewards.Show(origin, drops.Icons);
                 }
             }
 

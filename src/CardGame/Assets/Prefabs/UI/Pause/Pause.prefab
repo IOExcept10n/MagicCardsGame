@@ -151,6 +151,7 @@ GameObject:
   - component: {fileID: 6481948703271450288}
   - component: {fileID: 3638338792012603595}
   - component: {fileID: 4284645651781424812}
+  - component: {fileID: 2524526051705350427}
   m_Layer: 5
   m_Name: Pause
   m_TagString: Untagged
@@ -233,6 +234,7 @@ MonoBehaviour:
   view: {fileID: 3638338792012603595}
   mainMenuScene: {fileID: 11400000, guid: 62c185001f7cda64aa28cbfa1c474502, type: 2}
   settings: {fileID: 2764302265088171491}
+  pauseFocus: {fileID: 2524526051705350427}
 --- !u!114 &3638338792012603595
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -260,6 +262,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: MIDIFrogs.CardGame.UI::MIDIFrogs.CardGame.Assets.Scripts.UI.Pause.PauseInputHandler
   input: {fileID: 0}
   controller: {fileID: 6481948703271450288}
+--- !u!114 &2524526051705350427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1917789889209282554}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ebe69a512bfa984c9a25d0bacbc7296, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.UI::MIDIFrogs.CardGame.Assets.Scripts.UI.Navigation.MenuFocus
+  firstSelected: {fileID: 8926505913472951839}
+  autoSelectOnKeyboardMouse: 0
 --- !u!1 &2387275455375451716
 GameObject:
   m_ObjectHideFlags: 0
@@ -1188,10 +1204,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1655325540255255072}
     m_Modifications:
-    - target: {fileID: 2820774430232205638, guid: bf48b698b5e410c4eb71885486e9e17b, type: 3}
-      propertyPath: m_Color.a
-      value: 0.87058824
-      objectReference: {fileID: 0}
     - target: {fileID: 3573155988341391654, guid: bf48b698b5e410c4eb71885486e9e17b, type: 3}
       propertyPath: m_Name
       value: SettingsWindow

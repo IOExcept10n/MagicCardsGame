@@ -154,6 +154,7 @@ MonoBehaviour:
   effectDatabase: {fileID: 11400000, guid: cbacfebbe8674b840a22f48c0e25f4b2, type: 2}
   itemDatabase: {fileID: 11400000, guid: 8a427791c44a9094482bdf8ca8512a87, type: 2}
   sceneToLoad: {fileID: 11400000, guid: 62c185001f7cda64aa28cbfa1c474502, type: 2}
+  inputAsset: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!4 &581718153
 Transform:
   m_ObjectHideFlags: 0

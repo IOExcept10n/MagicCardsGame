@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ac769fdcae9603469ec70b2fec10624, type: 3}
+  m_Name: Connect colors
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.World::MIDIFrogs.CardGame.Assets.Scripts.World.Puzzles.ConnectColors.ConnectColorsPuzzleConfig
+  prefab: {fileID: 1894839830722337650, guid: dd961eba973f11c409825c8d62fe022b, type: 3}
+  orderedPairs:
+  - color: {r: 0.6623807, g: 0.9056604, b: 0.6536134, a: 1}
+    a: {x: -0.5, y: 0.5}
+    b: {x: 0.5, y: -0.5}
+  - color: {r: 0.6037736, g: 0.17372729, b: 0.18900052, a: 1}
+    a: {x: -0.5, y: -0.5}
+    b: {x: 0.5, y: 0.5}
+  touchTolerance: 24

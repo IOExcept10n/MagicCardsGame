@@ -164,6 +164,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Cards::MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation.TargetingController
   worldCursorPrefab: {fileID: 1952924650796710728, guid: 94117bf42c4ba2249922342d559355df, type: 3}
   lineMaterial: {fileID: 2100000, guid: aeb240253c17a6c499a98ccf298fc5f5, type: 2}
+  reticlePrefab: {fileID: 1952924650796710728, guid: 62039610d961eb549b27f0db999193aa, type: 3}
+  aimAssistRadius: 1.5
+  aimAssistSmoothness: 0.5
+  reticlePickRadius: 0.4
 --- !u!1 &2543986660482306282
 GameObject:
   m_ObjectHideFlags: 0

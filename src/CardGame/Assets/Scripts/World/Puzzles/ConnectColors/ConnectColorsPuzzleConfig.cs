@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,7 +6,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Puzzles.ConnectColors
     [CreateAssetMenu(menuName = "Puzzles/Connect Colors")]
     public class ConnectColorsPuzzleConfig : PuzzleConfig
     {
-        [Serializable]
+        [System.Serializable]
         public class Pair
         {
             public Color color = Color.white;
@@ -26,13 +25,14 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Puzzles.ConnectColors
             if (prefab == null) return null;
 
             var instance = Object.Instantiate(prefab, parent);
-            var puzzle = instance.GetComponent<ConnectColorsPuzzle>();
+            var puzzle = instance.GetComponent<IPuzzle>();
             if (puzzle == null)
             {
                 Object.Destroy(instance);
                 return null;
             }
-            puzzle.Configure(orderedPairs, touchTolerance);
+            if (puzzle is IConnectColorsPuzzle configurable)
+                configurable.Configure(orderedPairs, touchTolerance);
             return puzzle;
         }
     }

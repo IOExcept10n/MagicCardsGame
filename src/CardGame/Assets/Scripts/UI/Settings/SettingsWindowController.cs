@@ -21,6 +21,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Settings
 
         [SerializeField] private InputActionReference backAction;
 
+        private SettingsService settingsService;
+
         public bool IsOpen => gameObject.activeSelf;
 
         public event Action OnClosed;
@@ -35,11 +37,20 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Settings
             if (!IsOpen) return;
             ClearContent();
             gameObject.SetActive(false);
+
+            if (settingsService != null)
+            {
+                settingsService.Controls?.Persist();
+                SettingsApplier.Apply(settingsService);
+            }
+
             OnClosed?.Invoke();
         }
 
         public void Initialize(SettingsService settings)
         {
+            settingsService = settings;
+
             foreach (var section in settings.Sections)
             {
                 CreateTab(section);

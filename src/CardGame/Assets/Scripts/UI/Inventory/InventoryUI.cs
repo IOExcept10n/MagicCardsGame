@@ -35,6 +35,11 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory
                 deck,
                 selection);
 
+            var deckGrid = new DeckGridController(
+                definitionProvider,
+                deck,
+                selection);
+
             var items = new ItemCollectionController(
                 inventory.Items,
                 selection,
@@ -48,6 +53,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory
                 deck,
                 selection,
                 cardGrid,
+                deckGrid,
                 items,
                 cardPreview);
 

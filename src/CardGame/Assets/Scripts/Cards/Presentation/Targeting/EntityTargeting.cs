@@ -3,6 +3,7 @@ using MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime;
 using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using MIDIFrogs.CardGame.Assets.Scripts.Input;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation.Targeting
 {
@@ -83,7 +84,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation.Targeting
         private void CollectTargets()
         {
             targets.Clear();
-            var all = GameObject.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None);
+            var all = Object.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None);
             foreach (var mb in all)
                 if (mb is ITargetable t && t.IsAlive)
                     targets.Add(t);
@@ -97,7 +98,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation.Targeting
             float smoothness = panel.Targeting != null ? panel.Targeting.AimAssistSmoothness : 0.5f;
             float pickRadius = panel.Targeting != null ? panel.Targeting.ReticlePickRadius : 0.4f;
 
-            Vector2 screenPos = input != null ? input.Aim : (Vector2)Input.mousePosition;
+            Vector2 screenPos = input != null ? input.Aim : Mouse.current.position.ReadValue();
             Vector3 mouseWorld = cam.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, -cam.transform.position.z));
             mouseWorld.z = player != null ? player.position.z : 0f;
 

@@ -24,5 +24,18 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Settings.Capabilities
         string IOptionsSetting.GetDisplayName(int index) => GetDisplayName(index);
 
         public void SetValueFromIndex(int index) => SetValue(index);
+
+        public bool TryGetCurrentResolution(out Resolution resolution)
+        {
+            if (resolutions.Count == 0)
+            {
+                resolution = default;
+                return false;
+            }
+            int index = Value;
+            if (index < 0 || index >= resolutions.Count) index = 0;
+            resolution = resolutions[index];
+            return true;
+        }
     }
 }

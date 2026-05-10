@@ -199,6 +199,8 @@ MonoBehaviour:
   factory: {fileID: 1577349104394145194}
   tabButtonPrefab: {fileID: 8997038937746366649, guid: bb1458126178aaa4a9e7058b6170eca5, type: 3}
   sectionViewPrefab: {fileID: 7411728414225531854, guid: 9bbe1a21b4082f943b0de05ecc0b3873, type: 3}
+  controlsSectionPrefab: {fileID: -8097081870218547629, guid: 9f9cd4bdd5fb48a4682d3592e0cd72a5, type: 3}
+  backAction: {fileID: 7727032971491509709, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!114 &1577349104394145194
 MonoBehaviour:
   m_ObjectHideFlags: 0

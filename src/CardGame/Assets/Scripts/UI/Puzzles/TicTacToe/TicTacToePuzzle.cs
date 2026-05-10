@@ -1,11 +1,13 @@
 using System;
+using MIDIFrogs.CardGame.Assets.Scripts.World.Puzzles;
+using MIDIFrogs.CardGame.Assets.Scripts.World.Puzzles.TicTacToe;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace MIDIFrogs.CardGame.Assets.Scripts.World.Puzzles.TicTacToe
+namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Puzzles.TicTacToe
 {
-    public class TicTacToePuzzle : MonoBehaviour, IPuzzle
+    public class TicTacToePuzzle : MonoBehaviour, IPuzzle, ITicTacToePuzzle
     {
         private const int Empty = 0;
         private const int Player = 1;

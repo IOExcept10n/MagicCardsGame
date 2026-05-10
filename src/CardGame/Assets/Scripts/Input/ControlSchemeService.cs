@@ -1,7 +1,7 @@
 using System;
 using UnityEngine.InputSystem;
 
-namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Navigation
+namespace MIDIFrogs.CardGame.Assets.Scripts.Input
 {
     public static class ControlSchemeService
     {

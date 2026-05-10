@@ -1,7 +1,5 @@
-using MIDIFrogs.CardGame.Assets.Scripts.UI.Navigation;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Serialization;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Input
 {

@@ -15,13 +15,14 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Puzzles.TicTacToe
             if (prefab == null) return null;
 
             var instance = Object.Instantiate(prefab, parent);
-            var puzzle = instance.GetComponent<TicTacToePuzzle>();
+            var puzzle = instance.GetComponent<IPuzzle>();
             if (puzzle == null)
             {
                 Object.Destroy(instance);
                 return null;
             }
-            puzzle.Configure(aiLookahead);
+            if (puzzle is ITicTacToePuzzle configurable)
+                configurable.Configure(aiLookahead);
             return puzzle;
         }
     }
