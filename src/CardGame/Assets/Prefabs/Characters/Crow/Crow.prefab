@@ -132,7 +132,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.FlyingMovement2D
   speedParameters: {fileID: 11400000, guid: 501ab6cf14e246b4a88107a0bc2adc8f, type: 2}
-  dashParameters: {fileID: 11400000, guid: a00975e6ec9010c418ffdad5a90378fe, type: 2}
+  dashParameters: {fileID: 11400000, guid: d34810c3c378771498d0936423405c6f, type: 2}
   obstacleMask:
     serializedVersion: 2
     m_Bits: 1

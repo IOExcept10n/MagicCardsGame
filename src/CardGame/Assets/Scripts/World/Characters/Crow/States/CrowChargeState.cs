@@ -1,25 +1,68 @@
-﻿using MIDIFrogs.CardGame.Assets.Scripts.Characters.Control.AI;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Control.AI;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Control.AI.States;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Crow.States
 {
-    class CrowChargeState : StoredState
+    internal class CrowChargeState : StoredState
     {
-        public CrowChargeState(AIContext context) : base(context) {}
+        private readonly SkillDefinition diveSkill;
+        private float elapsed;
+        private bool hasFired;
+
+        public CrowChargeState(AIContext context) : base(context)
+        {
+            diveSkill = Context.GetParameters<CrowAIParams>().DiveSkill;
+        }
+
+        public override void Enter()
+        {
+            base.Enter();
+
+            elapsed = 0f;
+            hasFired = false;
+
+            var param = Context.GetParameters<CrowAIParams>();
+            SetDelayedTransition<CrowChaseState>(param.DiveChargeDuration + param.DiveDuration);
+        }
 
         public override AIState CheckTransitions(float deltaTime)
         {
+            if (Context.Vision.PriorityTarget == null)
+                return SwitchState<CrowPatrolState>();
+
             return base.CheckTransitions(deltaTime);
         }
 
         public override AIDecision Decide(float deltaTime)
         {
-            throw new NotImplementedException();
+            var target = Context.Vision.PriorityTarget;
+            if (target == null)
+                return AIDecision.Idle;
+
+            elapsed += deltaTime;
+
+            var param = Context.GetParameters<CrowAIParams>();
+
+            if (elapsed < param.DiveChargeDuration)
+                return AIDecision.Idle;
+
+            if (!hasFired && diveSkill != null)
+            {
+                hasFired = true;
+
+                var skillCtx = new SkillContext
+                {
+                    Source = Context.Character,
+                    Direction = Context.DirectionTowardsTarget(),
+                    Target = target.Transform.gameObject
+                };
+
+                if (Context.Character.Skills.CanUseSkill(diveSkill, skillCtx))
+                    return AIDecision.UseSkill(diveSkill, skillCtx);
+            }
+
+            return AIDecision.Idle;
         }
     }
 }

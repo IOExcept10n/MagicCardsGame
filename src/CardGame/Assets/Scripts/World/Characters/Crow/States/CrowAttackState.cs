@@ -1,13 +1,6 @@
 ﻿using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Control.AI;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Control.AI.States;
-using MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Bee;
-using MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Bee.States;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Crow.States
 {

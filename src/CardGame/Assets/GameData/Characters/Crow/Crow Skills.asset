@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Configuration.SkillsCollection
   availableSkills:
   - {fileID: 11400000, guid: 37f62e58b37a2674d9f40675149526e7, type: 2}
+  - {fileID: 11400000, guid: 86530e64ef6ec444cbb7189a178dc1a6, type: 2}

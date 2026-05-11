@@ -17,3 +17,8 @@ MonoBehaviour:
   AttackRadius: 5
   DirectionChangeInterval: 30
   AttackSkill: {fileID: 11400000, guid: 37f62e58b37a2674d9f40675149526e7, type: 2}
+  DiveSkill: {fileID: 11400000, guid: 86530e64ef6ec444cbb7189a178dc1a6, type: 2}
+  DiveDecisionInterval: 2
+  DiveChance: 1
+  DiveChargeDuration: 1
+  DiveDuration: 1
