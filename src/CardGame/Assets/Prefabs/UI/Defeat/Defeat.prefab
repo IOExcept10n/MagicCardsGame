@@ -150,6 +150,7 @@ GameObject:
   - component: {fileID: 3356681591793336615}
   - component: {fileID: 2814137009980906610}
   - component: {fileID: 6277774508462242067}
+  - component: {fileID: -8181756593023084633}
   m_Layer: 5
   m_Name: Defeat
   m_TagString: Untagged
@@ -244,6 +245,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.UI::MIDIFrogs.CardGame.Assets.Scripts.UI.Defeat.DefeatView
   root: {fileID: 1917789889209282554}
+--- !u!114 &-8181756593023084633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1917789889209282554}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ebe69a512bfa984c9a25d0bacbc7296, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.UI::MIDIFrogs.CardGame.Assets.Scripts.UI.Navigation.MenuFocus
+  firstSelected: {fileID: 2387275455375451716}
+  autoSelectOnKeyboardMouse: 0
 --- !u!1 &2387275455375451716
 GameObject:
   m_ObjectHideFlags: 0

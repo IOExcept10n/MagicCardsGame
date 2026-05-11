@@ -41,7 +41,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory.Cards
             Refresh();
         }
 
-        private void Refresh()
+        public void Refresh()
         {
             var data = inventory.Cards.Select(card =>
             {

@@ -44,6 +44,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Core
         DefeatMenu,
         PauseMenu,
         Inventory,
-        Dialogue
+        Dialogue,
+        Puzzle,
     }
 }

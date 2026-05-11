@@ -9,6 +9,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Storage.Models
     {
         public bool isActive;
         public bool isOpened;
+        public bool isReleased;
         public int customState;
     }
 }

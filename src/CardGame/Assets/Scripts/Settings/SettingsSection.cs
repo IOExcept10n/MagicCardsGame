@@ -22,6 +22,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Settings
 
         public IReadOnlyList<ISetting> Settings => settings;
 
+        public virtual void ResetToDefaults() { }
+
         protected void Register(ISetting setting) => settings.Add(setting);
 
         protected ISetting<float> MakeRangeSetting(string key, float defaultValue = 0f, string displayName = null, float minValue = 0f, float maxValue = 1f)

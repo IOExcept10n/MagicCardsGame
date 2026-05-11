@@ -1,0 +1,18 @@
+{
+    "name": "Cainos.LucidEditor.Editor",
+    "rootNamespace": "",
+    "references": [
+        "GUID:1b7414ea2a2778444b38dc8eb5ba4b63"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

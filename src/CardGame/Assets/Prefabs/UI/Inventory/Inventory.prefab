@@ -213,8 +213,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.UI::MIDIFrogs.CardGame.Assets.Scripts.UI.InventoryUI.InventoryTabsView
   cardsButton: {fileID: 3279133991392201543}
-  deckButton: {fileID: 3793904828299528238}
-  itemsButton: {fileID: 3667671579761039140}
+  deckButton: {fileID: 3667671579761039140}
+  itemsButton: {fileID: 3793904828299528238}
 --- !u!114 &3478928090776588834
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -458,6 +458,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.UI::MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory.InventoryUI
   view: {fileID: 8298759910313547528}
+  interactionInputAdapter: {fileID: 0}
 --- !u!114 &8298759910313547528
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1220,7 +1221,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3d5ec3e73bdd2e40bedee06eb96b3c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.UI::MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory.Deck.View.DeckCollectionView
-  grid: {fileID: 0}
+  grid: {fileID: 2245368369861060935}
+--- !u!114 &2245368369861060935 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4350713679030946498, guid: 7e9148630de9fa2449166d2efe60e96e, type: 3}
+  m_PrefabInstance: {fileID: 2542829172601250693}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 345f0e8aa3f24114ea22d16874066982, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.UI::MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory.Cards.View.CardGridView
 --- !u!224 &4371093818582948452 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2297063424803158497, guid: 7e9148630de9fa2449166d2efe60e96e, type: 3}

@@ -1,4 +1,6 @@
-﻿using MIDIFrogs.CardGame.Assets.Scripts.Core;
+using MIDIFrogs.CardGame.Assets.Scripts.Core;
+using MIDIFrogs.CardGame.Assets.Scripts.Settings;
+using MIDIFrogs.CardGame.Assets.Scripts.UI.Navigation;
 using MIDIFrogs.CardGame.Assets.Scripts.UI.Settings;
 using UnityEngine;
 
@@ -9,16 +11,19 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Pause
         [SerializeField] private PauseView view;
         [SerializeField] private SceneReference mainMenuScene;
         [SerializeField] private SettingsWindowController settings;
+        [SerializeField] private MenuFocus pauseFocus;
 
-        public void Initialize()
+        public void Initialize(SettingsService settingsService)
         {
             ModalStateService.OnStateChanged += OnModalStateChanged;
-            settings.Initialize(new()); // TODO: Don't forget about settings.
+            settings.Initialize(settingsService);
+            settings.OnClosed += OnSettingsClosed;
         }
 
         private void OnDestroy()
         {
             ModalStateService.OnStateChanged -= OnModalStateChanged;
+            if (settings != null) settings.OnClosed -= OnSettingsClosed;
         }
 
         private void OnModalStateChanged(ModalState state)
@@ -34,14 +39,20 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Pause
                 return;
             }
 
-            if (ModalStateService.Current == ModalState.PauseMenu)
+            if (ModalStateService.Current != ModalState.PauseMenu) return;
+
+            if (settings != null && settings.IsOpen)
             {
-                ModalStateService.Exit(ModalState.PauseMenu);
+                settings.Close();
+                return;
             }
+
+            ModalStateService.Exit(ModalState.PauseMenu);
         }
 
         public void Resume()
         {
+            if (settings != null && settings.IsOpen) settings.Close();
             ModalStateService.Exit(ModalState.PauseMenu);
         }
 
@@ -52,8 +63,14 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Pause
 
         public void ExitToMainMenu()
         {
+            if (settings != null && settings.IsOpen) settings.Close();
             ModalStateService.Exit(ModalState.PauseMenu);
             SceneNavigator.LoadScene(mainMenuScene);
+        }
+
+        private void OnSettingsClosed()
+        {
+            if (pauseFocus != null) pauseFocus.ApplyFocus();
         }
     }
 }
