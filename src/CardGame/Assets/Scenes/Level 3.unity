@@ -240069,6 +240069,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a0ee9042df000a14387d0ec84d065fe9, type: 3}
+--- !u!114 &1405704718 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8777850471439960319, guid: d15952fe0ae9c63408660a2f67697026, type: 3}
+  m_PrefabInstance: {fileID: 1641920047}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 131bae989007fbc43894af1ffe91aeae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.UI::MIDIFrogs.CardGame.Assets.Scripts.UI.HUD.View.InventoryButton
 --- !u!1001 &1428770310
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -240623,6 +240634,7 @@ MonoBehaviour:
   defeat: {fileID: 756521858}
   rewardPopupPrefab: {fileID: 476590527904842868, guid: 59c6797d92adcdd4b9c191692efa7693, type: 3}
   inputAsset: {fileID: 0}
+  inventoryButton: {fileID: 1405704718}
 --- !u!1 &1871374002
 GameObject:
   m_ObjectHideFlags: 0

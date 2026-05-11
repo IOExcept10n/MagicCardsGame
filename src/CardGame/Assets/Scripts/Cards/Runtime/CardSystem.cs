@@ -126,7 +126,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime
         /// </summary>
         public void Draw(int amount)
         {
-            Debug.Log($"Drawing {amount} card(-s).");
+            //Debug.Log($"Drawing {amount} card(-s).");
 
             for (int i = 0; i < amount; i++)
             {

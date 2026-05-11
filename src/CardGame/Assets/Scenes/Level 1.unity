@@ -53593,7 +53593,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 3.4074287, y: 7.327959}
+  m_Offset: {x: 4.013813, y: 7.327959}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -53603,7 +53603,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 19.4161, y: 16.282242}
+  m_Size: {x: 18.203331, y: 16.282242}
   m_EdgeRadius: 0
 --- !u!1 &564673930
 GameObject:
@@ -58809,6 +58809,7 @@ MonoBehaviour:
   defeat: {fileID: 756521858}
   rewardPopupPrefab: {fileID: 476590527904842868, guid: 59c6797d92adcdd4b9c191692efa7693, type: 3}
   inputAsset: {fileID: 0}
+  inventoryButton: {fileID: 1857941924}
 --- !u!1001 &1726366375
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -59610,6 +59611,17 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1857941924 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8777850471439960319, guid: d15952fe0ae9c63408660a2f67697026, type: 3}
+  m_PrefabInstance: {fileID: 1641920047}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 131bae989007fbc43894af1ffe91aeae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.UI::MIDIFrogs.CardGame.Assets.Scripts.UI.HUD.View.InventoryButton
 --- !u!1 &1878362407
 GameObject:
   m_ObjectHideFlags: 0

@@ -863,6 +863,10 @@ PrefabInstance:
       propertyPath: CardSystem
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 7626387124852334629, guid: 48aa74e373760164c8096b3e4af67354, type: 3}
+      propertyPath: m_Name
+      value: Inventory
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
