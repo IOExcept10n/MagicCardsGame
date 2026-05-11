@@ -40,6 +40,16 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
         /// <param name="hand">Hand collection to render.</param>
         public void Rebuild(Hand hand)
         {
+            CardInstance previouslySelected = null;
+            foreach (var view in activeViews)
+            {
+                if (view.IsSelected)
+                {
+                    previouslySelected = view.Card;
+                    break;
+                }
+            }
+
             Clear();
 
             foreach (var card in hand)
@@ -47,6 +57,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
                 var view = Instantiate(cardPrefab, container);
                 view.Inject(controller);
                 view.Bind(card);
+                if (card == previouslySelected)
+                    view.SetSelected(true);
                 activeViews.Add(view);
             }
 
