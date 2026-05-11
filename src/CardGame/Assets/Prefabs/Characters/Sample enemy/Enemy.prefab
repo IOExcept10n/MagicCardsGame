@@ -272,6 +272,9 @@ GameObject:
   - component: {fileID: 6346098070825727726}
   - component: {fileID: 3978214568909052861}
   - component: {fileID: 4141444135562679033}
+  - component: {fileID: 7682110460028574825}
+  - component: {fileID: 4601660076076186796}
+  - component: {fileID: 4934901503197078083}
   m_Layer: 7
   m_Name: Enemy
   m_TagString: Untagged
@@ -530,3 +533,44 @@ MonoBehaviour:
   lowShake: 1
   mediumShake: 3
   largeShake: 5
+--- !u!114 &7682110460028574825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8006279672927992743}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2066dd1277e72774d9db1e39ffa8ea73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Damage.CombatComponent
+--- !u!114 &4601660076076186796
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8006279672927992743}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 076e12a860d100649bf0f498919fae85, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.EffectComponent
+--- !u!114 &4934901503197078083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8006279672927992743}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0d5843525686bc4f884eb8fa0887d80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.World::MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Drops.EnemyDropTable
+  alwaysDropSpirit: 1
+  spiritPrefab: {fileID: 4870487362730740284, guid: 1580660f6c76be744998288e13d74845, type: 3}
+  entries: []
+  rolls: 1
+  dropOffset: {x: 0, y: 0}
