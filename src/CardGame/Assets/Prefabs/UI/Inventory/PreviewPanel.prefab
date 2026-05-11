@@ -144,8 +144,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: The Cool Name
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6d099ce2b2d14254ebd165dfa7b1ccec, type: 2}
+  m_sharedMaterial: {fileID: -6468523010954407799, guid: 6d099ce2b2d14254ebd165dfa7b1ccec, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -357,8 +357,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Toggle Deck Included
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6d099ce2b2d14254ebd165dfa7b1ccec, type: 2}
+  m_sharedMaterial: {fileID: -6468523010954407799, guid: 6d099ce2b2d14254ebd165dfa7b1ccec, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -904,8 +904,8 @@ MonoBehaviour:
   m_text: Lorem IpLorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diasum
     Dolor Sit Amet, somehing else for you to show here, this text is great
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6d099ce2b2d14254ebd165dfa7b1ccec, type: 2}
+  m_sharedMaterial: {fileID: -6468523010954407799, guid: 6d099ce2b2d14254ebd165dfa7b1ccec, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

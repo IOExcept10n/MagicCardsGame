@@ -4,16 +4,25 @@ using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.World.Environment
 {
+    [RequireComponent(typeof(Collider2D))]
     public class SafeZoneTrigger : MonoBehaviour
     {
         private readonly HashSet<Character> inside = new();
+        private Collider2D checkCollider;
+
+        private void Awake()
+        {
+            checkCollider = GetComponent<Collider2D>();
+        }
+
 
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.TryGetComponent<Character>(out var character) &&
                 character.TargetLayers == Core.TargetLayers.Player)
             {
-                if (inside.Add(character))
+                //Debug.Log("Player is trying to enter safe zone");
+                if (inside.Add(character) && IsStillInside(character))
                 {
                     SafeZoneService.EnterZone(character);
                     Debug.Log("Player entered safe zone");
@@ -26,7 +35,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Environment
             if (other.TryGetComponent<Character>(out var character) &&
                 character.TargetLayers == Core.TargetLayers.Player)
             {
-                if (inside.Remove(character) && !IsStillInside(character))
+                //Debug.Log("Player is trying to exit safe zone");
+                if (!IsStillInside(character) && inside.Remove(character))
                 {
                     SafeZoneService.ExitZone(character);
                     Debug.Log("Player exited safe zone");
@@ -40,7 +50,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Environment
 
             foreach (var col in colliders)
             {
-                if (col.IsTouching(GetComponent<Collider2D>()))
+                if (col.IsTouching(checkCollider))
                     return true;
             }
 

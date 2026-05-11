@@ -52,7 +52,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
 
             if (!IsInLayerMask(collision, EnemyLayer)) return;
 
-            var destructible = collision.GetComponentInParent<IDestructible>();
+            var destructible = collision.GetComponent<IDestructible>();
             if (destructible == null || Source == null) return;
 
             Source.Combat.DealDamage(destructible, new DamageContext

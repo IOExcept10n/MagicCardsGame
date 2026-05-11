@@ -103,6 +103,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory
             }
         }
 
+        public void Open() => inventoryUIService?.Open();
+
         public void RequestClose() => inventoryUIService.Close();
     }
 }

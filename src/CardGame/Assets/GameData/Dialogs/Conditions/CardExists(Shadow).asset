@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a0f9ba110a5b774b8077f18bfa8f288, type: 3}
-  m_Name: CardExists(Lightning)
+  m_Name: CardExists(Shadow)
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Narrative::MIDIFrogs.CardGame.Assets.Scripts.Narrative.Conditions.CheckCardCondition
-  cardToCheck: {fileID: 11400000, guid: d25e1745afd3a424a8b75ef77c53cda2, type: 2}
+  cardToCheck: {fileID: 11400000, guid: 71c0500398f511a43b36b4c602570c02, type: 2}
   count: 1

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Damage;
 
@@ -23,27 +24,52 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
             Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
 
             RaycastHit2D firstHit = default;
-            IDestructible damageable = null;
+            IDestructible firstDamageable = null;
             foreach (var hit in hits)
             {
                 if (hit.collider == null) continue;
-                var d = hit.collider.GetComponentInParent<IDestructible>();
-                if (d != null) { firstHit = hit; damageable = d; break; }
+                if (hit.collider.TryGetComponent<IDestructible>(out var d)) { firstHit = hit; firstDamageable = d; break; }
             }
 
-            if (damageable != null)
+            if (firstDamageable == null) return;
+
+            var hitColliders = new HashSet<Collider2D> { firstHit.collider };
+            DealDamageAndDraw(context, firstDamageable, origin, firstHit.point);
+
+            Vector2 chainOrigin = firstHit.collider.transform.position;
+
+            for (int i = 1; i < maxTargets; i++)
             {
-                context.Source.Combat.DealDamage(damageable, new DamageContext
+                Collider2D nextCollider = null;
+                IDestructible nextDamageable = null;
+                float closestDist = float.MaxValue;
+
+                foreach (var col in Physics2D.OverlapCircleAll(chainOrigin, chainRange, enemyLayer))
                 {
-                    Amount = damage,
-                    Type = DamageType.Physical,
-                    Source = context.Source.gameObject,
-                });
-                var lightning = GameObject.Instantiate(lightningEffectPrefab);
-                lightning.Draw(origin, firstHit.point);
+                    if (col == null || hitColliders.Contains(col)) continue;
+                    if (!col.TryGetComponent<IDestructible>(out var d)) continue;
+                    float dist = Vector2.Distance(chainOrigin, (Vector2)col.transform.position);
+                    if (dist < closestDist) { closestDist = dist; nextCollider = col; nextDamageable = d; }
+                }
+
+                if (nextDamageable == null) break;
+
+                hitColliders.Add(nextCollider);
+                Vector2 nextPos = nextCollider.transform.position;
+                DealDamageAndDraw(context, nextDamageable, chainOrigin, nextPos);
+                chainOrigin = nextPos;
             }
         }
 
-
+        private void DealDamageAndDraw(SkillContext context, IDestructible target, Vector2 from, Vector2 to)
+        {
+            context.Source.Combat.DealDamage(target, new DamageContext
+            {
+                Amount = damage,
+                Type = DamageType.Physical,
+                Source = context.Source.gameObject,
+            });
+            GameObject.Instantiate(lightningEffectPrefab).Draw(from, to);
+        }
     }
 }
