@@ -4,10 +4,10 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Settings
 {
     public class GraphicsSettingsSection : SettingsSection
     {
-        public GraphicsSettingsSection(ISettingsStorage storage) : base(storage, "Graphics")
+        public GraphicsSettingsSection(ISettingsStorage storage) : base(storage, "Графика")
         {
-            Fullscreen = MakeSetting(nameof(Fullscreen), DefaultSettings.Fullscreen);
-            ResolutionIndex = new ResolutionSetting($"{nameof(GraphicsSettingsSection)}.{nameof(ResolutionIndex)}", "Resolution", storage);
+            Fullscreen = MakeSetting(nameof(Fullscreen), DefaultSettings.Fullscreen, "Полноэкранный режим");
+            ResolutionIndex = new ResolutionSetting($"{nameof(GraphicsSettingsSection)}.{nameof(ResolutionIndex)}", "Разрешение", storage);
             Register(ResolutionIndex);
         }
 

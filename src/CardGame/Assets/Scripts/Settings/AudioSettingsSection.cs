@@ -3,12 +3,12 @@
     public class AudioSettingsSection : SettingsSection
     {
         public AudioSettingsSection(ISettingsStorage storage)
-            : base(storage, "Audio")
+            : base(storage, "Аудио")
         {
-            MasterVolume = MakeRangeSetting(nameof(MasterVolume), DefaultSettings.MasterVolume);
-            MusicVolume = MakeRangeSetting(nameof(MusicVolume), DefaultSettings.MusicVolume);
-            SfxVolume = MakeRangeSetting(nameof(SfxVolume), DefaultSettings.SfxVolume);
-            Mute = MakeSetting(nameof(Mute), DefaultSettings.Mute);
+            MasterVolume = MakeRangeSetting(nameof(MasterVolume), DefaultSettings.MasterVolume, "Общая громкость");
+            MusicVolume = MakeRangeSetting(nameof(MusicVolume), DefaultSettings.MusicVolume, "Громкость музыки");
+            SfxVolume = MakeRangeSetting(nameof(SfxVolume), DefaultSettings.SfxVolume, "Громкость эффектов");
+            Mute = MakeSetting(nameof(Mute), DefaultSettings.Mute, "Выключить звук");
         }
 
         public ISetting<float> MasterVolume { get; }

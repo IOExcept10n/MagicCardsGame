@@ -16,7 +16,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Settings.Controls
             ISettingsStorage storage,
             InputActionAsset asset,
             IBindingOverrideStorage overrideStorage)
-            : base(storage, "Controls")
+            : base(storage, "Управление")
         {
             this.asset = asset;
             this.overrideStorage = overrideStorage;

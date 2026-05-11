@@ -18,6 +18,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Settings
         [SerializeField] private Button tabButtonPrefab;
         [SerializeField] private SettingsSectionView sectionViewPrefab;
         [SerializeField] private SettingsControlsSectionView controlsSectionPrefab;
+        [SerializeField] private Button resetButton;
 
         [SerializeField] private InputActionReference backAction;
 
@@ -66,6 +67,9 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Settings
                 backAction.action.performed += OnBack;
                 backAction.action.Enable();
             }
+
+            if (resetButton != null)
+                resetButton.onClick.AddListener(OnReset);
         }
 
         private void OnDisable()
@@ -74,6 +78,9 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Settings
             {
                 backAction.action.performed -= OnBack;
             }
+
+            if (resetButton != null)
+                resetButton.onClick.RemoveListener(OnReset);
         }
 
         private void OnBack(InputAction.CallbackContext _)
@@ -88,6 +95,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Settings
             tabButton.GetComponentInChildren<TMP_Text>().text = section.Category;
             tabButton.onClick.AddListener(() => ShowSection(section));
         }
+
+        private void OnReset() => settingsService.ResetAll();
 
         private void ShowSection(SettingsSection section)
         {

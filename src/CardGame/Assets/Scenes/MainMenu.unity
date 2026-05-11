@@ -1032,7 +1032,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3722684553773627840, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
       propertyPath: m_text
-      value: New Game
+      value: "\u041D\u043E\u0432\u0430\u044F \u0438\u0433\u0440\u0430"
       objectReference: {fileID: 0}
     - target: {fileID: 3722684553773627840, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
       propertyPath: m_fontSize
@@ -1156,9 +1156,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4202891816491710864, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
       propertyPath: m_text
-      value: 'Continue
-
-'
+      value: "\u041F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u0442\u044C"
       objectReference: {fileID: 0}
     - target: {fileID: 4202891816491710864, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
       propertyPath: m_fontSize
@@ -1267,6 +1265,10 @@ PrefabInstance:
     - target: {fileID: 4851025238203457163, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4947275638962057091, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
+      propertyPath: m_text
+      value: "\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438"
       objectReference: {fileID: 0}
     - target: {fileID: 4947275638962057091, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
       propertyPath: m_fontSize
@@ -1391,6 +1393,10 @@ PrefabInstance:
     - target: {fileID: 5784596630780261411, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -0.00023842
+      objectReference: {fileID: 0}
+    - target: {fileID: 5910952691045721254, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
+      propertyPath: m_text
+      value: "\u0412\u044B\u0445\u043E\u0434"
       objectReference: {fileID: 0}
     - target: {fileID: 5910952691045721254, guid: 7278302e8b661cc49aa15ab8b50dfb4a, type: 3}
       propertyPath: m_fontSize
