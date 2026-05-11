@@ -30761,6 +30761,8 @@ MonoBehaviour:
   interactionUI: {fileID: 1641920048}
   pause: {fileID: 1641920049}
   defeat: {fileID: 756521858}
+  rewardPopupPrefab: {fileID: 476590527904842868, guid: 59c6797d92adcdd4b9c191692efa7693, type: 3}
+  inputAsset: {fileID: 0}
 --- !u!1 &1940462775
 GameObject:
   m_ObjectHideFlags: 0
