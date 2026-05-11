@@ -240155,6 +240155,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Gameplay Canvas
       objectReference: {fileID: 0}
+    - target: {fileID: 6074108760311117036, guid: d15952fe0ae9c63408660a2f67697026, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8565718403757718802, guid: d15952fe0ae9c63408660a2f67697026, type: 3}
       propertyPath: interactionInputAdapter
       value: 

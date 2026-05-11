@@ -23,7 +23,7 @@ GameObject:
   - component: {fileID: 6950230564595701640}
   - component: {fileID: 1364556842819228816}
   - component: {fileID: 5028932094429586046}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Crow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -62,7 +62,7 @@ Rigidbody2D:
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 1
-  m_Material: {fileID: 6200000, guid: 568b89a531001934d9754012c9c1f80e, type: 2}
+  m_Material: {fileID: 6200000, guid: db999f6679aa33340a6bee9e7a1aac8e, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -72,7 +72,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!61 &3640922973989447701
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -83,7 +83,7 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: db999f6679aa33340a6bee9e7a1aac8e, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -107,7 +107,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.15129471, y: -0.33442688}
+  m_Offset: {x: -0.154953, y: -0.26494026}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -117,7 +117,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.0207291, y: 0.69869995}
+  m_Size: {x: 1.0134125, y: 0.73527145}
   m_EdgeRadius: 0
 --- !u!114 &8094321803385687542
 MonoBehaviour:
@@ -131,8 +131,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6eb233a08a6250e42ad508da2802b8c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.FlyingMovement2D
-  speedParameters: {fileID: 0}
-  dashParameters: {fileID: 0}
+  speedParameters: {fileID: 11400000, guid: 501ab6cf14e246b4a88107a0bc2adc8f, type: 2}
+  dashParameters: {fileID: 11400000, guid: a00975e6ec9010c418ffdad5a90378fe, type: 2}
   obstacleMask:
     serializedVersion: 2
     m_Bits: 1
@@ -184,7 +184,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b78881b6ccf0ea54088479db5f1d518f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Health.HealthComponent
-  parameters: {fileID: 0}
+  parameters: {fileID: 11400000, guid: 4169672874356e849859e394c6f2678f, type: 2}
 --- !u!114 &3840054024541264966
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -236,12 +236,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57788efe7edc72145bf5311b229f37cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.FeedbackController
-  baseFeedbackProfile: {fileID: 0}
-  animationPlayer: {fileID: 0}
-  cameraShakePlayer: {fileID: 0}
+  baseFeedbackProfile: {fileID: 11400000, guid: 4c18c1dac42bd774988556173676cdfe, type: 2}
+  animationPlayer: {fileID: 981905168962581872}
+  cameraShakePlayer: {fileID: 1364556842819228816}
   postprocessingPlayer: {fileID: 0}
-  soundEffectPlayer: {fileID: 0}
-  visualEffectPlayer: {fileID: 0}
+  soundEffectPlayer: {fileID: 1812217420518208901}
+  visualEffectPlayer: {fileID: 423485698297657947}
 --- !u!114 &6950230564595701640
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -347,7 +347,7 @@ GameObject:
   - component: {fileID: 35489688829856089}
   - component: {fileID: 1812217420518208901}
   - component: {fileID: 423485698297657947}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Avatar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -418,7 +418,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4285408029963660783, guid: a5ebae751124a9f408e708ed9b67b6c2, type: 3}
+  m_Sprite: {fileID: 3342775206281480357, guid: a5ebae751124a9f408e708ed9b67b6c2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

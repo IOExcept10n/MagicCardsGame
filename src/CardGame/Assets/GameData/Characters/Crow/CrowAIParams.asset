@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcef462fe147c2348a69c591022d17e2, type: 3}
+  m_Name: CrowAIParams
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.World::MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Crow.CrowAIParams
+  IdleDuration: 0
+  PatrolDuration: 10
+  AttackRadius: 5
+  DirectionChangeInterval: 30
+  AttackSkill: {fileID: 11400000, guid: 37f62e58b37a2674d9f40675149526e7, type: 2}

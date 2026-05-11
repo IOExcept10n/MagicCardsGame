@@ -11,7 +11,8 @@ using System.Threading.Tasks;
 namespace MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Crow.States
 {
     internal class CrowChaseState : ChaseState
-    {
+    { 
+        //тут вызываем рывок
         public CrowChaseState(AIContext context) : base(context) {}
 
         public override AIState CheckTransitions(float deltaTime)

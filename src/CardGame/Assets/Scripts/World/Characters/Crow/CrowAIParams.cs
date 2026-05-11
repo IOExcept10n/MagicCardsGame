@@ -11,6 +11,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Crow
 
         public float AttackRadius;
 
+        public float DirectionChangeInterval = 3f;
+
         public SkillDefinition AttackSkill;
     }
 }
