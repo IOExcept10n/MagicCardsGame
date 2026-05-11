@@ -51572,7 +51572,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1417126715660350473, guid: db3033d1b9a69204ebc8a3bc98f3c254, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 1417126715660350473, guid: db3033d1b9a69204ebc8a3bc98f3c254, type: 3}
       propertyPath: m_LocalRotation.w
@@ -53059,6 +53059,10 @@ PrefabInstance:
       propertyPath: loot.cards.Array.data[0].card
       value: 
       objectReference: {fileID: 11400000, guid: d25e1745afd3a424a8b75ef77c53cda2, type: 2}
+    - target: {fileID: 7122836408885901165, guid: b57f77a5ba2a0934e815b53f049e31f8, type: 3}
+      propertyPath: loot.cards.Array.data[0].count
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

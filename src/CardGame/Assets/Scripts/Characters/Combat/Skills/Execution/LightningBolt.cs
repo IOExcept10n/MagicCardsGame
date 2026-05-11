@@ -27,8 +27,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
             foreach (var hit in hits)
             {
                 if (hit.collider == null) continue;
-                var d = hit.collider.GetComponentInParent<IDestructible>();
-                if (d != null) { firstHit = hit; damageable = d; break; }
+                if (hit.collider.TryGetComponent<IDestructible>(out var d)) { firstHit = hit; damageable = d; break; }
             }
 
             if (damageable != null)
