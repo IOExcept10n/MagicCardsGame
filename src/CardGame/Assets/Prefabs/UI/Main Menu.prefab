@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5980156624612905744}
   - component: {fileID: 7584907851167331322}
   - component: {fileID: 3954478827537972373}
+  - component: {fileID: 5889693796684452616}
   m_Layer: 5
   m_Name: Main Menu
   m_TagString: Untagged
@@ -57,6 +58,7 @@ MonoBehaviour:
   view: {fileID: 5980156624612905744}
   animator: {fileID: 3954478827537972373}
   newGameAsset: {fileID: 11400000, guid: 929dbf9045a04de4bb513a2b8dbfa369, type: 2}
+  inputAsset: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!114 &5980156624612905744
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -111,6 +113,20 @@ MonoBehaviour:
   slideOffsetX: -300
   delayBetweenButtons: 0.1
   parallelSlideCount: 2
+--- !u!114 &5889693796684452616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 774292886898965237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ebe69a512bfa984c9a25d0bacbc7296, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.UI::MIDIFrogs.CardGame.Assets.Scripts.UI.Navigation.MenuFocus
+  firstSelected: {fileID: 7782799479638811687}
+  autoSelectOnKeyboardMouse: 0
 --- !u!1 &1002472230600346464
 GameObject:
   m_ObjectHideFlags: 0

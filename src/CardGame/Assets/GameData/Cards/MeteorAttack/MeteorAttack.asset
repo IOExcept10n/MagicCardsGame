@@ -17,7 +17,7 @@ MonoBehaviour:
   icon: {fileID: -1796461765, guid: 7810966f0f690954c87305933cabf2b0, type: 3}
   type: 1
   description: Summons a meteor from the sky towards an indicated direction
-  cost: 0
+  cost: 2
   execution: {fileID: 11400000, guid: 335e2eddb8f54ed44af44e9bdbf1b0f3, type: 2}
   tags: 0
   targetingType: 3

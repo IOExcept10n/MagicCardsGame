@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Serialization;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Input
 {
@@ -57,6 +56,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Input
         private void OnControlsChanged(PlayerInput input)
         {
             UpdateControlScheme();
+            ControlSchemeService.Notify(input);
         }
 
         private void UpdateControlScheme()

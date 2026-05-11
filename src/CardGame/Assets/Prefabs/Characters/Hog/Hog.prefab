@@ -307,6 +307,7 @@ GameObject:
   - component: {fileID: -6670655762870524202}
   - component: {fileID: 5685592429170390949}
   - component: {fileID: 3865821515399682754}
+  - component: {fileID: -7300809418711448083}
   m_Layer: 7
   m_Name: Hog
   m_TagString: Untagged
@@ -606,3 +607,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 076e12a860d100649bf0f498919fae85, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.EffectComponent
+--- !u!114 &-7300809418711448083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7399871479121567891}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0d5843525686bc4f884eb8fa0887d80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.World::MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Drops.EnemyDropTable
+  alwaysDropSpirit: 1
+  spiritPrefab: {fileID: 4870487362730740284, guid: 1580660f6c76be744998288e13d74845, type: 3}
+  entries: []
+  rolls: 1
+  dropOffset: {x: 0, y: 0}

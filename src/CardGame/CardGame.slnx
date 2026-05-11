@@ -15,8 +15,8 @@
   <Project Path="Assembly-CSharp-Editor.csproj" />
   <Project Path="MIDIFrogs.CardGame.UI.csproj" />
   <Project Path="DOTween.Modules.csproj" />
-  <Project Path="Cainos.LucidEditor.Editor.csproj" />
   <Project Path="MIDIFrogs.CardGame.Settings.csproj" />
+  <Project Path="Cainos.LucidEditor.Editor.csproj" />
   <Project Path="Cainos.PixelArtPlatformer.Editor.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
   <Project Path="Cainos.PixelArtPlatformer.csproj" />

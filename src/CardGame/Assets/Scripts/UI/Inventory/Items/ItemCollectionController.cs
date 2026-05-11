@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using MIDIFrogs.CardGame.Assets.Scripts.Inventory;
 using MIDIFrogs.CardGame.Assets.Scripts.Inventory.Items;
 using MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory.Items.View;
@@ -13,6 +13,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory.Items
         private readonly SelectionController selection;
         private readonly IItemDefinitionProvider provider;
 
+        private ItemCollectionView view;
+
         public ItemCollectionController(
             IItemInventory inventory,
             SelectionController selection,
@@ -25,7 +27,14 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory.Items
 
         public void Initialize(ItemCollectionView view)
         {
+            this.view = view;
             view.Grid.OnItemClicked += OnItemClicked;
+            Refresh();
+        }
+
+        public void Refresh()
+        {
+            if (view == null) return;
 
             var data = inventory.Items.Select(item =>
             {

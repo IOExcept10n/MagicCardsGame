@@ -17,7 +17,7 @@ MonoBehaviour:
   icon: {fileID: 8450945236516642313, guid: 84b3c3c997271794cbca0163f3625df1, type: 3}
   type: 2
   description: Instantly heals a small amount of health
-  cost: 0
+  cost: 1
   execution: {fileID: 11400000, guid: d371b221e6cd62a46bd08637d4e5ff27, type: 2}
   tags: 0
   targetingType: 1

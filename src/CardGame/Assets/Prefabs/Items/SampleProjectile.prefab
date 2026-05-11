@@ -110,6 +110,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 528866c99e34bcf48b3dc4a72b22cfad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution.Projectile
+  environmentLayer:
+    serializedVersion: 2
+    m_Bits: 1
 --- !u!1 &3463818278995659603
 GameObject:
   m_ObjectHideFlags: 0

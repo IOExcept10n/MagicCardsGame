@@ -15,9 +15,9 @@ MonoBehaviour:
   id: ShadowCloning
   title: Shadow Cloning
   icon: {fileID: -9015098888401658424, guid: 7a1abbed43bd74444a4b38496be1ad0f, type: 3}
-  type: 0
-  description: 
-  cost: 0
-  execution: {fileID: 11400000, guid: 638d9ece6ea0cf44081d1807b7984a30, type: 2}
+  type: 4
+  description: Clones next card in deck
+  cost: 1
+  execution: {fileID: 11400000, guid: 04c6647f7880db748aaebffee99a6291, type: 2}
   tags: 0
   targetingType: 1

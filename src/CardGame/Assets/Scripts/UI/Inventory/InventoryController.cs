@@ -12,6 +12,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory
         private readonly SelectionController selection;
 
         private readonly CardGridController cardGrid;
+        private readonly DeckGridController deckGrid;
         private readonly ItemCollectionController items;
         private readonly CardPreviewController cardPreview;
 
@@ -22,12 +23,14 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory
             DeckController deck,
             SelectionController selection,
             CardGridController cardGrid,
+            DeckGridController deckGrid,
             ItemCollectionController items,
             CardPreviewController cardPreview)
         {
             this.deck = deck;
             this.selection = selection;
             this.cardGrid = cardGrid;
+            this.deckGrid = deckGrid;
             this.items = items;
             this.cardPreview = cardPreview;
         }
@@ -39,6 +42,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory
             view.Tabs.OnTabSelected += OnTabChanged;
 
             cardGrid.Initialize(view.CardCollectionView.Grid);
+            deckGrid.Initialize(view.DeckView.Grid);
             items.Initialize(view.ItemCollectionView);
             cardPreview.Initialize(selection, view.CardPreview);
 
@@ -50,13 +54,16 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory
             selection.Clear();
             currentTab = tab;
             view.ShowTab(tab);
+            RefreshTab(tab);
         }
 
         public void OnOpen()
         {
             selection.Clear();
             view.Open();
+            currentTab = InventoryTab.Cards;
             view.ShowTab(InventoryTab.Cards);
+            RefreshTab(InventoryTab.Cards);
         }
 
         public bool CanClose() => deck.IsValid();
@@ -71,12 +78,30 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory
         {
             currentTab = (InventoryTab)(((int)currentTab + 1) % 3);
             view.ShowTab(currentTab);
+            RefreshTab(currentTab);
         }
 
         public void PrevTab()
         {
             currentTab = (InventoryTab)(((int)currentTab + 2) % 3);
             view.ShowTab(currentTab);
+            RefreshTab(currentTab);
+        }
+
+        private void RefreshTab(InventoryTab tab)
+        {
+            switch (tab)
+            {
+                case InventoryTab.Cards:
+                    cardGrid.Refresh();
+                    break;
+                case InventoryTab.Deck:
+                    deckGrid.Refresh();
+                    break;
+                case InventoryTab.Items:
+                    items.Refresh();
+                    break;
+            }
         }
     }
 }

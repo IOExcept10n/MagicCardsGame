@@ -1,8 +1,7 @@
 using System;
-using UnityEngine;
-using Cysharp.Threading.Tasks;
-using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Damage;
 using System.Collections.Generic;
+using UnityEngine;
+using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Damage;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
 {
@@ -12,128 +11,65 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
         [SerializeField] private float damage = 50f;
         [SerializeField] private LightningEffect lightningEffectPrefab;
         [SerializeField] private LayerMask enemyLayer;
-
-        [SerializeField] private int maxTargets = 4;
-        [SerializeField] private float chainRange = 5f;
+        [SerializeField] private int maxTargets = 3;
+        [SerializeField] private float chainRange = 3f;
         [SerializeField] private float firstHitRange = 5f;
-        [SerializeField] private float delayBetweenHits = 0.05f;
 
         protected override void Perform(SkillContext context)
-        {
-            ChainLightningAsync(context).Forget();
-        }
-
-        private async UniTaskVoid ChainLightningAsync(SkillContext context)
         {
             Vector2 origin = context.Source.transform.position;
             Vector2 forward = context.Direction?.normalized ?? Vector2.right;
 
-            HashSet<GameObject> hitTargets = new HashSet<GameObject>();
+            var hits = Physics2D.RaycastAll(origin, forward, firstHitRange, enemyLayer);
+            Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
 
-            var firstHit = FindFirstTarget(origin, forward, hitTargets);
-
-            if (firstHit == null)
+            RaycastHit2D firstHit = default;
+            IDestructible firstDamageable = null;
+            foreach (var hit in hits)
             {
-                Debug.Log("Lightning Bolt found no targets.");
-                return;
+                if (hit.collider == null) continue;
+                if (hit.collider.TryGetComponent<IDestructible>(out var d)) { firstHit = hit; firstDamageable = d; break; }
             }
 
-            Strike(context, origin, firstHit, hitTargets);
+            if (firstDamageable == null) return;
 
-            Vector2 lastPoint = firstHit.transform.position;
+            var hitColliders = new HashSet<Collider2D> { firstHit.collider };
+            DealDamageAndDraw(context, firstDamageable, origin, firstHit.point);
+
+            Vector2 chainOrigin = firstHit.collider.transform.position;
 
             for (int i = 1; i < maxTargets; i++)
             {
-                await UniTask.Delay(TimeSpan.FromSeconds(delayBetweenHits),
-                    cancellationToken: context.Source.GetCancellationTokenOnDestroy());
+                Collider2D nextCollider = null;
+                IDestructible nextDamageable = null;
+                float closestDist = float.MaxValue;
 
-                var nextHit = FindNextTarget(lastPoint, hitTargets);
-
-                if (nextHit == null)
+                foreach (var col in Physics2D.OverlapCircleAll(chainOrigin, chainRange, enemyLayer))
                 {
-                    Debug.Log($"Lightning Bolt chain ended after hitting {i} targets.");
-                    break;
+                    if (col == null || hitColliders.Contains(col)) continue;
+                    if (!col.TryGetComponent<IDestructible>(out var d)) continue;
+                    float dist = Vector2.Distance(chainOrigin, (Vector2)col.transform.position);
+                    if (dist < closestDist) { closestDist = dist; nextCollider = col; nextDamageable = d; }
                 }
 
-                Strike(context, lastPoint, nextHit, hitTargets);
+                if (nextDamageable == null) break;
 
-                lastPoint = nextHit.transform.position;
+                hitColliders.Add(nextCollider);
+                Vector2 nextPos = nextCollider.transform.position;
+                DealDamageAndDraw(context, nextDamageable, chainOrigin, nextPos);
+                chainOrigin = nextPos;
             }
-
         }
 
-        private Collider2D FindFirstTarget(Vector2 origin, Vector2 direction, HashSet<GameObject> hitTargets)
+        private void DealDamageAndDraw(SkillContext context, IDestructible target, Vector2 from, Vector2 to)
         {
-            var hits = Physics2D.RaycastAll(origin, direction, firstHitRange, enemyLayer);
-
-            foreach (var hit in hits)
-            {
-                if (IsValidTarget(hit.collider, hitTargets))
-                    return hit.collider;
-            }
-
-            return null;
-        }
-
-        private bool IsValidTarget(Collider2D collider, HashSet<GameObject> hitTargets)
-        {
-            if (collider == null)
-            {
-                return false;
-            }
-
-            if (hitTargets.Contains(collider.gameObject))
-            {
-                return false;
-            }
-
-            return collider.TryGetComponent<IDestructible>(out _);
-        }
-
-        private void Strike(SkillContext context, Vector2 startPoint, Collider2D target, HashSet<GameObject> hitTargets)
-        {
-            if (!target.TryGetComponent<IDestructible>(out var damageable))
-                return;
-
-            hitTargets.Add(target.gameObject);
-
-            context.Source.Combat.DealDamage(damageable, new DamageContext
+            context.Source.Combat.DealDamage(target, new DamageContext
             {
                 Amount = damage,
                 Type = DamageType.Physical,
                 Source = context.Source.gameObject,
-                //DeltaTime = 0f,
-                //IsTimeBased = false
             });
-
-            var lightning = GameObject.Instantiate(lightningEffectPrefab);
-            lightning.Draw(startPoint, target.transform.position);
-        }
-
-        private Collider2D FindNextTarget(Vector2 lastPoint, HashSet<GameObject> hitTargets)
-        {
-            var colliders = Physics2D.OverlapCircleAll(lastPoint, chainRange, enemyLayer);
-
-            Collider2D closest = null;
-            float closestDistance = float.MaxValue;
-
-            foreach (var collider in colliders)
-            {
-                if (!IsValidTarget(collider, hitTargets))
-                {
-                    continue;
-                }
-
-                float distance = Vector2.Distance(lastPoint, collider.transform.position);
-
-                if (distance < closestDistance)
-                {
-                    closestDistance = distance;
-                    closest = collider;
-                }
-            }
-
-            return closest;
+            GameObject.Instantiate(lightningEffectPrefab).Draw(from, to);
         }
     }
 }

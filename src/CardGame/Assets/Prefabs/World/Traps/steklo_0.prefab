@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4564977653270383150}
   - component: {fileID: 8531601199208704287}
   - component: {fileID: 3000875312477036849}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: steklo_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}

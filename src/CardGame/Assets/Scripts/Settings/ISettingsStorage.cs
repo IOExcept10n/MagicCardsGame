@@ -8,5 +8,6 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Settings
     {
         T Load<T>(string key, T defaultValue);
         void Save<T>(string key, T value);
+        bool HasKey(string key);
     }
 }

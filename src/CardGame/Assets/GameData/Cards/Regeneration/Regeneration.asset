@@ -17,7 +17,7 @@ MonoBehaviour:
   icon: {fileID: 9177173282194590270, guid: 5de99d0915f7e0b438d1af7c1607a663, type: 3}
   type: 2
   description: 'Regenerates a small amount of health per second '
-  cost: 0
+  cost: 1
   execution: {fileID: 11400000, guid: c87ca5b6416be024abfc8719aa96ce56, type: 2}
   tags: 0
   targetingType: 1
