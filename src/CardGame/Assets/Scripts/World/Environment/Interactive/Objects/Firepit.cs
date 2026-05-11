@@ -28,6 +28,6 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Interactive.Object
             Debug.Log("Game saved successfully!");
         }
 
-        public override string GetPrompt() => "{0} to rest and save.";
+        public override string GetPrompt() => "Нажмите {0}, чтобы сохранить игру и отдохнуть.";
     }
 }

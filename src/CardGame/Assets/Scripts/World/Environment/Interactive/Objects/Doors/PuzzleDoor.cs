@@ -8,7 +8,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Interactive.Object
     {
         [SerializeField] private PuzzleConfig puzzle;
 
-        public override string GetPrompt() => isOpened ? null : "{0} to attempt the puzzle.";
+        public override string GetPrompt() => isOpened ? null : "Нажмите {0}, чтобы попробовать решить головоломку.";
 
         public override void Interact(Character player)
         {

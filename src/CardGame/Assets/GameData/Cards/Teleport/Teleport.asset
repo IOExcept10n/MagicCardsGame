@@ -13,10 +13,15 @@ MonoBehaviour:
   m_Name: Teleport
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Cards::MIDIFrogs.CardGame.Assets.Scripts.Cards.Data.CardDefinition
   id: Teleport
-  title: Teleport
+  title: "\u041F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0441\u0442\u0432\u0435\u043D\u043D\u044B\u0439
+    \u0421\u043A\u0430\u0447\u043E\u043A"
   icon: {fileID: -5474351944236781758, guid: d10de50c38c725f4c99f3fb879461f15, type: 3}
   type: 3
-  description: Teleports to specified place
+  description: "\u0422\u0438\u043F: \u041C\u0430\u043D\u0451\u0432\u0440\r\n\u041F\u0440\u0438\u043C\u0435\u043D\u0435\u043D\u0438\u0435:
+    \u0412\u044B\u0431\u043E\u0440 \u043C\u0435\u0441\u0442\u0430\r\n\u041E\u043F\u0438\u0441\u0430\u043D\u0438\u0435:
+    \u0422\u0435\u043B\u0435\u043F\u043E\u0440\u0442\u0438\u0440\u0443\u0435\u0442
+    \u0433\u0435\u0440\u043E\u044F \u0432 \u0443\u043A\u0430\u0437\u0430\u043D\u043D\u0443\u044E
+    \u0442\u043E\u0447\u043A\u0443.\r\n"
   cost: 2
   execution: {fileID: 11400000, guid: 8a9fe158ca4d6f14ba28a705dc294cc3, type: 2}
   tags: 0

@@ -11,6 +11,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Interactive.Object
         [SerializeField] protected GameObject openedVisual;
         [SerializeField] protected Animator animator;
         [SerializeField] protected string openTrigger = "Open";
+        [SerializeField] protected string closeTrigger = "Close";
 
         protected bool isOpened;
 
@@ -29,6 +30,12 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Interactive.Object
             ApplyOpen(animate: false);
         }
 
+        public virtual void Close(bool animate = true)
+        {
+            if (!isOpened) return;
+            ApplyClose(animate);
+        }
+
         protected void ApplyOpen(bool animate)
         {
             isOpened = true;
@@ -40,6 +47,22 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Interactive.Object
             {
                 if (animate && !string.IsNullOrEmpty(openTrigger))
                     animator.SetTrigger(openTrigger);
+                else if (!animate)
+                    animator.Update(10f);
+            }
+        }
+
+        protected void ApplyClose(bool animate)
+        {
+            isOpened = false;
+            if (blockingCollider != null) blockingCollider.enabled = true;
+            if (closedVisual != null) closedVisual.SetActive(true);
+            if (openedVisual != null) openedVisual.SetActive(false);
+
+            if (animator != null)
+            {
+                if (animate && !string.IsNullOrEmpty(closeTrigger))
+                    animator.SetTrigger(closeTrigger);
                 else if (!animate)
                     animator.Update(10f);
             }

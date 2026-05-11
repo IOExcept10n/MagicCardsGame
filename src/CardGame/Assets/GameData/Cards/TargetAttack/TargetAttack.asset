@@ -13,10 +13,14 @@ MonoBehaviour:
   m_Name: TargetAttack
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Cards::MIDIFrogs.CardGame.Assets.Scripts.Cards.Data.CardDefinition
   id: Sample.TargetAttack
-  title: Targeted Attack
+  title: "\u041A\u0430\u0440\u0430\u044E\u0449\u0438\u0439 \u0423\u0434\u0430\u0440"
   icon: {fileID: -5155119053568205102, guid: 84b3c3c997271794cbca0163f3625df1, type: 3}
   type: 1
-  description: Hits selected character.
+  description: "\u0422\u0438\u043F: \u0410\u0442\u0430\u043A\u0430\r\n\u041F\u0440\u0438\u043C\u0435\u043D\u0435\u043D\u0438\u0435:
+    \u0412\u044B\u0431\u043E\u0440 \u0441\u0443\u0449\u0435\u0441\u0442\u0432\u0430\r\n\u041E\u043F\u0438\u0441\u0430\u043D\u0438\u0435:
+    \u041D\u0430\u043D\u043E\u0441\u0438\u0442 \u043C\u043E\u0449\u043D\u044B\u0439
+    \u0443\u0434\u0430\u0440 \u043F\u043E \u0432\u044B\u0431\u0440\u0430\u043D\u043D\u043E\u0439
+    \u0446\u0435\u043B\u0438."
   cost: 1
   execution: {fileID: 11400000, guid: 157019b7d2219c541a9ebd78e8e94b97, type: 2}
   tags: 0

@@ -9,10 +9,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 165030236289805072}
-  - component: {fileID: 4770965869324278885}
   - component: {fileID: 7277095276941365309}
+  - component: {fileID: 1795333798938621398}
   m_Layer: 0
-  m_Name: Door
+  m_Name: Tutorial door
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -33,27 +33,9 @@ Transform:
   m_Children:
   - {fileID: 893399753742964167}
   - {fileID: 919403401011046501}
+  - {fileID: 953592842202850773}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4770965869324278885
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2596522604237443516}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a21726c82bf3bc04089c347603757739, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: MIDIFrogs.CardGame.World::MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Interactive.Objects.Doors.PuzzleDoor
-  id: 163b0cba-6983-4d71-a7b5-0e90f4800094
-  blockingCollider: {fileID: 7277095276941365309}
-  closedVisual: {fileID: 8284811365787308114}
-  openedVisual: {fileID: 6172434454348613795}
-  animator: {fileID: 0}
-  openTrigger: Open
-  puzzle: {fileID: 11400000, guid: 51dbca9a8a9d5ab4a86fc3c4cba770de, type: 2}
 --- !u!61 &7277095276941365309
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -100,6 +82,120 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.1081467, y: 4.0641537}
   m_EdgeRadius: 0
+--- !u!114 &1795333798938621398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2596522604237443516}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e34d6813ad6cc304dae6d446a1b2dc86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.World::MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Interactive.Objects.Doors.TutorialPuzzleArenaDoor
+  id: 
+  blockingCollider: {fileID: 7277095276941365309}
+  closedVisual: {fileID: 8284811365787308114}
+  openedVisual: {fileID: 6172434454348613795}
+  animator: {fileID: 0}
+  openTrigger: Open
+  closeTrigger: Close
+  puzzle: {fileID: 11400000, guid: 51dbca9a8a9d5ab4a86fc3c4cba770de, type: 2}
+  area: {fileID: 3817515738395216159}
+--- !u!1 &7373008110191785688
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 953592842202850773}
+  - component: {fileID: 5512504035782893192}
+  - component: {fileID: 3817515738395216159}
+  m_Layer: 11
+  m_Name: Enemy area
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &953592842202850773
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7373008110191785688}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 11.01, y: 8.01, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 165030236289805072}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &5512504035782893192
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7373008110191785688}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -2.382843, y: 0.52422523}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 19.300217, y: 8.91103}
+  m_EdgeRadius: 0
+--- !u!114 &3817515738395216159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7373008110191785688}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f0fa26e9ff4c6049b7daf707686c196, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.World::MIDIFrogs.CardGame.Assets.Scripts.World.Environment.EnemyArea
+  enemyMask: 24
+  rescanInterval: 0.5
 --- !u!1001 &5076639349010314503
 PrefabInstance:
   m_ObjectHideFlags: 0

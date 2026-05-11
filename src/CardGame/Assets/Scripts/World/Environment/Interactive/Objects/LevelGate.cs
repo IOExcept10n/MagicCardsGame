@@ -12,6 +12,6 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Interactive.Object
 
         public override void Interact(Character player) => SaveManager.Instance.TransitionToScene(nextLevel, targetCheckpointId);
 
-        public override string GetPrompt() => "{0} to get to next level...";
+        public override string GetPrompt() => "Нажмите {0} для перехода на следующий уровень...";
     }
 }

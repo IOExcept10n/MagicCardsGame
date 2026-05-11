@@ -24,7 +24,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Interactive.Object
 
         public override int Priority => 10;
         public override bool CanInteract(Character player) => !isOpened;
-        public override string GetPrompt() => isOpened ? null : "{0} to open chest.";
+        public override string GetPrompt() => isOpened ? null : "Нажмите {0}, чтобы открыть сундук.";
 
         public override void Interact(Character player)
         {

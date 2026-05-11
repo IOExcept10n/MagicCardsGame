@@ -1072,8 +1072,10 @@ MonoBehaviour:
   costText: {fileID: 499946231325490289}
   toggleButton: {fileID: 7498744928009122458}
   toggleText: {fileID: 8921766191853248367}
-  addText: Add to deck
-  removeText: Remove from deck
-  emptyTitle: 
-  emptyDescription: Select a card to see its information
+  addText: "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0432 \u043A\u043E\u043B\u043E\u0434\u0443"
+  removeText: "\u0423\u0431\u0440\u0430\u0442\u044C \u0438\u0437 \u043A\u043E\u043B\u043E\u0434\u044B"
+  emptyTitle: "\u041A\u0430\u0440\u0442\u0430 \u043D\u0435 \u0432\u044B\u0431\u0440\u0430\u043D\u0430"
+  emptyDescription: "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043A\u0430\u0440\u0442\u0443,
+    \u0447\u0442\u043E\u0431\u044B \u0443\u0432\u0438\u0434\u0435\u0442\u044C \u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u044E
+    \u043E \u043D\u0435\u0439"
   emptyImage: {fileID: 21300178, guid: 7810966f0f690954c87305933cabf2b0, type: 3}

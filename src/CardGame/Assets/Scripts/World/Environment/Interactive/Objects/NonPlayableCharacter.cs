@@ -31,6 +31,6 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Interactive.Object
 
         public override void RestoreState(ObjectState state) => interacted = state.isOpened;
 
-        public override string GetPrompt() => "{0} to talk";
+        public override string GetPrompt() => "Нажмите {0} для разговора";
     }
 }

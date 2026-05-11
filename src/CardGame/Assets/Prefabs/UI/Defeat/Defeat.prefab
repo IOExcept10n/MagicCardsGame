@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Retry
+  m_text: "\u0417\u0430\u043D\u043E\u0432\u043E"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6d099ce2b2d14254ebd165dfa7b1ccec, type: 2}
   m_sharedMaterial: {fileID: -6468523010954407799, guid: 6d099ce2b2d14254ebd165dfa7b1ccec, type: 2}
@@ -428,7 +428,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: You lost
+  m_text: "\u0412\u044B \u043F\u0440\u043E\u0438\u0433\u0440\u0430\u043B\u0438"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6d099ce2b2d14254ebd165dfa7b1ccec, type: 2}
   m_sharedMaterial: {fileID: -6468523010954407799, guid: 6d099ce2b2d14254ebd165dfa7b1ccec, type: 2}
@@ -565,7 +565,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Main menu
+  m_text: "\u0413\u043B\u0430\u0432\u043D\u043E\u0435 \u043C\u0435\u043D\u044E"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6d099ce2b2d14254ebd165dfa7b1ccec, type: 2}
   m_sharedMaterial: {fileID: -6468523010954407799, guid: 6d099ce2b2d14254ebd165dfa7b1ccec, type: 2}

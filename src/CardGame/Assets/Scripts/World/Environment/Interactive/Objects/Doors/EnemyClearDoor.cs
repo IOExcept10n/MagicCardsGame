@@ -12,7 +12,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Interactive.Object
         public override string GetPrompt()
         {
             if (isOpened) return null;
-            return area != null && !area.IsClear ? "Area is not clear." : "{0} to open.";
+            return area != null && !area.IsClear ? "В области ещё есть враги." : "Нажмите {0}, чтобы открыть.";
         }
 
         public override void Interact(Character player)

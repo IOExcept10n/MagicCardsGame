@@ -98,7 +98,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7453593045024139119, guid: 96143efc89073f3479ea5870055776b5, type: 3}
       propertyPath: m_Name
-      value: Items Preview Variant
+      value: Items Preview
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 458463047476744369, guid: 96143efc89073f3479ea5870055776b5, type: 3}
@@ -164,6 +164,8 @@ MonoBehaviour:
   icon: {fileID: 4142751507988190718}
   nameText: {fileID: 4043170782741006256}
   descriptionText: {fileID: 4531670222697023697}
-  emptyTitle: 
-  emptyDescription: Select an item to see its information
+  emptyTitle: "\u041F\u0440\u0435\u0434\u043C\u0435\u0442 \u043D\u0435 \u0432\u044B\u0431\u0440\u0430\u043D"
+  emptyDescription: "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043F\u0440\u0435\u0434\u043C\u0435\u0442,
+    \u0447\u0442\u043E\u0431\u044B \u0443\u0432\u0438\u0434\u0435\u0442\u044C \u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u044E
+    \u043E \u043D\u0451\u043C"
   emptyImage: {fileID: 5434487472335201720, guid: 65488d0f16740a34a8bcd03225fc8046, type: 3}

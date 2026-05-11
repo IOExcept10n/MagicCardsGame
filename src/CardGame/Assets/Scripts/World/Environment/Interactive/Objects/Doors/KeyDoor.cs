@@ -13,8 +13,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Interactive.Object
         public override string GetPrompt()
         {
             if (isOpened) return null;
-            string keyName = keyItem != null ? keyItem.Title : "key";
-            return "{0} to unlock with " + keyName + ".";
+            string keyName = keyItem != null ? keyItem.Title : "ключом";
+            return "Нажмите {0}, чтобы открыть (" + keyName + ").";
         }
 
         public override void Interact(Character player)

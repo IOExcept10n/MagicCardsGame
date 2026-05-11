@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Resume
+  m_text: "\u041F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u0442\u044C"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6d099ce2b2d14254ebd165dfa7b1ccec, type: 2}
   m_sharedMaterial: {fileID: -6468523010954407799, guid: 6d099ce2b2d14254ebd165dfa7b1ccec, type: 2}
@@ -717,7 +717,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Main menu
+  m_text: "\u0413\u043B\u0430\u0432\u043D\u043E\u0435 \u043C\u0435\u043D\u044E"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6d099ce2b2d14254ebd165dfa7b1ccec, type: 2}
   m_sharedMaterial: {fileID: -6468523010954407799, guid: 6d099ce2b2d14254ebd165dfa7b1ccec, type: 2}
@@ -988,9 +988,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Settings
-
-'
+  m_text: "\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6d099ce2b2d14254ebd165dfa7b1ccec, type: 2}
   m_sharedMaterial: {fileID: -6468523010954407799, guid: 6d099ce2b2d14254ebd165dfa7b1ccec, type: 2}
