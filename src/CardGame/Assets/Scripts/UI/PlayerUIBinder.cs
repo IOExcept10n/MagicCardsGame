@@ -9,6 +9,7 @@ using MIDIFrogs.CardGame.Assets.Scripts.UI.HUD.View;
 using MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory;
 using MIDIFrogs.CardGame.Assets.Scripts.UI.Overlay;
 using MIDIFrogs.CardGame.Assets.Scripts.UI.Pause;
+using MIDIFrogs.CardGame.Assets.Scripts.UI.Settings;
 using MIDIFrogs.CardGame.Assets.Scripts.World;
 using MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Interactive;
 using MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Parallax;

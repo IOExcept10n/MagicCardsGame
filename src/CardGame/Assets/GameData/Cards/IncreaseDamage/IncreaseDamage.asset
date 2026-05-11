@@ -17,7 +17,7 @@ MonoBehaviour:
   icon: {fileID: 7485586724249595139, guid: 2c627ad96f5454341802fe57bca3f368, type: 3}
   type: 2
   description: Temporarily increases the amount of damage that the player deals
-  cost: 0
+  cost: 1
   execution: {fileID: 11400000, guid: ed98b828cf157ae41ab6b72bf7c2f1c0, type: 2}
   tags: 0
   targetingType: 1

@@ -17,7 +17,7 @@ MonoBehaviour:
   icon: {fileID: -9015098888401658424, guid: 7a1abbed43bd74444a4b38496be1ad0f, type: 3}
   type: 1
   description: Shoots a lightning bolt towards the indicated direction
-  cost: 0
+  cost: 2
   execution: {fileID: 11400000, guid: 7111f998f597e6841a655ead3edb50e2, type: 2}
   tags: 0
   targetingType: 2

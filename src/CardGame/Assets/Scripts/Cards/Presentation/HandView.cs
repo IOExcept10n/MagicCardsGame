@@ -1,10 +1,20 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime;
 using MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime.Subsystems;
 using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
 {
+    [Serializable]
+    public enum HandAlignment
+    {
+        Center,
+        Left,
+        Right,
+        Stretch
+    }
+
     /// <summary>
     /// Handles the visual representation and layout of a player's hand of cards.
     /// </summary>
@@ -17,8 +27,10 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
         [Header("Layout")]
         [SerializeField] private float radius = 400f;
         [SerializeField] private float totalArc = 60f;
+        [SerializeField] private float cardSpacing = 80f;
         [SerializeField] private float rotationFactor = 0.5f;
         [SerializeField] private float selectedLift = 40f;
+        [SerializeField] private HandAlignment alignment = HandAlignment.Center;
 
         private readonly List<CardView> activeViews = new();
 
@@ -64,27 +76,34 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
             Layout();
         }
 
-        /// <summary>
-        /// Arranges cards in an arc layout.
-        /// <br/>
-        /// Selected cards are lifted visually, and rotation is applied based on <see cref="rotationFactor"/>.
-        /// </summary>
-        /// <remarks>
-        /// The arc layout parameters:
-        /// <list type="bullet">
-        /// <item><description><see cref="radius"/> – distance from center</description></item>
-        /// <item><description><see cref="totalArc"/> – total angular spread of the hand</description></item>
-        /// <item><description><see cref="rotationFactor"/> – rotation applied to each card</description></item>
-        /// <item><description><see cref="selectedLift"/> – vertical lift for the selected card</description></item>
-        /// </list>
-        /// </remarks>
         private void Layout()
         {
             int count = activeViews.Count;
             if (count == 0) return;
 
-            float step = count > 1 ? totalArc / (count - 1) : 0f;
-            float start = -totalArc * 0.5f;
+            float step;
+            float start;
+
+            if (alignment == HandAlignment.Stretch)
+            {
+                step = count > 1 ? totalArc / (count - 1) : 0f;
+                start = -totalArc * 0.5f;
+            }
+            else
+            {
+                // Convert pixel spacing to degrees along the arc
+                step = count > 1
+                    ? 2f * Mathf.Asin(Mathf.Clamp(cardSpacing * 0.5f / radius, -1f, 1f)) * Mathf.Rad2Deg
+                    : 0f;
+                float usedArc = step * (count - 1);
+
+                start = alignment switch
+                {
+                    HandAlignment.Left   => -totalArc * 0.5f,
+                    HandAlignment.Right  => totalArc * 0.5f - usedArc,
+                    _                    => -usedArc * 0.5f,  // Center
+                };
+            }
 
             for (int i = 0; i < count; i++)
             {
