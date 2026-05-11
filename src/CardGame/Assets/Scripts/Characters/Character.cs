@@ -46,7 +46,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
         public MovementComponent Movement => movement;
         public SkillComponent Skills => skills;
         
-        public bool IsAlive => true;
+        public bool IsAlive => Lifecycle.IsAlive;
         public TargetLayers TargetLayers => targetLayers;
         public Transform Transform => transform;
 

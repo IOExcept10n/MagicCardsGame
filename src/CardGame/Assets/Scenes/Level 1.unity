@@ -56508,6 +56508,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door
       objectReference: {fileID: 0}
+    - target: {fileID: 5512504035782893192, guid: e1ab9a3f38bf4db4bb8596492c95560f, type: 3}
+      propertyPath: m_Size.x
+      value: 30.198563
+      objectReference: {fileID: 0}
+    - target: {fileID: 5512504035782893192, guid: e1ab9a3f38bf4db4bb8596492c95560f, type: 3}
+      propertyPath: m_Offset.x
+      value: 3.06633
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -54,8 +54,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Environment
 
         private void Track(Character c)
         {
+            if (c.Lifecycle == null || !c.IsAlive) return;
             if (!tracked.Add(c)) return;
-            if (c.Lifecycle == null) return;
 
             Action onDeath = () => Untrack(c);
             c.Lifecycle.OnDeath += onDeath;
