@@ -1,0 +1,251 @@
+fileFormatVersion: 2
+guid: 34f8c0ecac27bba42802f30c02951a72
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4884264564203726971
+    second: dash_training2_ru_0
+  - first:
+      213: 3438235041169331958
+    second: dash_training2_ru_1
+  - first:
+      213: 3043678955739120124
+    second: dash_training2_ru_2
+  - first:
+      213: -6545103394245519940
+    second: dash_training2_ru_3
+  - first:
+      213: -2350560255383783792
+    second: dash_training2_ru_4
+  - first:
+      213: -7019095031426446306
+    second: dash_training2_ru_5
+  - first:
+      213: -3242409028151047798
+    second: dash_training2_ru_6
+  - first:
+      213: -6563138290247299035
+    second: dash_training2_ru_7
+  - first:
+      213: 7934185030376706137
+    second: dash_training2_ru_8
+  - first:
+      213: 8315045862752451045
+    second: dash_training2_ru_9
+  - first:
+      213: 6808021362786026708
+    second: dash_training2_ru_10
+  - first:
+      213: -8340326048450569583
+    second: dash_training2_ru_11
+  - first:
+      213: 8207271821268469760
+    second: dash_training2_ru_12
+  - first:
+      213: 8473642242398435182
+    second: dash_training2_ru_13
+  - first:
+      213: 6058882138665626276
+    second: dash_training2_ru_14
+  - first:
+      213: 7229322446759168093
+    second: dash_training2_ru_15
+  - first:
+      213: -2131333099231703289
+    second: dash_training2_ru_16
+  - first:
+      213: -7800667226085225404
+    second: dash_training2_ru_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: dash_training2_ru_17
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 64
+        width: 144
+        height: 147
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44c8822dc767eb390800000000000000
+      internalID: -7800667226085225404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: af092a1b00d93a840acba8226e6f01e8
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      dash_training2_ru_0: -4884264564203726971
+      dash_training2_ru_1: 3438235041169331958
+      dash_training2_ru_10: 6808021362786026708
+      dash_training2_ru_11: -8340326048450569583
+      dash_training2_ru_12: 8207271821268469760
+      dash_training2_ru_13: 8473642242398435182
+      dash_training2_ru_14: 6058882138665626276
+      dash_training2_ru_15: 7229322446759168093
+      dash_training2_ru_16: -2131333099231703289
+      dash_training2_ru_17: -7800667226085225404
+      dash_training2_ru_18: -1356748685
+      dash_training2_ru_2: 3043678955739120124
+      dash_training2_ru_3: -6545103394245519940
+      dash_training2_ru_4: -2350560255383783792
+      dash_training2_ru_5: -7019095031426446306
+      dash_training2_ru_6: -3242409028151047798
+      dash_training2_ru_7: -6563138290247299035
+      dash_training2_ru_8: 7934185030376706137
+      dash_training2_ru_9: 8315045862752451045
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
