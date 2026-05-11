@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: MIDIFrogs.DialogSystem.Unity::MIDIFrogs.DialogSystem.Unity.Data.DialogAuthorAsset
   Id: f5d68a83-f53b-4e18-a716-d23c280b1fa6
   DisplayName: "\u0425\u043E\u0443\u043F"
-  Avatar: {fileID: -552920031391028173, guid: 6dcf297d4c44bf348ace10dd0a41dba8, type: 3}
+  Avatar: {fileID: 9101278813714116849, guid: 347872053778bf24682809ba59ddf929, type: 3}
   NameColor: {r: 1, g: 1, b: 1, a: 1}
