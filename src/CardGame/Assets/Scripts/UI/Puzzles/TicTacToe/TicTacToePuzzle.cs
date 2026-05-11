@@ -1,6 +1,7 @@
-using System;
 using MIDIFrogs.CardGame.Assets.Scripts.World.Puzzles;
 using MIDIFrogs.CardGame.Assets.Scripts.World.Puzzles.TicTacToe;
+using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -120,9 +121,11 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Puzzles.TicTacToe
                 if (board[4] == Empty) return 4;
             }
 
+            var emptyIndices = new List<int>();
             for (int i = 0; i < board.Length; i++)
-                if (board[i] == Empty) return i;
-            return -1;
+                if (board[i] == Empty) emptyIndices.Add(i);
+            if (emptyIndices.Count == 0) return -1;
+            return emptyIndices[UnityEngine.Random.Range(0, emptyIndices.Count)];
         }
 
         private int FindWinningMove(int who)
