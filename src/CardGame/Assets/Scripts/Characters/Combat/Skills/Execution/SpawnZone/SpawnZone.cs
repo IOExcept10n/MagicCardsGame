@@ -53,36 +53,38 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
             Speed
         }
 
-        private class SlowModifier : IMovementModifier<MovementStats>
-        {
-            private readonly float slowAmountPercent;
-            public SlowModifier(float percent)
-            {
-                slowAmountPercent = percent;
-            }
+        
+    }
 
-            public void Apply(ref MovementStats parameters)
-            {
-                parameters.maxSpeed -= parameters.maxSpeed * slowAmountPercent;
-                parameters.acceleration -= parameters.acceleration * slowAmountPercent;
-                parameters.deceleration -= parameters.deceleration * slowAmountPercent;
-            }
+    public class SlowModifier : IMovementModifier<MovementStats>
+    {
+        private readonly float slowAmountPercent;
+        public SlowModifier(float percent)
+        {
+            slowAmountPercent = percent;
         }
 
-        private class SpeedModifier : IMovementModifier<MovementStats>
+        public void Apply(ref MovementStats parameters)
         {
-            private readonly float speedAmountPercent;
-            public SpeedModifier(float percent)
-            {
-                speedAmountPercent = percent;
-            }
+            parameters.maxSpeed -= parameters.maxSpeed * slowAmountPercent;
+            parameters.acceleration -= parameters.acceleration * slowAmountPercent;
+            parameters.deceleration -= parameters.deceleration * slowAmountPercent;
+        }
+    }
 
-            public void Apply(ref MovementStats parameters)
-            {
-                parameters.maxSpeed += parameters.maxSpeed * speedAmountPercent;
-                parameters.acceleration += parameters.acceleration * speedAmountPercent;
-                parameters.deceleration += parameters.deceleration * speedAmountPercent;
-            }
+    public class SpeedModifier : IMovementModifier<MovementStats>
+    {
+        private readonly float speedAmountPercent;
+        public SpeedModifier(float percent)
+        {
+            speedAmountPercent = percent;
+        }
+
+        public void Apply(ref MovementStats parameters)
+        {
+            parameters.maxSpeed += parameters.maxSpeed * speedAmountPercent;
+            parameters.acceleration += parameters.acceleration * speedAmountPercent;
+            parameters.deceleration += parameters.deceleration * speedAmountPercent;
         }
     }
 }

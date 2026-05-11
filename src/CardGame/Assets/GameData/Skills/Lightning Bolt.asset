@@ -32,6 +32,7 @@ MonoBehaviour:
         enemyLayer:
           serializedVersion: 2
           m_Bits: 128
-        maxTargets: 3
-        chainRange: 3
+        maxTargets: 4
+        chainRange: 5
         firstHitRange: 5
+        delayBetweenHits: 0.2

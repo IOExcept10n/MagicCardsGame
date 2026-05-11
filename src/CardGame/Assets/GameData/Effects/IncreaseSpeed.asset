@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5418e6ddc09512c478302cb044fa5592, type: 3}
+  m_Name: IncreaseSpeed
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.EffectDefinition
+  id: IncreaseSpeed
+  icon: {fileID: 5434487472335201720, guid: 65488d0f16740a34a8bcd03225fc8046, type: 3}
+  duration: 5
+  effectPrefab:
+    rid: 4112036647613235279
+  stackingPolicy: 2
+  references:
+    version: 2
+    RefIds:
+    - rid: 4112036647613235279
+      type: {class: IncreaseSpeedEffect, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.Execution, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        speedIncreasePercent: 0.5
