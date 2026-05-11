@@ -1,0 +1,264 @@
+fileFormatVersion: 2
+guid: b79c7aab86d991248a4be8a07aa9f314
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7352287729507132107
+    second: attack_training3_ru_0
+  - first:
+      213: 509465305755208666
+    second: attack_training3_ru_1
+  - first:
+      213: -3986363688728629960
+    second: attack_training3_ru_2
+  - first:
+      213: 4307175500932398784
+    second: attack_training3_ru_3
+  - first:
+      213: -923071313666096887
+    second: attack_training3_ru_4
+  - first:
+      213: 7244906577111005358
+    second: attack_training3_ru_5
+  - first:
+      213: -356043746949667800
+    second: attack_training3_ru_6
+  - first:
+      213: 1746530114028342493
+    second: attack_training3_ru_7
+  - first:
+      213: 1290436473595084542
+    second: attack_training3_ru_8
+  - first:
+      213: 1688271571889255274
+    second: attack_training3_ru_9
+  - first:
+      213: 2484217086062846416
+    second: attack_training3_ru_10
+  - first:
+      213: 2159214962365982082
+    second: attack_training3_ru_11
+  - first:
+      213: -7665706503285064985
+    second: attack_training3_ru_12
+  - first:
+      213: 3099949772648292622
+    second: attack_training3_ru_13
+  - first:
+      213: 4026869508459742624
+    second: attack_training3_ru_14
+  - first:
+      213: 2929146712044157855
+    second: attack_training3_ru_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: attack_training3_ru_15
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 62
+        width: 144
+        height: 75
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9b35625a6b66a820800000000000000
+      internalID: 2929146712044157855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: attack_training3_ru_0
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 140
+        width: 144
+        height: 67
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7295806ac527a2a42b68d50cc3b15bd9
+      internalID: -7352287729507132107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a6fe371987c7ceb4c805fce5dab93da1
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      attack_training3_ru_0: -7352287729507132107
+      attack_training3_ru_1: 509465305755208666
+      attack_training3_ru_10: 2484217086062846416
+      attack_training3_ru_11: 2159214962365982082
+      attack_training3_ru_12: -7665706503285064985
+      attack_training3_ru_13: 3099949772648292622
+      attack_training3_ru_14: 4026869508459742624
+      attack_training3_ru_15: 2929146712044157855
+      attack_training3_ru_2: -3986363688728629960
+      attack_training3_ru_3: 4307175500932398784
+      attack_training3_ru_4: -923071313666096887
+      attack_training3_ru_5: 7244906577111005358
+      attack_training3_ru_6: -356043746949667800
+      attack_training3_ru_7: 1746530114028342493
+      attack_training3_ru_8: 1290436473595084542
+      attack_training3_ru_9: 1688271571889255274
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
