@@ -10,7 +10,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Data
             CardType.Attack => Color.lightPink,
             CardType.Defense => Color.lightGreen,
             CardType.Technique => Color.lightSkyBlue,
-            CardType.Special => Color.paleVioletRed,
+            CardType.Special => Color.lavender,
             _ => Color.red,
         };
     }
