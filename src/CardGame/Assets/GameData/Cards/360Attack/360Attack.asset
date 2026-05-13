@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Cards::MIDIFrogs.CardGame.Assets.Scripts.Cards.Data.CardDefinition
   id: 360Attack
   title: "\u0412\u0438\u0445\u0440\u044C \u041A\u043B\u0438\u043D\u043A\u043E\u0432"
-  icon: {fileID: -9015098888401658424, guid: 7a1abbed43bd74444a4b38496be1ad0f, type: 3}
+  icon: {fileID: -4586474197905111895, guid: 629560c1d8dcb6b4cb1fe31bcd2ca6f8, type: 3}
   type: 1
   description: "\u0422\u0438\u043F: \u0410\u0442\u0430\u043A\u0430\r\n\u041F\u0440\u0438\u043C\u0435\u043D\u0435\u043D\u0438\u0435:
     \u041C\u0433\u043D\u043E\u0432\u0435\u043D\u043D\u044B\u0439\r\n\u041E\u043F\u0438\u0441\u0430\u043D\u0438\u0435:

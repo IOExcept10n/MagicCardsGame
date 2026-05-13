@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Cards::MIDIFrogs.CardGame.Assets.Scripts.Cards.Data.CardDefinition
   id: BigHeal
   title: "\u0421\u0432\u0435\u0442 \u0418\u0441\u0446\u0435\u043B\u0435\u043D\u0438\u044F"
-  icon: {fileID: 21300176, guid: 7810966f0f690954c87305933cabf2b0, type: 3}
+  icon: {fileID: 1831432741906035450, guid: 629560c1d8dcb6b4cb1fe31bcd2ca6f8, type: 3}
   type: 2
   description: "\u0422\u0438\u043F: \u0417\u0430\u0449\u0438\u0442\u0430\r\n\u041F\u0440\u0438\u043C\u0435\u043D\u0435\u043D\u0438\u0435:
     \u041C\u0433\u043D\u043E\u0432\u0435\u043D\u043D\u044B\u0439\r\n\u041E\u043F\u0438\u0441\u0430\u043D\u0438\u0435:
