@@ -1,0 +1,1014 @@
+fileFormatVersion: 2
+guid: e5b62328d972dd44fb59ca2e7a27e2e7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5085439163777063169
+    second: pupu_0
+  - first:
+      213: -2621078625722802126
+    second: pupu_1
+  - first:
+      213: -3889250875486007345
+    second: pupu_2
+  - first:
+      213: 1977725337157293094
+    second: pupu_3
+  - first:
+      213: 4848320794654811431
+    second: pupu_4
+  - first:
+      213: 9061321456108114989
+    second: pupu_5
+  - first:
+      213: 2690488695571542803
+    second: pupu_6
+  - first:
+      213: 8762970766781276779
+    second: pupu_7
+  - first:
+      213: -1204150731146951205
+    second: pupu_8
+  - first:
+      213: 2652422330721940806
+    second: pupu_9
+  - first:
+      213: 6933100128631245704
+    second: pupu_10
+  - first:
+      213: -8342720782613331199
+    second: pupu_11
+  - first:
+      213: -2641015431283660296
+    second: pupu_12
+  - first:
+      213: 1740363610900498800
+    second: pupu_13
+  - first:
+      213: 7260434382579764796
+    second: pupu_14
+  - first:
+      213: 237765665213783771
+    second: pupu_15
+  - first:
+      213: -7760105408305122268
+    second: pupu_16
+  - first:
+      213: -7287968141377728165
+    second: pupu_17
+  - first:
+      213: 2995908148151690572
+    second: pupu_18
+  - first:
+      213: 2247535644442960591
+    second: pupu_19
+  - first:
+      213: -516714690263445607
+    second: pupu_20
+  - first:
+      213: 1329534841419773979
+    second: pupu_21
+  - first:
+      213: -5571291000942460709
+    second: pupu_22
+  - first:
+      213: -944207612393704106
+    second: pupu_23
+  - first:
+      213: 5026143099177451488
+    second: pupu_24
+  - first:
+      213: -7894424762583728547
+    second: pupu_25
+  - first:
+      213: 6799725243694624131
+    second: pupu_26
+  - first:
+      213: 798772411250026801
+    second: pupu_27
+  - first:
+      213: -5902855638158687525
+    second: pupu_28
+  - first:
+      213: 6226932081708963947
+    second: pupu_29
+  - first:
+      213: -580075592413954588
+    second: pupu_30
+  - first:
+      213: -8811102641049044530
+    second: pupu_31
+  - first:
+      213: 3704573056500453068
+    second: pupu_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pupu_0
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 47
+        width: 83
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff6653c3604ec69b0800000000000000
+      internalID: -5085439163777063169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_1
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 47
+        width: 77
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2306c6180ee00abd0800000000000000
+      internalID: -2621078625722802126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_2
+      rect:
+        serializedVersion: 2
+        x: 377
+        y: 47
+        width: 80
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcf87445fea960ac0800000000000000
+      internalID: -3889250875486007345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_3
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 47
+        width: 80
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 624dc8837ba427b10800000000000000
+      internalID: 1977725337157293094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_4
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 47
+        width: 80
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7252a824312b84340800000000000000
+      internalID: 4848320794654811431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_5
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 47
+        width: 80
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2413fafad740cd70800000000000000
+      internalID: 9061321456108114989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_6
+      rect:
+        serializedVersion: 2
+        x: 1037
+        y: 47
+        width: 80
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 313febbb639865520800000000000000
+      internalID: 2690488695571542803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_7
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 47
+        width: 80
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b626123fb735c9970800000000000000
+      internalID: 8762970766781276779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_8
+      rect:
+        serializedVersion: 2
+        x: 1367
+        y: 47
+        width: 80
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd585f53a4ff94fe0800000000000000
+      internalID: -1204150731146951205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_9
+      rect:
+        serializedVersion: 2
+        x: 1532
+        y: 47
+        width: 80
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 645bef08e0c4fc420800000000000000
+      internalID: 2652422330721940806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_10
+      rect:
+        serializedVersion: 2
+        x: 1697
+        y: 47
+        width: 80
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88bc74775d1573060800000000000000
+      internalID: 6933100128631245704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_11
+      rect:
+        serializedVersion: 2
+        x: 1862
+        y: 47
+        width: 80
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 103401c56a3b83c80800000000000000
+      internalID: -8342720782613331199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_12
+      rect:
+        serializedVersion: 2
+        x: 2027
+        y: 47
+        width: 80
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f9230c357a395bd0800000000000000
+      internalID: -2641015431283660296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_13
+      rect:
+        serializedVersion: 2
+        x: 2192
+        y: 47
+        width: 80
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0798db7bb73072810800000000000000
+      internalID: 1740363610900498800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_14
+      rect:
+        serializedVersion: 2
+        x: 2357
+        y: 47
+        width: 80
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3e03b08a9e32c460800000000000000
+      internalID: 7260434382579764796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_15
+      rect:
+        serializedVersion: 2
+        x: 2522
+        y: 47
+        width: 80
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bde1adedc96bc4300800000000000000
+      internalID: 237765665213783771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_16
+      rect:
+        serializedVersion: 2
+        x: 2687
+        y: 47
+        width: 80
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 424b266fe319e4490800000000000000
+      internalID: -7760105408305122268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_17
+      rect:
+        serializedVersion: 2
+        x: 2852
+        y: 47
+        width: 80
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5111d6b69febda90800000000000000
+      internalID: -7287968141377728165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_18
+      rect:
+        serializedVersion: 2
+        x: 3017
+        y: 47
+        width: 80
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c45a746769a939920800000000000000
+      internalID: 2995908148151690572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_19
+      rect:
+        serializedVersion: 2
+        x: 3182
+        y: 47
+        width: 80
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc22d0bb2c9d03f10800000000000000
+      internalID: 2247535644442960591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_20
+      rect:
+        serializedVersion: 2
+        x: 3347
+        y: 47
+        width: 80
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99f0f941ab244d8f0800000000000000
+      internalID: -516714690263445607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_21
+      rect:
+        serializedVersion: 2
+        x: 3512
+        y: 47
+        width: 80
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b18b453e4e4737210800000000000000
+      internalID: 1329534841419773979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_22
+      rect:
+        serializedVersion: 2
+        x: 3677
+        y: 47
+        width: 80
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd08e744a5ccea2b0800000000000000
+      internalID: -5571291000942460709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_23
+      rect:
+        serializedVersion: 2
+        x: 3842
+        y: 47
+        width: 80
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 655bd0ddd2085e2f0800000000000000
+      internalID: -944207612393704106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_24
+      rect:
+        serializedVersion: 2
+        x: 4007
+        y: 47
+        width: 80
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0efb0c0e48270c540800000000000000
+      internalID: 5026143099177451488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_25
+      rect:
+        serializedVersion: 2
+        x: 4172
+        y: 47
+        width: 80
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5e3620418e517290800000000000000
+      internalID: -7894424762583728547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_26
+      rect:
+        serializedVersion: 2
+        x: 4337
+        y: 47
+        width: 80
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38daca8251a7d5e50800000000000000
+      internalID: 6799725243694624131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_27
+      rect:
+        serializedVersion: 2
+        x: 4502
+        y: 47
+        width: 80
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 139a0f4a64fc51b00800000000000000
+      internalID: 798772411250026801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_28
+      rect:
+        serializedVersion: 2
+        x: 4667
+        y: 47
+        width: 80
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd2c32f5218d41ea0800000000000000
+      internalID: -5902855638158687525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_29
+      rect:
+        serializedVersion: 2
+        x: 4832
+        y: 47
+        width: 80
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b681fb29cb18a6650800000000000000
+      internalID: 6226932081708963947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_30
+      rect:
+        serializedVersion: 2
+        x: 4997
+        y: 47
+        width: 80
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4edba43725823f7f0800000000000000
+      internalID: -580075592413954588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_31
+      rect:
+        serializedVersion: 2
+        x: 5165
+        y: 47
+        width: 77
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec9f3c8c4dca8b580800000000000000
+      internalID: -8811102641049044530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pupu_32
+      rect:
+        serializedVersion: 2
+        x: 5324
+        y: 47
+        width: 83
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cce41353199496330800000000000000
+      internalID: 3704573056500453068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      pupu_0: -5085439163777063169
+      pupu_1: -2621078625722802126
+      pupu_10: 6933100128631245704
+      pupu_11: -8342720782613331199
+      pupu_12: -2641015431283660296
+      pupu_13: 1740363610900498800
+      pupu_14: 7260434382579764796
+      pupu_15: 237765665213783771
+      pupu_16: -7760105408305122268
+      pupu_17: -7287968141377728165
+      pupu_18: 2995908148151690572
+      pupu_19: 2247535644442960591
+      pupu_2: -3889250875486007345
+      pupu_20: -516714690263445607
+      pupu_21: 1329534841419773979
+      pupu_22: -5571291000942460709
+      pupu_23: -944207612393704106
+      pupu_24: 5026143099177451488
+      pupu_25: -7894424762583728547
+      pupu_26: 6799725243694624131
+      pupu_27: 798772411250026801
+      pupu_28: -5902855638158687525
+      pupu_29: 6226932081708963947
+      pupu_3: 1977725337157293094
+      pupu_30: -580075592413954588
+      pupu_31: -8811102641049044530
+      pupu_32: 3704573056500453068
+      pupu_4: 4848320794654811431
+      pupu_5: 9061321456108114989
+      pupu_6: 2690488695571542803
+      pupu_7: 8762970766781276779
+      pupu_8: -1204150731146951205
+      pupu_9: 2652422330721940806
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
