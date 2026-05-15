@@ -21,7 +21,7 @@ MonoBehaviour:
   visionParams:
     visionRadius: 10
     targetMemoryTime: 2
-    visionAngle: 45
+    visionAngle: 360
     visibleLayers: 1
   aiParams: {fileID: 11400000, guid: 7c4afc6cffe379840b4e49a8cc190fdb, type: 2}
   perception:

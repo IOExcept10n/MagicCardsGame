@@ -19,6 +19,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory.Preview.View
 
         public void Show(ItemVM vm)
         {
+            gameObject.SetActive(true);
             nameText.text = vm.Name;
             descriptionText.text = vm.Description;
             icon.color = Color.white;

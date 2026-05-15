@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2170faca5de23c49bd6ae3651f14ccd, type: 3}
+  m_Name: Enemy Feedback
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Profiles.FeedbackProfile
+  skills:
+    actionOverrides:
+      list: []
+  movement:
+    jumpFeedback:
+      actions: []
+    landFeedback:
+      actions: []
+    dashFeedback:
+      actions: []
+    teleportStartFeedback:
+      actions: []
+    teleportEndFeedback:
+      actions: []
+  combat:
+    hitFeedback:
+      actions:
+      - rid: 5778883725412270175
+      - rid: 5778883725412270176
+      - rid: 5778883725412270180
+    deathFeedback:
+      actions:
+      - rid: 5778883725412270177
+      - rid: 5778883725412270178
+      - rid: 5778883725412270179
+      - rid: 5778883725412270181
+    healFeedback:
+      actions: []
+    criticalHitFeedback:
+      actions: []
+    damageAbsorbedFeedback:
+      actions: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5778883725412270175
+      type: {class: AnimationFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        priority: 0
+        interrupt: 0
+        trigger: GetHit
+        duration: 0
+    - rid: 5778883725412270176
+      type: {class: VisualEffectFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        priority: 0
+        interrupt: 0
+        particleSystemPrefab: {fileID: 7556996810359651404, guid: 7100990e47569b44ba9ddfb1de306c14, type: 3}
+        attachToSource: 0
+        duration: 0.25
+    - rid: 5778883725412270177
+      type: {class: AnimationFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        priority: 0
+        interrupt: 0
+        trigger: Death
+        duration: 4
+    - rid: 5778883725412270178
+      type: {class: VisualEffectFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        priority: 0
+        interrupt: 0
+        particleSystemPrefab: {fileID: 1530276575569220093, guid: f0ae583ae633ca84580c4e5329578d93, type: 3}
+        attachToSource: 0
+        duration: 1
+    - rid: 5778883725412270179
+      type: {class: CameraShakeFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        priority: 0
+        interrupt: 0
+        shake: 2
+    - rid: 5778883725412270180
+      type: {class: SoundEffectFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        priority: 0
+        interrupt: 0
+        clip: {fileID: 8300000, guid: eb5e32bbd7e824048aa30cbe6803a48f, type: 3}
+    - rid: 5778883725412270181
+      type: {class: SoundEffectFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        priority: 0
+        interrupt: 0
+        clip: {fileID: 8300000, guid: fdae5c6934c062c498010007b5a5d460, type: 3}

@@ -222,7 +222,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: MIDIFrogs.CardGame.World::MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Drops.EnemyDropTable
   alwaysDropSpirit: 1
   spiritPrefab: {fileID: 4870487362730740284, guid: 1580660f6c76be744998288e13d74845, type: 3}
-  entries: []
+  entries:
+  - prefab: {fileID: 1943902290679426520, guid: 91ea2c3044757204195dd725b1baa6f9, type: 3}
+    weight: 1
+    chance: 1
   rolls: 1
   dropOffset: {x: 0, y: 0}
 --- !u!1 &7892474944551587724
