@@ -47,5 +47,5 @@ MonoBehaviour:
         projectilePrefab: {fileID: 3456449445672838202, guid: fc2f4f2ab1c1a2d4b8616dc509ee4e38, type: 3}
         enemyLayer:
           serializedVersion: 2
-          m_Bits: 64
+          m_Bits: 4160
         projectileMass: 1

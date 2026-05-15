@@ -31,5 +31,5 @@ MonoBehaviour:
         hitRadius: 1
         hitMask:
           serializedVersion: 2
-          m_Bits: 64
+          m_Bits: 4160
         stunEffect: {fileID: 0}

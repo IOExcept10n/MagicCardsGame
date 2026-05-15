@@ -1,5 +1,6 @@
 ﻿using MIDIFrogs.CardGame.Assets.Scripts.Characters;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Configuration;
+using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using MIDIFrogs.CardGame.Assets.Scripts.Input;
 using MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Player;
 using UnityEngine;
@@ -22,7 +23,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World
 
         public Character SpawnPlayer(Vector3? position)
         {
-            return CharacterFactory.SummonPlayer(
+            return Game.Services.GetRequiredService<CharacterFactory>().SummonPlayer(
                 playerConfig,
                 new PlayerInputControlSource(inputAdapter),
                 position ?? transform.position

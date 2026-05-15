@@ -32,6 +32,6 @@ MonoBehaviour:
         damage: 20
         enemyLayer:
           serializedVersion: 2
-          m_Bits: 128
+          m_Bits: 4224
         speed: 100
         projectileMass: 3

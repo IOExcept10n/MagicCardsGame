@@ -31,7 +31,6 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI
         [SerializeField] private PauseController pause;
         [SerializeField] private DefeatController defeat;
         [SerializeField] private GameObject rewardPopupPrefab;
-        [SerializeField] private InputActionAsset inputAsset;
         [SerializeField] private InventoryButton inventoryButton;
 
         public void BindPlayer(Character player)
@@ -47,7 +46,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI
 
             hud.Bind(player);
             interactionUI.Bind(player.GetComponentInChildren<PlayerInteractor>());
-            pause.Initialize(new SettingsService(inputAsset));
+            pause.Initialize();
             defeat.Bind(player);
             parallaxSystem.Initialize();
 

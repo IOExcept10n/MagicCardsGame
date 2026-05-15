@@ -23,13 +23,21 @@ namespace Assets.Scripts.HACK_TO_BE_REMOVED
         [SerializeField] private SceneReference sceneToLoad;
         [SerializeField] private InputActionAsset inputAsset;
 
+        [Header("Features")]
+        [SerializeField] private AudioSettingsBinder audioSettingsBinder;
+
         public void Awake()
         {
             var gameDatabase = new GameData(cardDatabase, skillDatabase, effectDatabase, itemDatabase);
-            CharacterFactory.Initialize(gameDatabase);
+            var settings = new SettingsService(inputAsset);
+            audioSettingsBinder.Apply(settings.Audio);
+
+            var services = new GameServicesProvider(settings, gameDatabase);
+
+            Game.Initialize(services);
             DontDestroyOnLoad(gameObject);
 
-            SettingsApplier.Apply(new SettingsService(inputAsset));
+            SettingsApplier.Apply(settings);
 
             StartCoroutine(SceneNavigator.BeginLoadScene(sceneToLoad));
         }

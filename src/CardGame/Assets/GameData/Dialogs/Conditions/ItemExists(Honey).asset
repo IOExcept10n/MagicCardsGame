@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1084e05a1448fab47b647a3746e2bea0, type: 3}
+  m_Name: ItemExists(Honey)
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.Narrative::MIDIFrogs.CardGame.Assets.Scripts.Narrative.Conditions.CheckItemCondition
+  itemToCheck: {fileID: 11400000, guid: d477fdb02dca0284e9707e9e987f3b12, type: 2}
+  count: 1

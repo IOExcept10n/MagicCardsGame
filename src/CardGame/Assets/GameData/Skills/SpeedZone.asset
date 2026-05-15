@@ -28,8 +28,6 @@ MonoBehaviour:
       type: {class: SpawnZone, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution, asm: MIDIFrogs.CardGame.Characters}
       data:
         radius: 3
-        affectAmountPercent: 1
+        affectAmountPercent: 1.5
         zoneDuration: 2
-        slowZonePrefab: {fileID: 0}
-        speedZonePrefab: {fileID: 3980957221252594698, guid: e4c121aa1079c12448bb1b746dac93d8, type: 3}
-        zoneType: 1
+        zonePrefab: {fileID: 3980957221252594698, guid: e4c121aa1079c12448bb1b746dac93d8, type: 3}

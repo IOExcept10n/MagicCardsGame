@@ -10,30 +10,20 @@ using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
 {
-    public static class CharacterFactory
+    public class CharacterFactory
     {
-        private static readonly CharactersRegistry characters = new();
-        private static CharacterContext characterContext;
-        private static volatile bool isInitialized;
+        private readonly CharactersRegistry characters = new();
+        private readonly CharacterContext characterContext;
 
-        public static CharacterContext CharacterContext => characterContext;
+        public CharacterContext CharacterContext => characterContext;
 
-        public static void Initialize(IGameDatabase gameDatabase)
+        public CharacterFactory()
         {
-            characterContext = new(new(), characters, gameDatabase);
-            isInitialized = true;
+            characterContext = new(new(), characters);
         }
 
-        public static void Clear()
+        public Character SummonEnemy(SummonConfiguration config, Vector3 position, AIZones zones)
         {
-            characters.Clear();
-        }
-
-        public static Character SummonEnemy(SummonConfiguration config, Vector3 position, AIZones zones)
-        {
-            Debug.Assert(isInitialized);
-            if (!isInitialized)
-                return null;
             Debug.Assert(config != null);
             if (config == null)
                 return null;
@@ -83,11 +73,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters
             return character;
         }
 
-        public static Character SummonPlayer(SummonConfiguration config, ICharacterControlSource inputSource, Vector3 position)
+        public Character SummonPlayer(SummonConfiguration config, ICharacterControlSource inputSource, Vector3 position)
         {
-            Debug.Assert(isInitialized);
-            if (!isInitialized)
-                return null;
             Debug.Assert(config != null);
             if (config == null)
                 return null;

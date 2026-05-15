@@ -8,7 +8,7 @@ using UnityEngine;
 namespace MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Drops
 {
     [RequireComponent(typeof(LifecycleComponent))]
-    public class EnemyDropTable : MonoBehaviour
+    public class EnemyDropTable : CharacterComponent
     {
         [Serializable]
         public class DropEntry
@@ -26,9 +26,10 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Drops
 
         private LifecycleComponent lifecycle;
 
-        private void Awake()
+        public override void Initialize(Character character)
         {
-            lifecycle = GetComponent<LifecycleComponent>();
+            base.Initialize(character);
+            lifecycle = character.Lifecycle;
             if (lifecycle != null) lifecycle.OnDeath += HandleDeath;
         }
 
@@ -39,7 +40,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Drops
 
         private void HandleDeath()
         {
-            var rng = CharacterFactory.CharacterContext?.Rng;
+            var rng = Character.CharacterContext?.Rng;
             Vector2 origin = (Vector2)transform.position + dropOffset;
 
             if (alwaysDropSpirit && spiritPrefab != null)

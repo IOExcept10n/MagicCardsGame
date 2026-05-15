@@ -26,7 +26,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World
 
         private void SummonCharacter()
         {
-            CharacterFactory.SummonEnemy(summonConfig, (Vector2)transform.position + Random.insideUnitCircle * spawnRadius, new(new ColliderZoneProvider(patrolZone), new ColliderZoneProvider(chaseZone)));
+            Game.Services.GetRequiredService<CharacterFactory>().SummonEnemy(summonConfig, (Vector2)transform.position + Random.insideUnitCircle * spawnRadius, new(new ColliderZoneProvider(patrolZone), new ColliderZoneProvider(chaseZone)));
             if (++count >= spawnCount)
                 tickTimer.Stop();
         }

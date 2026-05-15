@@ -23,7 +23,7 @@ MonoBehaviour:
     FrameSplash: {fileID: 0}
     FontStyle: 0
     Choices:
-    - Text: Continue
+    - Text: "\u041F\u043E\u043A\u0430"
       Conditions: []
       Actions: []
       NextNodeGuid: 

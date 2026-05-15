@@ -14,17 +14,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Settings
         public GraphicsSettingsSection Graphics { get; }
         public ControlsSettingsSection Controls { get; }
 
-        public SettingsService() : this(new PlayerPrefsStorage(), null, null)
-        {
-        }
-
         public SettingsService(InputActionAsset inputAsset)
             : this(new PlayerPrefsStorage(), new PlayerPrefsBindingOverrideStorage(), inputAsset)
-        {
-        }
-
-        public SettingsService(ISettingsStorage storage)
-            : this(storage, null, null)
         {
         }
 

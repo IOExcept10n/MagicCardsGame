@@ -35,12 +35,14 @@ MonoBehaviour:
       actions: []
   combat:
     hitFeedback:
-      actions: []
+      actions:
+      - rid: 8131356136354349139
     deathFeedback:
       actions:
       - rid: 3319968218097385551
     healFeedback:
-      actions: []
+      actions:
+      - rid: 8131356136354349141
     criticalHitFeedback:
       actions: []
     damageAbsorbedFeedback:
@@ -100,3 +102,19 @@ MonoBehaviour:
         interrupt: 0
         trigger: Landed
         duration: 0
+    - rid: 8131356136354349139
+      type: {class: VisualEffectFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        priority: 0
+        interrupt: 0
+        particleSystemPrefab: {fileID: 361402585698865960, guid: 6bf30cde7ca220a40a2e86e9fe97cf3f, type: 3}
+        attachToSource: 0
+        duration: 0
+    - rid: 8131356136354349141
+      type: {class: VisualEffectFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        priority: 0
+        interrupt: 0
+        particleSystemPrefab: {fileID: 361402585698865960, guid: 3997f7d2a0facd94fbfc9c251ab5b266, type: 3}
+        attachToSource: 0
+        duration: 3

@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 581718153}
   - component: {fileID: 581718152}
   - component: {fileID: 581718154}
+  - component: {fileID: 581718155}
   m_Layer: 0
   m_Name: Bootstrapper
   m_TagString: Untagged
@@ -155,6 +156,7 @@ MonoBehaviour:
   itemDatabase: {fileID: 11400000, guid: 8a427791c44a9094482bdf8ca8512a87, type: 2}
   sceneToLoad: {fileID: 11400000, guid: 62c185001f7cda64aa28cbfa1c474502, type: 2}
   inputAsset: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  audioSettingsBinder: {fileID: 581718155}
 --- !u!4 &581718153
 Transform:
   m_ObjectHideFlags: 0
@@ -182,6 +184,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e09eadb1cc9b2724995f74e99ab124f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.World::MIDIFrogs.CardGame.Assets.Scripts.World.Storage.SaveManager
+--- !u!114 &581718155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 581718151}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89927eba96069e543ab41f7a108e58ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.HACK_TO_BE_REMOVED.AudioSettingsBinder
+  mixer: {fileID: 24100000, guid: 4bbdae3dfac7ef0489532673ec56f11d, type: 2}
 --- !u!1 &1019076847
 GameObject:
   m_ObjectHideFlags: 0

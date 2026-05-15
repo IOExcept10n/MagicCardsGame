@@ -2,6 +2,7 @@ using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using MIDIFrogs.CardGame.Assets.Scripts.Settings;
 using MIDIFrogs.CardGame.Assets.Scripts.UI.Navigation;
 using MIDIFrogs.CardGame.Assets.Scripts.UI.Settings;
+using MIDIFrogs.CardGame.Assets.Scripts.World;
 using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Pause
@@ -13,10 +14,10 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Pause
         [SerializeField] private SettingsWindowController settings;
         [SerializeField] private MenuFocus pauseFocus;
 
-        public void Initialize(SettingsService settingsService)
+        public void Initialize()
         {
             ModalStateService.OnStateChanged += OnModalStateChanged;
-            settings.Initialize(settingsService);
+            settings.Initialize(Game.Services.GetSettings());
             settings.OnClosed += OnSettingsClosed;
         }
 

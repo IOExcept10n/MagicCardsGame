@@ -31,8 +31,7 @@ MonoBehaviour:
         lightningEffectPrefab: {fileID: 1026509168212645573, guid: 70211a3b85b5f3f41aa41d18501d2391, type: 3}
         enemyLayer:
           serializedVersion: 2
-          m_Bits: 128
+          m_Bits: 4224
         maxTargets: 4
         chainRange: 5
         firstHitRange: 5
-        delayBetweenHits: 0.2

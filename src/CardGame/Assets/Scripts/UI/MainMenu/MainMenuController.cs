@@ -1,17 +1,16 @@
 using Cysharp.Threading.Tasks;
+using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using MIDIFrogs.CardGame.Assets.Scripts.Settings;
 using MIDIFrogs.CardGame.Assets.Scripts.UI.MainMenu;
 using MIDIFrogs.CardGame.Assets.Scripts.World;
 using MIDIFrogs.CardGame.Assets.Scripts.World.Storage;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class MainMenuController : MonoBehaviour
 {
     [SerializeField] private MainMenuView view;
     [SerializeField] private MainMenuAnimator animator;
     [SerializeField] private NewGameAsset newGameAsset;
-    [SerializeField] private InputActionAsset inputAsset;
 
     private MainMenuActions _actions;
 
@@ -29,7 +28,7 @@ public class MainMenuController : MonoBehaviour
     private void Start()
     {
         animator.PlayIntro().Forget();
-        view.SettingsWindow.Initialize(new SettingsService(inputAsset));
+        view.SettingsWindow.Initialize(Game.Services.GetSettings());
     }
 
     private void OnSettingsClicked()

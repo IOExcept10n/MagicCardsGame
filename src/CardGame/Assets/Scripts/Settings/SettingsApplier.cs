@@ -36,7 +36,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Settings
         {
             if (audio == null) return;
 
-            AudioListener.volume = audio.Mute.Value ? 0f : Mathf.Clamp01(audio.MasterVolume.Value);
+            AudioListener.volume = audio.Mute.Value ? 0f : 1f;
         }
     }
 }

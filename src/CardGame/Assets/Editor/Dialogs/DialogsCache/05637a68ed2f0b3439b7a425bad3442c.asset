@@ -17,10 +17,13 @@ MonoBehaviour:
   <Lines>k__BackingField:
   - <ID>k__BackingField: 314c05ba-70ae-4787-a0da-9957e2b18acd
     <GroupID>k__BackingField: 
-    <Position>k__BackingField: {x: -319, y: 55}
+    <Position>k__BackingField: {x: 0, y: 0}
   - <ID>k__BackingField: 3095036e-a27e-4a36-818d-5cc3dd87071c
     <GroupID>k__BackingField: 
-    <Position>k__BackingField: {x: 494, y: 55}
+    <Position>k__BackingField: {x: 800, y: 0}
   - <ID>k__BackingField: 05d2a2cc-6bc1-43aa-a840-a357acc4f2ca
     <GroupID>k__BackingField: 
-    <Position>k__BackingField: {x: 74, y: 55}
+    <Position>k__BackingField: {x: 400, y: 0}
+  - <ID>k__BackingField: 41c0ff4e-69a3-4501-b68b-8f646c1c1d14
+    <GroupID>k__BackingField: 
+    <Position>k__BackingField: {x: 1240, y: 0}

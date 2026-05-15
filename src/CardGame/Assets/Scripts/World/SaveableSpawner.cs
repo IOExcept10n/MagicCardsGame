@@ -4,6 +4,7 @@ using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Health;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Configuration;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Control.AI;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Control.AI.Zones;
+using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Interactive.Objects;
 using MIDIFrogs.CardGame.Assets.Scripts.World.Storage;
 using MIDIFrogs.CardGame.Assets.Scripts.World.Storage.Models;
@@ -49,7 +50,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World
             spawnAttempted = true;
 
             var zones = new AIZones(new ColliderZoneProvider(patrolZone), new ColliderZoneProvider(chaseZone));
-            var enemy = CharacterFactory.SummonEnemy(bossConfig, transform.position + spawnOffset, zones);
+            var enemy = Game.Services.GetRequiredService<CharacterFactory>().SummonEnemy(bossConfig, transform.position + spawnOffset, zones);
             if (enemy == null) return;
 
             boundLifecycle = enemy.Get<LifecycleComponent>();

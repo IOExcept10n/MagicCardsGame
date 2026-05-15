@@ -29,7 +29,7 @@ MonoBehaviour:
       data:
         enemyLayer:
           serializedVersion: 2
-          m_Bits: 128
+          m_Bits: 4224
         explosionPrefab: {fileID: 0}
         explosionRadius: 3
         explosionDamage: 100

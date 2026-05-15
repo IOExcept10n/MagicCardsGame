@@ -24,11 +24,11 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Inventory
         public override void Initialize(Character character)
         {
             base.Initialize(character);
-            cardDatabase = character.CharacterContext.GameDatabase.GetDatabase<CardDefinition>();
+            cardDatabase = Game.Services.GameDatabase.GetDatabase<CardDefinition>();
             DeckValidator = new SimpleDeckValidator();
             Inventory = new Inventory();
             CardDefinitionProvider = new InventoryCardDefinitionProvider(Inventory.Cards, cardDatabase);
-            ItemDefinitionProvider = new InventoryItemDefinitionProvider(character.CharacterContext.GameDatabase.GetDatabase<ItemDefinition>());
+            ItemDefinitionProvider = new InventoryItemDefinitionProvider(Game.Services.GameDatabase.GetDatabase<ItemDefinition>());
         }
 
         public bool TrySetDeck(IReadOnlyCollection<CardInstanceId> cards)

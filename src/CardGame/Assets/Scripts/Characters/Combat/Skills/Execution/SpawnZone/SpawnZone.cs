@@ -1,4 +1,3 @@
-using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using System;
 using UnityEngine;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Movement.Parameters;
@@ -9,11 +8,9 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
     public class SpawnZone : SkillBase<SpawnZone>
     {
         [SerializeField] private float radius;
-        [Range(0f, 1f)] [SerializeField] private float affectAmountPercent = 0.1f;
+        [Range(0f, 2f)] [SerializeField] private float affectAmountPercent = 0.1f;
         [SerializeField] private float zoneDuration = 2f;
-        [SerializeField] private ZonePrefab slowZonePrefab;
-        [SerializeField] private ZonePrefab speedZonePrefab;
-        [SerializeField] private ZoneType zoneType;
+        [SerializeField] private ZonePrefab zonePrefab;
 
         private ZonePrefab zoneReference;
 
@@ -22,18 +19,10 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
         public override void Run(SkillContext context)
         {
             var zoneCenter = (Vector2)context.WorldPoint;
-            if (zoneType == ZoneType.Speed)
-            {
-                zoneReference = GameObject.Instantiate(speedZonePrefab, zoneCenter, Quaternion.identity);
-                zoneReference.InitializeModifier(new SpeedModifier(affectAmountPercent));
-            }
-            else
-            {
-                zoneReference = GameObject.Instantiate(slowZonePrefab, zoneCenter, Quaternion.identity);
-                zoneReference.InitializeModifier(new SlowModifier(affectAmountPercent));
-            }
+            zoneReference = GameObject.Instantiate(zonePrefab, zoneCenter, Quaternion.identity);
+            zoneReference.InitializeModifiers(new SpeedModifier(affectAmountPercent), new JumpModifier(affectAmountPercent));
 
-            zoneReference.transform.localScale = Vector3.one * radius * 2f; // Assuming the prefab has a default size of 1 unit diameter.
+            zoneReference.transform.localScale = Vector3.one * radius * 2f;
         }
 
         public override void Tick(float deltaTime)
@@ -45,30 +34,6 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
                 GameObject.Destroy(zoneReference.gameObject);
                 Interrupt();
             }
-        }
-
-        private enum ZoneType
-        {
-            Slow,
-            Speed
-        }
-
-        
-    }
-
-    public class SlowModifier : IMovementModifier<MovementStats>
-    {
-        private readonly float slowAmountPercent;
-        public SlowModifier(float percent)
-        {
-            slowAmountPercent = percent;
-        }
-
-        public void Apply(ref MovementStats parameters)
-        {
-            parameters.maxSpeed -= parameters.maxSpeed * slowAmountPercent;
-            parameters.acceleration -= parameters.acceleration * slowAmountPercent;
-            parameters.deceleration -= parameters.deceleration * slowAmountPercent;
         }
     }
 
@@ -82,9 +47,24 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.Execution
 
         public void Apply(ref MovementStats parameters)
         {
-            parameters.maxSpeed += parameters.maxSpeed * speedAmountPercent;
-            parameters.acceleration += parameters.acceleration * speedAmountPercent;
-            parameters.deceleration += parameters.deceleration * speedAmountPercent;
+            parameters.maxSpeed *= speedAmountPercent;
+            parameters.acceleration *= speedAmountPercent;
+            parameters.deceleration *= speedAmountPercent;
+        }
+    }
+
+    public class JumpModifier : IMovementModifier<JumpStats>
+    {
+        private readonly float speedAmountPercent;
+        public JumpModifier(float percent)
+        {
+            speedAmountPercent = percent;
+        }
+
+        public void Apply(ref JumpStats parameters)
+        {
+            parameters.timeToApex *= speedAmountPercent;
+            parameters.jumpHeight *= speedAmountPercent;
         }
     }
 }

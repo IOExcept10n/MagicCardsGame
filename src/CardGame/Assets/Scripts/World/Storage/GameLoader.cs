@@ -1,6 +1,5 @@
 ﻿using System.Collections;
 using System.Linq;
-using MIDIFrogs.CardGame.Assets.Scripts.Characters;
 using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using MIDIFrogs.CardGame.Assets.Scripts.Inventory;
 using MIDIFrogs.CardGame.Assets.Scripts.World.Storage.Handlers;
@@ -16,8 +15,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Storage
 
         public static IEnumerator LoadGame(SaveData save)
         {
+            Game.Services.GetAllServices().ClearCharacterContext();
             yield return SceneNavigator.BeginReloadScene(save.currentScene);
-            CharacterFactory.Clear();
 
             var context = Object.FindFirstObjectByType<PlayerSceneContext>();
             bool hasSceneData = save.scenes.TryGetValue(save.currentScene, out var sceneSave);
@@ -33,11 +32,12 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Storage
 
         public static SaveData BuildSaveData(SaveData prototype)
         {
-            var data = new SaveData();
+            var data = new SaveData
+            {
+                version = CurrentSaveVersion
+            };
 
-            data.version = CurrentSaveVersion;
-
-            var player = CharacterFactory.CharacterContext.UnitRegistry.WorldCharacterRegistry.FirstOrDefault(x => x.TargetLayers == TargetLayers.Player);
+            var player = Game.Services.GetAllServices().CharacterFactory.CharacterContext.UnitRegistry.WorldCharacterRegistry.FirstOrDefault(x => x.TargetLayers == TargetLayers.Player);
 
             data.player = PlayerSaveHandler.Capture(player);
             data.inventory = InventorySaveHandler.Capture(player.Get<InventoryComponent>().Inventory);

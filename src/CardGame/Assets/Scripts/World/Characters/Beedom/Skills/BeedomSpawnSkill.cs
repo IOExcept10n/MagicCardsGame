@@ -4,7 +4,7 @@ using MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Configuration;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Control.AI;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters.Control.AI.Zones;
-using MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Beedom;
+using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using UnityEngine;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Beedom.Skills
@@ -36,7 +36,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Beedom.Skills
             var patrolZone = new StaticZoneProvider(spawnPosition, patrolZoneSize);
             var chaseZone = new StaticZoneProvider(spawnPosition, chaseZoneSize);
 
-            var bee = CharacterFactory.SummonEnemy(
+            var bee = Game.Services.GetRequiredService<CharacterFactory>().SummonEnemy(
                 beeSummon,
                 spawnPosition,
                 new AIZones(patrolZone, chaseZone)
