@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: New Game Asset
   m_EditorClassIdentifier: MIDIFrogs.CardGame.World::MIDIFrogs.CardGame.Assets.Scripts.World.NewGameAsset
   initialDeck: []
-  initialScene: {fileID: 11400000, guid: 0a788cecdd891da43b6611f35345250f, type: 2}
+  initialScene: {fileID: 11400000, guid: 25f949e9b5ca0f04e889ea56be6f322d, type: 2}
   initialInventory:
     list: []
