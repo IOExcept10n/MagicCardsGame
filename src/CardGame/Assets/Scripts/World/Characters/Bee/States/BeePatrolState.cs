@@ -10,6 +10,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Bee.States
         public override void Enter()
         {
             base.Enter();
+
             SetDelayedTransition<BeeIdleState>(
                 Context.GetParameters<BeeAIParams>().PatrolDuration);
         }
@@ -17,7 +18,14 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Characters.Bee.States
         public override AIState CheckTransitions(float deltaTime)
         {
             if (Context.Vision.PriorityTarget != null)
+            {
+                var param = Context.GetParameters<BeeAIParams>();
+
+                if (Context.DistanceToTarget() <= param.AttackRadius)
+                    return SwitchState<BeeAttackState>();
+
                 return SwitchState<BeeChaseState>();
+            }
 
             return base.CheckTransitions(deltaTime);
         }

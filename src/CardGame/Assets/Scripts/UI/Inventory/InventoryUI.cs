@@ -49,13 +49,16 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory
                 definitionProvider,
                 deck);
 
+            var itemPreview = new ItemPreviewController(itemDefinitionProvider);
+
             inventoryController = new InventoryController(
                 deck,
                 selection,
                 cardGrid,
                 deckGrid,
                 items,
-                cardPreview);
+                cardPreview,
+                itemPreview);
 
             inventoryController.Initialize(view);
 

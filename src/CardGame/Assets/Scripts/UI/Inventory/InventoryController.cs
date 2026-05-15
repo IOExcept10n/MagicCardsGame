@@ -15,6 +15,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory
         private readonly DeckGridController deckGrid;
         private readonly ItemCollectionController items;
         private readonly CardPreviewController cardPreview;
+        private readonly ItemPreviewController itemPreview;
 
         private InventoryView view;
         private InventoryTab currentTab;
@@ -25,7 +26,8 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory
             CardGridController cardGrid,
             DeckGridController deckGrid,
             ItemCollectionController items,
-            CardPreviewController cardPreview)
+            CardPreviewController cardPreview,
+            ItemPreviewController itemPreview)
         {
             this.deck = deck;
             this.selection = selection;
@@ -33,6 +35,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory
             this.deckGrid = deckGrid;
             this.items = items;
             this.cardPreview = cardPreview;
+            this.itemPreview = itemPreview;
         }
 
         public void Initialize(InventoryView view)
@@ -45,6 +48,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.UI.Inventory
             deckGrid.Initialize(view.DeckView.Grid);
             items.Initialize(view.ItemCollectionView);
             cardPreview.Initialize(selection, view.CardPreview);
+            itemPreview.Initialize(selection, view.ItemPreview);
 
             OnTabChanged(InventoryTab.Cards);
         }

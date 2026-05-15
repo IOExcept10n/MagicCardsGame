@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d28466560807f254899acff61ac0cefd, type: 3}
   m_Name: Rat Projectile Attack
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Skills.SkillDefinition
-  id: Common.ProjectileAttack
+  id: Rat.ProjectileAttack
   displayName: ProjectileAttack
   icon: {fileID: 7485586724249595139, guid: 2c627ad96f5454341802fe57bca3f368, type: 3}
-  cooldown: 0.5
+  cooldown: 2
   targetType: 1
   skillExecutor:
     rid: 4112036331723161683

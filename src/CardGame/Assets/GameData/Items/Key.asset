@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e06a5bfa5e92acc4497e8b119552fba0, type: 3}
+  m_Name: Key
+  m_EditorClassIdentifier: MIDIFrogs.CardGame.Inventory::MIDIFrogs.CardGame.Assets.Scripts.Inventory.Items.ItemDefinition
+  id: Key
+  title: "\u041A\u043B\u044E\u0447"
+  icon: {fileID: 1095141833252711340, guid: fa1f1b89b360edc438538bce4703bc7b, type: 3}

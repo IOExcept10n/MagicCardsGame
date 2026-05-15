@@ -12,4 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 911e76334cf11d444b78c0978c99ab8c, type: 3}
   m_Name: Item Database
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Inventory::MIDIFrogs.CardGame.Assets.Scripts.Inventory.Items.ItemDatabaseAsset
-  items: []
+  items:
+  - {fileID: 11400000, guid: d477fdb02dca0284e9707e9e987f3b12, type: 2}
+  - {fileID: 11400000, guid: e1a2a961e8e1943408a1f674d2939f42, type: 2}

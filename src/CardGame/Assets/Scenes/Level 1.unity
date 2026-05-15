@@ -53444,7 +53444,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da6f534e61161c241be133034f110f31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.World::MIDIFrogs.CardGame.Assets.Scripts.World.Spawner
-  summonConfig: {fileID: 11400000, guid: 70e9d1534cfaacc43b3ed3d7f7cfd31f, type: 2}
+  summonConfig: {fileID: 11400000, guid: d6fbcd77a27f61848bf3c1474c2770a5, type: 2}
   spawnRadius: 0
   spawnCount: 1
   spawnDelay: 0

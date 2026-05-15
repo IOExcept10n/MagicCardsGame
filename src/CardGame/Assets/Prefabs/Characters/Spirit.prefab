@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3480461065883451060}
   - component: {fileID: 7990469546800923921}
   - component: {fileID: 2833576478999623968}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: HomingSensor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93,7 +93,7 @@ GameObject:
   - component: {fileID: 1914384483334088277}
   - component: {fileID: 1122474713460604208}
   - component: {fileID: 6975455988251448515}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: CollectSensor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -176,7 +176,7 @@ GameObject:
   - component: {fileID: 6615382938589280831}
   - component: {fileID: 7364382119011925833}
   - component: {fileID: 3417236713982842712}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Spirit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
