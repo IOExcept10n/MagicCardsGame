@@ -70,7 +70,7 @@ MonoBehaviour:
       data:
         priority: 0
         interrupt: 0
-        clip: {fileID: 8300000, guid: fdae5c6934c062c498010007b5a5d460, type: 3}
+        clip: {fileID: 8300000, guid: c878aedc8ffe69941b9058b7b000c489, type: 3}
     - rid: 8131356136354349140
       type: {class: VisualEffectFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
       data:

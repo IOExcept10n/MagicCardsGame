@@ -30,6 +30,7 @@ MonoBehaviour:
     hitFeedback:
       actions:
       - rid: 8131356136354349137
+      - rid: 8131356155363197010
     deathFeedback:
       actions:
       - rid: 8420479223902240862
@@ -50,6 +51,12 @@ MonoBehaviour:
         particleSystemPrefab: {fileID: 361402585698865960, guid: 6bf30cde7ca220a40a2e86e9fe97cf3f, type: 3}
         attachToSource: 0
         duration: 0
+    - rid: 8131356155363197010
+      type: {class: SoundEffectFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        priority: 0
+        interrupt: 0
+        clip: {fileID: 8300000, guid: 98b5d5011f818934db4e2c5746a71bb6, type: 3}
     - rid: 8420479223902240862
       type: {class: AnimationFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
       data:

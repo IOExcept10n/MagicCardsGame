@@ -26,11 +26,10 @@ namespace Assets.Scripts.HACK_TO_BE_REMOVED
         [Header("Features")]
         [SerializeField] private AudioSettingsBinder audioSettingsBinder;
 
-        public void Awake()
+        public void Start()
         {
             var gameDatabase = new GameData(cardDatabase, skillDatabase, effectDatabase, itemDatabase);
             var settings = new SettingsService(inputAsset);
-            audioSettingsBinder.Apply(settings.Audio);
 
             var services = new GameServicesProvider(settings, gameDatabase);
 
@@ -38,6 +37,7 @@ namespace Assets.Scripts.HACK_TO_BE_REMOVED
             DontDestroyOnLoad(gameObject);
 
             SettingsApplier.Apply(settings);
+            audioSettingsBinder.Apply(settings.Audio);
 
             StartCoroutine(SceneNavigator.BeginLoadScene(sceneToLoad));
         }

@@ -110,7 +110,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57788efe7edc72145bf5311b229f37cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.FeedbackController
-  baseFeedbackProfile: {fileID: 11400000, guid: 44b2b0074385f904b8df943fa3f9d09e, type: 2}
+  baseFeedbackProfile: {fileID: 11400000, guid: 1c53a9132a808e443b3f25a379843acb, type: 2}
   animationPlayer: {fileID: 1735068667572675689}
   cameraShakePlayer: {fileID: 6320403754674419891}
   postprocessingPlayer: {fileID: 195478686315621948}

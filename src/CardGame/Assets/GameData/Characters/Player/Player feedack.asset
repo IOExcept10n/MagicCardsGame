@@ -23,6 +23,7 @@ MonoBehaviour:
     landFeedback:
       actions:
       - rid: 5778883725412270182
+      - rid: 8131356155363197008
     dashFeedback:
       actions:
       - rid: 5778883725412270167
@@ -43,6 +44,7 @@ MonoBehaviour:
     healFeedback:
       actions:
       - rid: 8131356136354349141
+      - rid: 8131356155363197011
     criticalHitFeedback:
       actions: []
     damageAbsorbedFeedback:
@@ -81,7 +83,7 @@ MonoBehaviour:
       type: {class: SoundEffectFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
       data:
         priority: 0
-        interrupt: 0
+        interrupt: 1
         clip: {fileID: 8300000, guid: 34b0f9ac31072404aa9cc8b8e8ad4321, type: 3}
     - rid: 5778883725412270169
       type: {class: CameraShakeFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
@@ -118,3 +120,15 @@ MonoBehaviour:
         particleSystemPrefab: {fileID: 361402585698865960, guid: 3997f7d2a0facd94fbfc9c251ab5b266, type: 3}
         attachToSource: 0
         duration: 3
+    - rid: 8131356155363197008
+      type: {class: SoundEffectFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        priority: 0
+        interrupt: 0
+        clip: {fileID: 8300000, guid: 8a3e4a06bf2deae4197af4a699d768e1, type: 3}
+    - rid: 8131356155363197011
+      type: {class: SoundEffectFeedbackAction, ns: MIDIFrogs.CardGame.Assets.Scripts.Characters.Feedback.Actions, asm: MIDIFrogs.CardGame.Characters}
+      data:
+        priority: 0
+        interrupt: 0
+        clip: {fileID: 8300000, guid: 252cfe2498f04a2428fed0fdc980e0f1, type: 3}
