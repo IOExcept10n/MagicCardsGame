@@ -9,7 +9,7 @@ using MIDIFrogs.CardGame.Assets.Scripts.World;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Assets.Scripts.HACK_TO_BE_REMOVED
+namespace Assets.Scripts.Intro
 {
     public class Bootstrap : MonoBehaviour
     {
@@ -20,7 +20,6 @@ namespace Assets.Scripts.HACK_TO_BE_REMOVED
         [SerializeField] private ItemDatabaseAsset itemDatabase;
 
         [Header("Behavior")]
-        [SerializeField] private SceneReference sceneToLoad;
         [SerializeField] private InputActionAsset inputAsset;
 
         [Header("Features")]
@@ -38,8 +37,6 @@ namespace Assets.Scripts.HACK_TO_BE_REMOVED
 
             SettingsApplier.Apply(settings);
             audioSettingsBinder.Apply(settings.Audio);
-
-            StartCoroutine(SceneNavigator.BeginLoadScene(sceneToLoad));
         }
     }
 }

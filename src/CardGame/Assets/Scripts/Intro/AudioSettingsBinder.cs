@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.Audio;
 
-namespace Assets.Scripts.HACK_TO_BE_REMOVED
+namespace Assets.Scripts.Intro
 {
     public sealed class AudioSettingsBinder : MonoBehaviour
     {
