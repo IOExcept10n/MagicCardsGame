@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: MIDIFrogs.CardGame.Characters::MIDIFrogs.CardGame.Assets.Scripts.Characters.Combat.Effects.EffectDefinition
   id: Hog.Stun
   icon: {fileID: 0}
-  duration: 3
+  duration: 1
   effectPrefab:
     rid: 4278684728444846161
   stackingPolicy: 2

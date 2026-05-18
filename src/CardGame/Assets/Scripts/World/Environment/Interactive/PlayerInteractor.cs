@@ -12,9 +12,27 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.World.Environment.Interactive
 
         [SerializeField] private Character player;
 
+        [Header("Refresh")]
+        [SerializeField]
+        [Min(0.05f)]
+        private float refreshInterval = 0.1f;
+
+        private float _refreshTimer;
+
         public IInteractable Current { get; private set; }
 
         public event Action<IInteractable> OnCurrentChanged;
+
+        private void Update()
+        {
+            _refreshTimer -= Time.deltaTime;
+
+            if (_refreshTimer <= 0f)
+            {
+                _refreshTimer = refreshInterval;
+                Recalculate();
+            }
+        }
 
         private void OnTriggerEnter2D(Collider2D other)
         {
