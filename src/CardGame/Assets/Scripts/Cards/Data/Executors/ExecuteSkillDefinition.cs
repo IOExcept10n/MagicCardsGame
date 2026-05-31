@@ -11,15 +11,22 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Data.Executors
     {
         [SerializeField] private SkillDefinition skill;
 
-        public override void Execute(CardExecutionContext ctx)
-        {
-            ctx.SkillInputReceiver.RequestSkill(skill, new SkillContext
+        public override bool CanExecute(CardExecutionContext ctx)
+            => ctx.SkillChecker.CanUseSkill(skill, new SkillContext
             {
                 Source = ctx.Source,
                 Target = ctx.Target,
                 WorldPoint = ctx.Destination,
                 Direction = ctx.Destination - ctx.Source.gameObject.transform.position,
             });
-        }
+
+        public override void Execute(CardExecutionContext ctx)
+            => ctx.SkillInputReceiver.RequestSkill(skill, new SkillContext
+            {
+                Source = ctx.Source,
+                Target = ctx.Target,
+                WorldPoint = ctx.Destination,
+                Direction = ctx.Destination - ctx.Source.gameObject.transform.position,
+            });
     }
 }

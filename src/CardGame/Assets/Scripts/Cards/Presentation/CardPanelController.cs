@@ -1,9 +1,12 @@
-﻿using System.Collections.Specialized;
+﻿using System.Collections.Generic;
+using System.Collections.Specialized;
 using MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime;
 using MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime.Subsystems;
 using MIDIFrogs.CardGame.Assets.Scripts.Characters;
+using MIDIFrogs.CardGame.Assets.Scripts.Core;
 using MIDIFrogs.CardGame.Assets.Scripts.Input;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
 {
@@ -110,7 +113,15 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
         /// Selects a card by its index in hand.
         /// </summary>
         /// <param name="index">Index of the card to select.</param>
-        public void SelectCardByIndex(int index) => navigator.Select(index);
+        public void SelectCardByIndex(int index)
+        {
+            if (index > Hand.Count || index < 0)
+                return;
+            selectedCard = Hand[index];
+            navigator.Select(index);
+            handView.SetSelected(selectedCard);
+            targetingController.StartTargeting(selectedCard, this);
+        }
 
         private void OnHandChanged(object sender, NotifyCollectionChangedEventArgs e)
         {
@@ -134,7 +145,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
         /// <param name="resetIndex">Whether to reset the navigator index.</param>
         public void SelectCard(CardInstance card, bool resetIndex = true)
         {
-            if (card == null || card.IsBlocked)
+            if (!IsCardSelectable(card))
                 return;
 
             if (selectedCard == card)
@@ -168,11 +179,58 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
         {
             if (selectedCard == null)
                 return;
+            if (!CanPlaySelected(data))
+                return;
 
             var card = selectedCard;
+            int index = Hand.IndexOf(card);
             ClearSelection();
 
-            CardSystem.TryPlay(card, data);
+            if (CardSystem.TryPlay(card, data) && Hand.Count > 0)
+            {
+                navigator.Select(index);
+            }
+        }
+
+        public bool IsTargetingAllowed()
+        {
+            return !PauseService.IsPaused && !IsPointerOverBlockingUI();
+        }
+
+        public bool IsPointerOverBlockingUI()
+        {
+            if (EventSystem.current == null || Input.IsGamepadAim)
+                return false;
+
+            PointerEventData data = new(EventSystem.current)
+            {
+                position = Input.Aim
+            };
+
+            List<RaycastResult> results = new();
+
+            EventSystem.current.RaycastAll(data, results);
+
+            return results.Count > 0;
+        }
+
+        public bool CanPlaySelected(CardInputData data)
+        {
+            if (selectedCard == null)
+                return false;
+            var card = selectedCard;
+            return CardSystem.CanPlay(card, data);
+        }
+
+        public bool IsCardSelectable(CardInstance card)
+        {
+            if (card == null)
+                return false;
+
+            if (card.IsBlocked)
+                return false;
+
+            return CardSystem.CanAfford(card);
         }
 
         /// <summary>

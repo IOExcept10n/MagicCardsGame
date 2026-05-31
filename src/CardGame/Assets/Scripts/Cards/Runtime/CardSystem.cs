@@ -231,6 +231,27 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime
             return false;
         }
 
+        public bool CanAfford(CardInstance card) => Resolver.CanAfford(BuildContext(card, default));
+
+        /// <summary>
+        /// Checks if a card can be played with specified input.
+        /// </summary>
+        /// <param name="card">A card instance to check.</param>
+        /// <param name="input">User input to build execution context with.</param>
+        /// <returns></returns>
+        public bool CanPlay(CardInstance card, CardInputData input)
+        {
+            if (!hand.Contains(card))
+                return false;
+
+            var ctx = BuildContext(card, input);
+
+            if (!Resolver.CanExecute(ctx))
+                return false;
+
+            return true;
+        }
+
         /// <summary>
         /// Updates internal timers and draw controller.
         /// <br/>

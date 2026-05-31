@@ -22,8 +22,10 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
         [SerializeField] private Image background;
         [SerializeField] private TMP_Text costIndicator;
 
+        private RectTransform canvasRect;
         private CanvasGroup canvasGroup;
         private Vector2 originalPos;
+        private Vector3 originalScale;
         private bool dragTriggeredTargeting;
 
         /// <summary>
@@ -67,6 +69,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
         public void Inject(CardPanelController ctrl)
         {
             controller = ctrl;
+            canvasRect = GetComponentInParent<Canvas>().GetComponent<RectTransform>();
         }
 
         /// <summary>
@@ -89,13 +92,13 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
         /// </summary>
         public void OnBeginDrag(PointerEventData eventData)
         {
-            if (Card.IsBlocked)
-                return;
-
             originalPos = Rect.anchoredPosition;
             dragTriggeredTargeting = false;
 
             canvasGroup.blocksRaycasts = false;
+
+            originalScale = Rect.localScale;
+            Rect.localScale = originalScale * 0.7f;
         }
 
         /// <summary>
@@ -103,7 +106,13 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
         /// </summary>
         public void OnDrag(PointerEventData eventData)
         {
-            Rect.anchoredPosition += eventData.delta / Rect.localScale;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                canvasRect,
+                eventData.position,
+                eventData.pressEventCamera,
+                out Vector2 localPoint);
+
+            Rect.anchoredPosition = localPoint;
 
             if (!dragTriggeredTargeting && IsAboveHand())
             {
@@ -116,6 +125,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
             }
         }
 
+
         /// <summary>
         /// Ends drag operation.
         /// <br/>
@@ -123,6 +133,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
         /// </summary>
         public void OnEndDrag(PointerEventData eventData)
         {
+            Rect.localScale = originalScale;
             canvasGroup.blocksRaycasts = true;
 
             if (!dragTriggeredTargeting)

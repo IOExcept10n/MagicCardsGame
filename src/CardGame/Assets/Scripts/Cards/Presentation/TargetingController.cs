@@ -109,7 +109,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
         /// </summary>
         private void Update()
         {
-            currentMode?.Update();
+            if (currentMode != null && currentMode.CanProcessTargeting()) currentMode.Update();
         }
     }
 }

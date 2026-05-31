@@ -58,7 +58,10 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
 
             if (input.NextCardPressed)
             {
-                int next = selectedIndex < 0 ? 0 : (selectedIndex + 1) % hand.Count;
+                int next = selectedIndex < 0
+                    ? 0
+                    : selectedIndex + 1;
+
                 Select(next);
             }
 
@@ -66,15 +69,38 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
             {
                 int prev = selectedIndex < 0
                     ? hand.Count - 1
-                    : (selectedIndex - 1 + hand.Count) % hand.Count;
+                    : selectedIndex - 1;
 
-                Select(prev);
+                SelectBackward(prev);
             }
 
             if (input.NumberPressed.HasValue)
             {
                 int index = input.NumberPressed.Value - 1;
                 Select(index);
+            }
+        }
+
+        private void SelectBackward(int startIndex)
+        {
+            if (hand.Count == 0)
+                return;
+
+            int current = startIndex;
+
+            for (int i = 0; i < hand.Count; i++)
+            {
+                if (current < 0)
+                    current = hand.Count - 1;
+
+                if (panel.IsCardSelectable(hand[current]))
+                {
+                    selectedIndex = current;
+                    panel.SelectCard(hand[current], false);
+                    return;
+                }
+
+                current--;
             }
         }
 
@@ -105,11 +131,33 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation
         /// <param name="index">Index of the card to select.</param>
         public void Select(int index)
         {
-            if (index < 0 || index >= hand.Count)
+            int validIndex = FindNextSelectable(index);
+
+            if (validIndex < 0)
                 return;
 
-            selectedIndex = index;
-            panel.SelectCard(hand[index], false);
+            selectedIndex = validIndex;
+            panel.SelectCard(hand[validIndex], false);
+        }
+
+        private int FindNextSelectable(int startIndex)
+        {
+            if (hand.Count == 0)
+                return -1;
+
+            int current = startIndex;
+
+            for (int i = 0; i < hand.Count; i++)
+            {
+                current = (current + hand.Count) % hand.Count;
+
+                if (panel.IsCardSelectable(hand[current]))
+                    return current;
+
+                current++;
+            }
+
+            return -1;
         }
 
         /// <summary>

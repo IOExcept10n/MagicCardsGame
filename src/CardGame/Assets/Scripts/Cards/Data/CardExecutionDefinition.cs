@@ -16,6 +16,13 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Data
     public abstract class CardExecutionDefinition : ScriptableObject
     {
         /// <summary>
+        /// Checks if the card can be played.
+        /// </summary>
+        /// <param name="ctx">Context to execute the card.</param>
+        /// <returns><see langword="true"/> if the card can be played at the moment with specified context; otherwise <see langword="false"/>.</returns>
+        public virtual bool CanExecute(CardExecutionContext ctx) => true;
+
+        /// <summary>
         /// Executes the card's behavior using the provided context.
         /// 
         /// The context contains runtime information such as:

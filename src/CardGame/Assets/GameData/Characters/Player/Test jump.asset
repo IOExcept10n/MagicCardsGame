@@ -17,6 +17,7 @@ MonoBehaviour:
   coyoteTime: 0.102
   jumpBufferTime: 0.105
   delayBetweenJumps: 0.5
-  fallMultiplier: 2.5
+  jumpHoldGraceTime: 0.1
+  fallMultiplier: 1.4
   lowJumpMultiplier: 2
   maxFallSpeed: 500

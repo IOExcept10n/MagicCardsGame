@@ -22,5 +22,7 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Presentation.Targeting
         public abstract void Exit();
 
         public abstract void TryReleaseCast();
+
+        public bool CanProcessTargeting() => panel.IsTargetingAllowed();
     }
 }

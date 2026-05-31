@@ -33,6 +33,9 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime.Subsystems
             if (!ctx.BlockSystem.CanPlay(ctx))
                 return false;
 
+            if (!ctx.Card.Definition.Execution.CanExecute(ctx))
+                return false;
+
             int cost = ctx.CostSystem.GetCost(ctx);
 
             if (!ctx.ManaSystem.TrySpend(cost))
@@ -63,5 +66,19 @@ namespace MIDIFrogs.CardGame.Assets.Scripts.Cards.Runtime.Subsystems
 
             return true;
         }
+
+        /// <summary>
+        /// Checks if the card can be executed.
+        /// </summary>
+        /// <param name="ctx">Context to check card execution with.</param>
+        /// <returns><see langword="true"/> if the card can be executed with the specified context; otherwise <see langword="false"/>.</returns>
+        public bool CanExecute(CardExecutionContext ctx) => CanAfford(ctx) && ctx.Card.Definition.Execution.CanExecute(ctx);
+
+        /// <summary>
+        /// Checks if the card can be hypothetically played, without noting target-specific card execution checks.
+        /// </summary>
+        /// <param name="ctx"></param>
+        /// <returns></returns>
+        public bool CanAfford(CardExecutionContext ctx) => ctx.BlockSystem.CanPlay(ctx) && ctx.ManaSystem.Current >= ctx.CostSystem.GetCost(ctx) && ctx.Hand.Contains(ctx.Card);
     }
 }
